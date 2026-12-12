@@ -15,6 +15,10 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 99 .hksarGovernment = false := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 100 .hksarGovernment = true := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_5 true .mainlandAndForeignViaHKSAR = false := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_5 true .hksarOnlyNoMainland = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -29,6 +33,11 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
+#print axioms HKLaw.EconomicGates.underbacked_issue_barred111
+#print axioms HKLaw.EconomicGates.bank_issue_requires_all_four_gates111
+#print axioms HKLaw.EconomicGates.regime121_implies_recognition120
+#print axioms HKLaw.EconomicGates.transfer_outside_male_line_ends_122
+#print axioms HKLaw.EconomicGates.mainland_route_excludes_133_and_134_5
 #print axioms HKLaw.Continuity.corresponding_only_with_evidence
 #print axioms HKLaw.Definitions.grounded_unique
 #print axioms HKLaw.Employment.firstFourPass_iff

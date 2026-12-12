@@ -9,6 +9,7 @@ import HKLaw.Current
 import HKLaw.DefinitionChecks
 import HKLaw.Definitions
 import HKLaw.Dormancy
+import HKLaw.EconomicGates
 import HKLaw.EditionData
 import HKLaw.Employment
 import HKLaw.FineData
