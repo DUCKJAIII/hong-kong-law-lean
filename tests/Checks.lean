@@ -72,3 +72,29 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
+example : ExposureLimits.historyHits155S.length = 9 := by decide +kernel
+example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .consolidated =
+    some ⟨.rule23, .consolidated, 20190701⟩ := by decide
+example : ExposureLimits.screenDeemedRule6 .rule120 true .s83 .unconsolidated =
+    some ⟨.rule87, .unconsolidated, 20190701⟩ := by decide
+example : ExposureLimits.screen103 true false true (some 20190930) =
+    .deemedRule24_1Valid true := by decide
+example : ExposureLimits.screen103 true true true (some 20190801) =
+    .noFurtherAcquisitionConsent true := by decide
+example : ExposureLimits.screen122 true true 20190930 =
+    .activeDeemedRule92_1 true := by decide
+example : ExposureLimits.screen122 true true 20191001 =
+    .expiredAfter20190930 := by decide
+
+#print axioms HKLaw.ExposureLimits.cap155S_history_captured
+#print axioms HKLaw.ExposureLimits.cap155S_batch002_partition
+#print axioms HKLaw.ExposureLimits.double_83_and_parent_edition_paths
+#print axioms HKLaw.ExposureLimits.prefix_strip_collides_on_s83
+#print axioms HKLaw.ExposureLimits.screenDeemedRule6_iff
+#print axioms HKLaw.ExposureLimits.bare_s79A_target_cannot_route
+#print axioms HKLaw.ExposureLimits.screen103_valid_iff
+#print axioms HKLaw.ExposureLimits.screen103_preheld_bars_further_acquisition
+#print axioms HKLaw.ExposureLimits.screen103_boundaries
+#print axioms HKLaw.ExposureLimits.screen122_active_iff
+#print axioms HKLaw.ExposureLimits.screen122_sunset
+#print axioms HKLaw.ExposureLimits.screen122_boundaries
