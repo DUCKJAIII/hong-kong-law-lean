@@ -15,6 +15,14 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : ConstitutionalReview.operativeForEvent17
+    ⟨true, false, true, true, .returnWholeLaw, false⟩ 10 20 = true := by decide
+example : ConstitutionalReview.operativeForEvent17
+    ⟨true, false, true, true, .returnWholeLaw, false⟩ 20 20 = false := by decide
+example : ConstitutionalReview.mustSeekInterpretation158_3
+    ⟨.withinAutonomy, .finalUnappealable, true, true⟩ = false := by decide
+example : ConstitutionalReview.mustSeekInterpretation158_3
+    ⟨.centralRegionRelationship, .finalUnappealable, true, true⟩ = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -29,6 +37,12 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
+#print axioms HKLaw.ConstitutionalReview.declaration1997_blocks_adoption_and_maintenance
+#print axioms HKLaw.ConstitutionalReview.standing_committee_cannot_amend17_3
+#print axioms HKLaw.ConstitutionalReview.return17_3_immediate_and_non_retroactive_by_default
+#print axioms HKLaw.ConstitutionalReview.statutory_prescription_alone_insufficient39_2
+#print axioms HKLaw.ConstitutionalReview.autonomy_topic_never_requires_referral158_2
+#print axioms HKLaw.ConstitutionalReview.prior_judgments_unaffected158_3
 #print axioms HKLaw.Continuity.corresponding_only_with_evidence
 #print axioms HKLaw.Definitions.grounded_unique
 #print axioms HKLaw.Employment.firstFourPass_iff
