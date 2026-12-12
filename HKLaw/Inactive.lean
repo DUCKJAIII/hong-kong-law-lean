@@ -289,4 +289,180 @@ theorem cap549_s90_contrasts :
     status549_s90 8 none = some .deferredSubsection8 := by
   decide
 
+/-! ## Priority `.staleCandidate` isolation, Cap. 552 s. 8(2)(j) carrier gate, and Cap. 347 s. 31(7) knowledge screen
+
+1. Isolates the exact two `.staleCandidate` entries and partitions all eight
+   `.repealed` targets (`2` `.staleCandidate`, `5` `.expressSaving`, `1` `.externalContext`).
+2. Refines `within552_8_2` under Cap. 552 s. 8(2)(j) (`20000101` commencement):
+   redirection applies only to pre-`20000101` references in a `"document, form or
+   instrument"` (`文件、表格、格式或文書`) pointing to a `"corresponding enactment
+   (if any)"`, never automatically rewriting a primary statutory `enactment`
+   (`成文法則`) such as Cap. 132 s. 105B(1).
+3. Models Cap. 347 s. 31(7) constructive knowledge and its expert-advice proviso
+   across `section31` and the deleted `section33` limb (Limitation (Amendment)
+   Bill 1990 Clause 13; 8 May 1991 Committee Stage deletion after *Murphy v.
+   Brentwood D.C.*), proving expert-advice safe-harbor protection and exact
+   invariance of s. 31 outcomes while s. 33 remains non-operational.
+-/
+
+def staleCandidates : List Reviewed :=
+  reviewed.filter (·.decision == .staleCandidate)
+
+theorem staleCandidates_exact :
+    staleCandidates =
+      [⟨⟨"132", "s105B_1", "s105F", 1⟩, .repealed, .staleCandidate⟩,
+       ⟨⟨"347", "s31_7", "s33", 1⟩, .repealed, .staleCandidate⟩] := by
+  decide +kernel
+
+def repealedEntries : List Reviewed :=
+  reviewed.filter fun r => decide (r.state = .repealed)
+
+theorem repealed_decision_counts :
+    repealedEntries.length = 8 ∧
+    (repealedEntries.filter (·.decision == .staleCandidate)).length = 2 ∧
+    (repealedEntries.filter (·.decision == .expressSaving)).length = 5 ∧
+    (repealedEntries.filter (·.decision == .externalContext)).length = 1 ∧
+    (repealedEntries.all fun r =>
+      r.decision == .staleCandidate ||
+      r.decision == .expressSaving ||
+      r.decision == .externalContext) = true := by
+  decide +kernel
+
+def commencement552Day : Nat := 20000101
+
+inductive Carrier552 where
+  | primaryEnactment
+  | documentFormOrInstrument
+  deriving Repr, DecidableEq, BEq
+
+inductive MunicipalRoute where
+  | redirectTo (target : String)
+  | preserveHistorical
+  | needsReview
+  deriving Repr, DecidableEq, BEq
+
+/-- Statutory eligibility predicate for Cap. 552 s. 8(2)(j): `some false` for
+primary statutory enactments (governed by s. 7 and Schedules 1–7 rather than
+s. 8(2)(j)) or post-commencement instruments, `some true` for valid pre-2000
+documents/forms/instruments, and `none` for out-of-range dates. -/
+def within552_8_2_j (carrier : Carrier552) (madeDay : Nat) : Option Bool :=
+  match carrier with
+  | .primaryEnactment => some false
+  | .documentFormOrInstrument =>
+    if Timeline.validDay madeDay && madeDay ≤ 20261207 then
+      some (decide (madeDay < commencement552Day))
+    else none
+
+def screen552_8_2_j (carrier : Carrier552) (madeDay : Nat)
+    (consistentWith552 : Option Bool) (correspondingTarget : Option String) :
+    MunicipalRoute :=
+  match within552_8_2_j carrier madeDay with
+  | some true =>
+    match correspondingTarget, consistentWith552 with
+    | some target, some true => .redirectTo target
+    | some _, some false => .preserveHistorical
+    | _, _ => .needsReview
+  | _ => .needsReview
+
+theorem s8_2_j_redirects_iff (carrier : Carrier552) (madeDay : Nat)
+    (consistent : Option Bool) (corr : Option String) (target : String) :
+    screen552_8_2_j carrier madeDay consistent corr = .redirectTo target ↔
+      carrier = .documentFormOrInstrument ∧
+      Timeline.validDay madeDay = true ∧
+      madeDay < 20000101 ∧
+      consistent = some true ∧
+      corr = some target := by
+  cases carrier with
+  | primaryEnactment =>
+    simp [screen552_8_2_j, within552_8_2_j]
+  | documentFormOrInstrument =>
+    cases hv : Timeline.validDay madeDay with
+    | false =>
+      simp [screen552_8_2_j, within552_8_2_j, hv]
+    | true =>
+      by_cases h2000 : madeDay < 20000101
+      · have hSnap : madeDay ≤ 20261207 := by omega
+        cases corr with
+        | none =>
+          simp [screen552_8_2_j, within552_8_2_j, commencement552Day, hv, hSnap, h2000]
+        | some candidate =>
+          cases consistent with
+          | none =>
+            simp [screen552_8_2_j, within552_8_2_j, commencement552Day, hv, hSnap, h2000]
+          | some b =>
+            cases b <;>
+              simp [screen552_8_2_j, within552_8_2_j, commencement552Day, hv, hSnap, h2000]
+      · by_cases hSnap : madeDay ≤ 20261207 <;>
+          simp [screen552_8_2_j, within552_8_2_j, commencement552Day, hv, hSnap, h2000]
+
+theorem primary_enactment_blocks_8_2_j
+    (auth : Authority132) (madeDay : Nat)
+    (consistent corrExists contrary : Option Bool) (corr : Option String) :
+    screen552_8_2_j .primaryEnactment madeDay consistent corr = .needsReview ∧
+    screen552_8_2_j .documentFormOrInstrument madeDay consistent none = .needsReview ∧
+    screen105F ⟨auth, within552_8_2_j .primaryEnactment madeDay, corrExists, contrary⟩ =
+      .noCorrespondingFound := by
+  refine ⟨rfl, ?_, rfl⟩
+  cases hv : Timeline.validDay madeDay with
+  | false =>
+    simp [screen552_8_2_j, within552_8_2_j, hv]
+  | true =>
+    by_cases hSnap : madeDay ≤ 20261207
+    · by_cases h2000 : madeDay < 20000101 <;>
+        simp [screen552_8_2_j, within552_8_2_j, commencement552Day, hv, hSnap, h2000]
+    · simp [screen552_8_2_j, within552_8_2_j, hv, hSnap]
+
+theorem section38AReach_true_iff (accruedDay : Nat) (barred commenced : Bool) :
+    section38AReach accruedDay barred commenced = some true ↔
+      Timeline.validDay accruedDay = true ∧
+      accruedDay ≤ 20261207 ∧
+      barred = false ∧
+      commenced = false := by
+  cases hv : Timeline.validDay accruedDay with
+  | false =>
+    simp [section38AReach, hv]
+  | true =>
+    by_cases hSnap : accruedDay ≤ 20261207
+    · cases barred <;> cases commenced <;> simp [section38AReach, hv, hSnap]
+    · simp [section38AReach, hv, hSnap]
+
+structure KnowledgeFacts where
+  directlyObservable : Bool
+  ascertainableWithExpert : Bool
+  reasonableToSeekExpert : Bool
+  tookAllReasonableSteps : Bool
+  deriving Repr, DecidableEq, BEq
+
+inductive CallerPurpose where
+  | section31
+  | section33
+  deriving Repr, DecidableEq, BEq
+
+def constructiveKnowledgeCore (k : KnowledgeFacts) : Bool :=
+  k.directlyObservable ||
+    (k.ascertainableWithExpert && k.reasonableToSeekExpert &&
+      !(!k.directlyObservable && k.tookAllReasonableSteps))
+
+def constructiveKnowledge31_7 (purpose : CallerPurpose)
+    (section33Operational : Bool) (k : KnowledgeFacts) : Option Bool :=
+  match purpose with
+  | .section31 => some (constructiveKnowledgeCore k)
+  | .section33 =>
+    if section33Operational then some (constructiveKnowledgeCore k)
+    else none
+
+def constructiveKnowledgePure31 (k : KnowledgeFacts) : Option Bool :=
+  some (constructiveKnowledgeCore k)
+
+theorem expert_proviso_protects
+    (reasonableToSeekExpert section33Operational : Bool) :
+    constructiveKnowledge31_7 .section31 section33Operational
+      ⟨false, true, reasonableToSeekExpert, true⟩ = some false := by
+  cases reasonableToSeekExpert <;> rfl
+
+theorem section31_invariant_under_deleted_s33 (k : KnowledgeFacts) :
+    constructiveKnowledge31_7 .section31 false k = constructiveKnowledgePure31 k ∧
+    constructiveKnowledge31_7 .section33 false k = none :=
+  ⟨rfl, rfl⟩
+
 end HKLaw.Inactive

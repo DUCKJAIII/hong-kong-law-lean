@@ -82,3 +82,16 @@ example : Inactive.status622_s27 3 true = some .deferred := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
+example : Inactive.staleCandidates.length = 2 := by decide +kernel
+example : Inactive.screen552_8_2_j .primaryEnactment 19991231 (some true) (some "s105B") = .needsReview := by decide
+example : Inactive.screen552_8_2_j .documentFormOrInstrument 19991231 (some true) (some "s105B") = .redirectTo "s105B" := by decide
+example : Inactive.constructiveKnowledge31_7 .section31 false ⟨false, true, true, true⟩ = some false := by decide
+example : Inactive.constructiveKnowledge31_7 .section33 false ⟨true, false, false, false⟩ = none := by decide
+
+#print axioms HKLaw.Inactive.staleCandidates_exact
+#print axioms HKLaw.Inactive.repealed_decision_counts
+#print axioms HKLaw.Inactive.s8_2_j_redirects_iff
+#print axioms HKLaw.Inactive.primary_enactment_blocks_8_2_j
+#print axioms HKLaw.Inactive.section38AReach_true_iff
+#print axioms HKLaw.Inactive.expert_proviso_protects
+#print axioms HKLaw.Inactive.section31_invariant_under_deleted_s33
