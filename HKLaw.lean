@@ -14,6 +14,7 @@ import HKLaw.Employment
 import HKLaw.FineData
 import HKLaw.Incorporation
 import HKLaw.Legislation
+import HKLaw.LegislativeLifecycle
 import HKLaw.Links
 import HKLaw.Paired
 import HKLaw.Provisions
