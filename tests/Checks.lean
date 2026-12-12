@@ -15,6 +15,14 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : PublicOffice.excoAppointment55 ⟨true, true, false, 28, 7⟩ .legcoMember true 20220701 20270630 20270630 = true := by decide
+example : PublicOffice.excoAppointment55 ⟨true, true, false, 28, 7⟩ .legcoMember true 20220701 20270701 20270630 = false := by decide
+example : PublicOffice.compliesWith56 ⟨.introduceBill, ⟨false, false, false⟩, true, true, false, false⟩ = false := by decide
+example : PublicOffice.compliesWith56 ⟨.introduceBill, ⟨false, false, false⟩, true, true, false, true⟩ = true := by decide
+example : PublicOffice.judicialPersonalEligible90_92 .otherCFA ⟨false, false, true, 60, 0⟩ true = true := by decide
+example : PublicOffice.judicialPersonalEligible90_92 .chiefJustice ⟨false, false, true, 60, 0⟩ true = false := by decide
+example : PublicOffice.assumptionComplies104 (.judicial .otherCFA) ⟨true, true, true, false⟩ = false := by decide
+example : PublicOffice.assumptionComplies104 (.judicial .otherCFA) ⟨true, true, true, true⟩ = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -29,6 +37,13 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
+#print axioms HKLaw.PublicOffice.exco_expires_with_appointing_ce
+#print axioms HKLaw.PublicOffice.majority_rejection_requires_record
+#print axioms HKLaw.PublicOffice.judicial_posts_completely_separated
+#print axioms HKLaw.PublicOffice.citation_99_101_recorded_as_exceptionRule
+#print axioms HKLaw.PublicOffice.reserved101_requires_sharedStatus
+#print axioms HKLaw.PublicOffice.exception101_strictly_widens_general_and_bars_reserved
+#print axioms HKLaw.PublicOffice.missing_either_pledge_fails_enumerated_roles
 #print axioms HKLaw.Continuity.corresponding_only_with_evidence
 #print axioms HKLaw.Definitions.grounded_unique
 #print axioms HKLaw.Employment.firstFourPass_iff
