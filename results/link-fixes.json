@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "before": "/hk/cap32",
+      "chapter": "112",
+      "container": "def",
+      "corroborating_node": "s357_3",
+      "labels": {
+        "en": "Cap. 622",
+        "zh-Hant": "第622章"
+      },
+      "language": "en",
+      "parallel_href": "/hk/cap622",
+      "proposed": "/hk/cap622",
+      "source_date": "2026-11-13",
+      "source_xml_sha256": {
+        "en": "50d7ff5d8fc1e47e01609eb0935c4665e59f29c61c01329b371f46ed84234c1c",
+        "zh-Hant": "abe0febc1d4a638b460443bbb3ab6ef36a701896c27ebf8a492a45f79cf975d8"
+      },
+      "target_chapter": "622",
+      "target_date": "2026-11-16",
+      "target_xml_sha256": {
+        "en": "2790cf666796a6a58068462526fd529aae75572dbee4161b72a2d3878b9e06cd",
+        "zh-Hant": "aed2825d53dbb3e869da520c8ae692a9b0b29e2c890bbe57962c1c00d4adabc5"
+      },
+      "temporalId": "s14A_4",
+      "trial": {
+        "changed_attribute": "href",
+        "changes": 1,
+        "character_data_sha256_before_and_after": "92dc9a61368139ce9f039a33f2f0898f7280e04db98df7be74ff12d38199e50a",
+        "unrelated_changes": 0
+      }
+    },
+    {
+      "before": "/hk/cap77",
+      "chapter": "117",
+      "container": "content",
+      "corroborating_node": "s1",
+      "labels": {
+        "en": "Cap. 177",
+        "zh-Hant": "第177章"
+      },
+      "language": "zh-Hant",
+      "parallel_href": "/hk/cap177",
+      "proposed": "/hk/cap177",
+      "source_date": "2026-11-16",
+      "source_xml_sha256": {
+        "en": "6c39ea2fe8bcc81d8b15652de66e57a560d00ecf68137ff1482749f911f77fc4",
+        "zh-Hant": "22b30eb4c1574eaa2c224e15572412a8661cfd236319fbb2ec2a8ba04e568356"
+      },
+      "target_chapter": "177",
+      "target_date": "2018-04-26",
+      "target_xml_sha256": {
+        "en": "88dbc81358c3f4f3df9206409e1f4cccc0ce8e8be428e10d9ba1c7fdd4a703c8",
+        "zh-Hant": "8d11eb182d9e847b6a484e0be6cb7028ac95ab1a6ba32a393dd20be80ddda068"
+      },
+      "temporalId": "s29B_11_a",
+      "trial": {
+        "changed_attribute": "href",
+        "changes": 1,
+        "character_data_sha256_before_and_after": "dc308877341bce227727d10d4fde9b49344ebe69f3869e7cc322a8a9b3f5b8c2",
+        "unrelated_changes": 0
+      }
+    },
+    {
+      "before": "/hk/cap594D/s4D",
+      "chapter": "594B",
+      "container": "note",
+      "corroborating_node": "s4D",
+      "labels": {
+        "en": "s. 4D",
+        "zh-Hant": "第4D條"
+      },
+      "language": "zh-Hant",
+      "parallel_href": "/hk/cap594B/s4D",
+      "proposed": "/hk/cap594B/s4D",
+      "source_date": "2021-07-02",
+      "source_xml_sha256": {
+        "en": "5ac56f53a8134d6ce20cab891250dd555b15aefc90c8d7598b671e128c9eb36b",
+        "zh-Hant": "d52ba9ac38675d05d0a4f2cf8f7b5a86573b586e1a7fe37ea6f721ad4b40e198"
+      },
+      "target_chapter": "594B",
+      "target_date": "2021-07-02",
+      "target_xml_sha256": {
+        "en": "5ac56f53a8134d6ce20cab891250dd555b15aefc90c8d7598b671e128c9eb36b",
+        "zh-Hant": "d52ba9ac38675d05d0a4f2cf8f7b5a86573b586e1a7fe37ea6f721ad4b40e198"
+      },
+      "temporalId": "sch2A",
+      "trial": {
+        "changed_attribute": "href",
+        "changes": 1,
+        "character_data_sha256_before_and_after": "e94bd5710e3a6714b880866a5a6f1003d3c53ded93445f233065347822db1eea",
+        "unrelated_changes": 0
+      }
+    }
+  ],
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "mode": "in_memory_review_only",
+  "release": "a06088fd2679d2bf48262ac6"
+}

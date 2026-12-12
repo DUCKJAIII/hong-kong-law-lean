@@ -1,0 +1,23 @@
+{
+  "by_group": {
+    "bothOperational": 22149,
+    "checkStatus": 60,
+    "different": 27,
+    "noExactKey": 400,
+    "notUnique": 3
+  },
+  "chapters": 1122,
+  "groups": 22639,
+  "legal_defect_count": null,
+  "occurrences": 23200,
+  "scope": "Explicit signatures present on both sides after local scope filters.",
+  "without_an_exact_key_in_either_edition": {
+    "amendment": 100,
+    "history": 15,
+    "layout": 11,
+    "otherInstrument": 66,
+    "printedPath": 197,
+    "review": 5,
+    "schedule": 6
+  }
+}

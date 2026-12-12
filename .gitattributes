@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.gz binary
+# Empty final TSV columns represent missing printed aliases.
+data/addresses_20261207.tsv whitespace=-blank-at-eol

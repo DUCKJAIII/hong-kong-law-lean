@@ -1,0 +1,25 @@
+article	target	role	en	tc
+11	constitution:31	authority	The source is the PRC Constitution. Local Article 31 concerns movement and would be the wrong target.	所指的是《中華人民共和國憲法》。若連到《基本法》第三十一條，就會誤指遷徙自由。
+15	chapter:4	procedure	The appointment power points to the institutional arrangements in Chapter IV.	行政長官與主要官員由中央人民政府按第四章的規定任命。
+18	annex:3	mixed	The list limits the ordinary route for national laws. The same reference also identifies the list that can be changed. The exceptional route in paragraph 4 is separate.	附件三既界定全國性法律通常適用的範圍，也是增減項目的清單。第四款另有例外安排。
+18	article:8	scope	Identify the body of pre-existing law, subject to the qualifications in Article 8.	辨明哪些香港原有法律獲保留，並須留意第八條的限制。
+24	category:24:2:1	mixed	Category 3 refers to residents in category 1. Category 6 excludes them. Consult the 1999 interpretation.	第三項援引第一項的居民，第六項將其排除。須兼讀一九九九年釋法。
+24	category:24:2:2	mixed	Category 3 refers to residents in category 2. Category 6 excludes them. Consult the 1999 interpretation.	第三項援引第二項的居民，第六項將其排除。須兼讀一九九九年釋法。
+24	category:24:2:3	scope	Category 6 excludes categories 1 through 5, including category 3.	第六項排除第一至第五項，包括第三項。
+24	category:24:2:4	mixed	Category 5 refers to residents in category 4. Category 6 excludes them.	第五項援引第四項的居民，第六項將其排除。
+24	category:24:2:5	scope	Category 6 excludes categories 1 through 5, including category 5.	第六項排除第一至第五項，包括第五項。
+39	paragraph:39:1	constraint	Restrictions must remain consistent with the first paragraph. English points back and Chinese gives the paragraph number.	權利限制須與第一款相符。中文直指第一款，英文則回指上款。
+41	chapter:3	scope	Non-residents in Hong Kong enjoy, in accordance with law, the rights and freedoms specified in this chapter.	在香港特別行政區境內的非居民，依法享有本章所列香港居民的權利和自由。
+45	annex:1	procedure	Locate the detailed Chief Executive selection method.	查閱行政長官產生辦法的細節。
+49	article:50	ground	On the bill-refusal branch, preserve Article 50’s consultation requirements and once-per-term limit before treating dissolution as available.	在拒絕簽署法案這一路徑，解散立法會仍須符合第五十條的協商、徵詢及每任一次等限制。
+53	article:45	procedure	A new Chief Executive is to be selected under Article 45 within six months of vacancy. Read the 2005 interpretation separately.	缺位時，須在六個月內依第四十五條產生新的行政長官。另須查閱二〇〇五年釋法。
+53	paragraph:53:1	consequence	Vacancy is the new trigger. Carry over the order of acting officials without demanding that the office holder also be temporarily unable to act.	缺位本身已是觸發事由。沿用上款的代理次序，毋須另加在任者短期不能履職的條件。
+68	annex:2	procedure	Locate the rules for constituting the legislature and voting.	查閱立法會產生辦法和表決程序。
+70	article:68	procedure	The post-dissolution election refers to the formation method, with a separate three-month limit.	解散後依立法會產生辦法重選，另有三個月的期限。
+84	article:18	scope	Identify the law applicable in Hong Kong for adjudication. This is distinct from reference to foreign precedents.	辨明法院審判時適用的法律。參考外地判例屬另一問題。
+90	article:88	procedure	The appointment route adds endorsement and reporting for the specified judicial offices.	指定司法職位的任命另須立法會同意及報備。
+90	article:89	procedure	The removal route retains its own tribunal procedure. Appointment and removal are different branches.	免職沿用相應的審議庭程序，須與任命途徑分開處理。
+99	article:101	exceptionRule	The general permanent-residence rule contains a carve-out for specified foreign public servants.	公務人員永久居民的一般要求，對指定外籍人員設有例外。
+132	paragraph:132:1	scope	Two references identify the category of air services or agreements covered by paragraph 1.	兩次引用第一款，界定所涉航空協定或航班的範圍。
+133	article:133	scope	The final provision refers back to the article’s own agreements and arrangements.	末段回指本條所述協定及安排。
+134	article:133	scope	Two items refer to the same group of agreements and provisional arrangements.	兩項職權指向同一組協定及臨時協議。

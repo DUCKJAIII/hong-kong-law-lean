@@ -1,0 +1,145 @@
+{
+  "source": "https://resource.data.one.gov.hk/doj/data/hkel_list_c_all_en.json",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "generated_at": "2026-12-07T21:40:04",
+  "scope": "English catalogue fields only. No archive payloads, judgments or legal error count.",
+  "projection_sha256": "4ee11e9031a115af1a6c650b193a4c4f73513b3bb7c1d2665c6e95d26a8ff7c5",
+  "records": 3174,
+  "latest": 3174,
+  "kind": {
+    "I": 62,
+    "O": 840,
+    "S": 2272
+  },
+  "category": {
+    "InEffect": 2361,
+    "NoLongerInEffect": 789,
+    "NotYetInEffect": 24
+  },
+  "by_kind": {
+    "O": {
+      "InEffect": 723,
+      "NoLongerInEffect": 115,
+      "NotYetInEffect": 2
+    },
+    "S": {
+      "InEffect": 1578,
+      "NoLongerInEffect": 672,
+      "NotYetInEffect": 22
+    },
+    "I": {
+      "InEffect": 60,
+      "NoLongerInEffect": 2
+    }
+  },
+  "status_code": {
+    "1": {
+      "label": "In effect",
+      "count": 2357
+    },
+    "5": {
+      "label": "Suspended",
+      "count": 4
+    },
+    "6": {
+      "label": "Not yet in operation",
+      "count": 24
+    },
+    "7": {
+      "label": "Cancelled",
+      "count": 2
+    },
+    "12": {
+      "label": "Not adopted as laws of the HKSAR",
+      "count": 35
+    },
+    "14": {
+      "label": "Omitted as expired",
+      "count": 82
+    },
+    "15": {
+      "label": "Omitted as spent",
+      "count": 4
+    },
+    "17": {
+      "label": "Repealed",
+      "count": 640
+    },
+    "19": {
+      "label": "Replaced",
+      "count": 6
+    },
+    "21": {
+      "label": "Revoked",
+      "count": 3
+    },
+    "29": {
+      "label": "Rearranged",
+      "count": 13
+    },
+    "30": {
+      "label": "Ceased to apply",
+      "count": 2
+    },
+    "100": {
+      "label": "Withdrawn",
+      "count": 2
+    }
+  },
+  "suspended": [
+    "372A",
+    "372B",
+    "372D",
+    "372E"
+  ],
+  "rearranged": [
+    "39C",
+    "141A",
+    "270A",
+    "270B",
+    "270E",
+    "270F",
+    "288B",
+    "288E",
+    "288F",
+    "288G",
+    "288I",
+    "341A",
+    "341B"
+  ],
+  "replaced": [
+    "61D",
+    "61E",
+    "61F",
+    "61H",
+    "61I",
+    "237B"
+  ],
+  "pencil_marked": [
+    "91",
+    "112",
+    "132",
+    "138A",
+    "221D",
+    "450",
+    "A501"
+  ],
+  "latest_and_no_longer_in_effect": 789,
+  "without_filename_stamp": 67,
+  "non_midnight": [
+    "424B",
+    "A302"
+  ],
+  "archive_documents": {
+    "1-300": 1386,
+    "301-600": 1386,
+    "601-end": 340,
+    "instruments": 62
+  },
+  "archive_bytes_advertised": 977699851,
+  "missing_parent_records": [],
+  "in_effect_subsidiary_other_parent_status": [],
+  "filename_discrepancies": {},
+  "context_rows": 865,
+  "legal_defect_count": null
+}

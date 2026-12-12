@@ -1,0 +1,1947 @@
+{
+  "basis": "Cap. 221 s. 113B and Schedule 8",
+  "by_cue": {
+    "context": 1282,
+    "liability": 4459,
+    "prescription": 71
+  },
+  "by_level": {
+    "1": 653,
+    "2": 824,
+    "3": 1314,
+    "4": 853,
+    "5": 981,
+    "6": 1187
+  },
+  "chapters": 778,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "distinct_locations": 5759,
+  "multi_locations": 52,
+  "paired_mentions": 5812,
+  "release": "a06088fd2679d2bf48262ac6",
+  "section_flags_by_mention": {
+    "continuing": 744,
+    "custody": 3380,
+    "mode": 1277,
+    "qualification": 3090,
+    "repeat": 380,
+    "rulemaking": 176
+  },
+  "spelling_controls": [
+    {
+      "chapter": "228",
+      "observed_en": "level l",
+      "source": "s14",
+      "tc_level": 1
+    },
+    {
+      "chapter": "228",
+      "observed_en": "level l",
+      "source": "s15",
+      "tc_level": 1
+    },
+    {
+      "chapter": "228",
+      "observed_en": "level l",
+      "source": "s22_1",
+      "tc_level": 1
+    },
+    {
+      "chapter": "602",
+      "observed_en": "leve1 4",
+      "source": "s42_5",
+      "tc_level": 4
+    }
+  ],
+  "tsv_sha256": "c96fc680ce0caf193de7bb03f0ed365fdd7c017fbd76dd44beb612ec4403af62",
+  "unit": "Paired explicit level occurrences, not offences or sentences",
+  "withheld": [
+    {
+      "chapter": "1023",
+      "en": [],
+      "source": "s5",
+      "tc": [
+        1
+      ]
+    },
+    {
+      "chapter": "109",
+      "en": [],
+      "source": "s58_3",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s14_17_a",
+      "tc": [
+        3,
+        5
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s17_3",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s23_1",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s24_1",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s24_2",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s24_3",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s25_1",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "111",
+      "en": [],
+      "source": "s42_2",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s15_2",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s18I_3_b",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s19_15",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s37",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s45_7",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s47H_5",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s47J_6",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s58",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "117",
+      "en": [],
+      "source": "s5AAB_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s101E_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s101F_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s117_7",
+      "tc": [
+        4
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s118A_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s118A_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s118C_6",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s118C_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s118_5",
+      "tc": [
+        4
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s119A_5_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s119A_5_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s11_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s120_6_ii",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s123_ii",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s124_a",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s124_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s125_4",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s12_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s12_7_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s132_3",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s14_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s14_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s14_7_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s153_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s16_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s16_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s18_10_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s18_10_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s18_11_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s18_9",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s18_9_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s20_7_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s20_7_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s20_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s22_10",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s22_10_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s22_11_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s22_11_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s22_12_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s24_10",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s24_10_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s24_11_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s24_11_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s24_12_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s25_10_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s25_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s25_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s25_9_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s25_9_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43B_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43B_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43C_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43D_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43E_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43F_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43F_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43G_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s43G_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s44_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s44_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s45A_3",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s45A_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s46_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s46_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s47_2",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s47_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s47_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s47_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s49_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s49_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s50_4",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s50_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s50_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s50_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s51A_8",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s51A_8_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s52_4_a",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s52_4_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53B_9",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53B_9_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53C_13_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53C_13_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53C_14_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53C_15_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53H_i",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s53H_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s56_2",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s56_2_a",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s56_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s56_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59A_3_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59A_3_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59B_4_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59B_4_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59_5_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s59_5_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s60A_4",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s60A_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s60_10",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s60_9",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s60_9_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s63_5",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s63_6_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s63_6_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s63_7_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s64_4_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s64_4_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s64_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s64_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s65_2",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s66_2",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s67_2_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s67_2_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_1_a_i",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_1_a_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_1_b_i",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_1_b_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_2_a_i",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_2_a_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_2_b_i",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s68I_2_b_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s69_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s69_5",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s69_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70C_4",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70C_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70C_5",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70C_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70D_1_ii",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70D_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70_18_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70_20",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70_20_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70_21",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s70_21_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s71C_10",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s71C_10_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s71_6",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s71_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_3_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_3_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_5_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_6",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72A_6_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72B_4",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s72B_4_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s73_2_a",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s73_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s74_2",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s81C_2_a_i",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s81C_2_a_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s81C_2_b_i",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s81C_2_b_ii",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s86_5_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s86_5_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s91_3_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s91_3_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s92_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s95_3_a",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s95_3_b",
+      "tc": [
+        5,
+        2
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s96_3_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97A_2_b",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97D_3",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97E_4",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97I_3",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97J_4",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "155",
+      "en": [],
+      "source": "s97_1_ii",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "228",
+      "en": [],
+      "source": "s14",
+      "tc": [
+        1
+      ]
+    },
+    {
+      "chapter": "228",
+      "en": [],
+      "source": "s15",
+      "tc": [
+        1
+      ]
+    },
+    {
+      "chapter": "228",
+      "en": [],
+      "source": "s22_1",
+      "tc": [
+        1
+      ]
+    },
+    {
+      "chapter": "243",
+      "en": [],
+      "source": "s18_4",
+      "tc": [
+        4
+      ]
+    },
+    {
+      "chapter": "268B",
+      "en": [
+        1
+      ],
+      "source": "s19",
+      "tc": [
+        1,
+        1
+      ]
+    },
+    {
+      "chapter": "349",
+      "en": [],
+      "source": "s22_4A",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "374",
+      "en": [
+        4
+      ],
+      "source": "s15",
+      "tc": []
+    },
+    {
+      "chapter": "388",
+      "en": [],
+      "source": "s39_2",
+      "tc": [
+        1
+      ]
+    },
+    {
+      "chapter": "448",
+      "en": [
+        6
+      ],
+      "source": "s2A_7_a",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "449",
+      "en": [
+        5
+      ],
+      "source": "s47_2",
+      "tc": []
+    },
+    {
+      "chapter": "463",
+      "en": [],
+      "source": "s10_4",
+      "tc": [
+        3
+      ]
+    },
+    {
+      "chapter": "463",
+      "en": [
+        3
+      ],
+      "source": "s10_4_b",
+      "tc": []
+    },
+    {
+      "chapter": "483",
+      "en": [],
+      "source": "s18_2_a",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "483",
+      "en": [],
+      "source": "s35_5",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_3_a_ii",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_3_b_ii",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        5
+      ],
+      "source": "s55_3_c_ii",
+      "tc": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_3_d_i",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        5
+      ],
+      "source": "s55_3_d_ii",
+      "tc": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_4_a_ii",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_4_b_i",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        5
+      ],
+      "source": "s55_4_b_ii",
+      "tc": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        5
+      ],
+      "source": "s55_5_a_ii",
+      "tc": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        6
+      ],
+      "source": "s55_5_b_i",
+      "tc": [
+        6,
+        6
+      ]
+    },
+    {
+      "chapter": "511",
+      "en": [
+        5
+      ],
+      "source": "s55_5_b_ii",
+      "tc": [
+        5,
+        5
+      ]
+    },
+    {
+      "chapter": "537AE",
+      "en": [],
+      "source": "s7_2_b",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "537AE",
+      "en": [
+        6
+      ],
+      "source": "s7_b",
+      "tc": []
+    },
+    {
+      "chapter": "548F",
+      "en": [
+        3
+      ],
+      "source": "s34H_a",
+      "tc": []
+    },
+    {
+      "chapter": "548F",
+      "en": [
+        3
+      ],
+      "source": "s34H_b",
+      "tc": []
+    },
+    {
+      "chapter": "553",
+      "en": [
+        6,
+        6
+      ],
+      "source": "s47",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "553",
+      "en": [
+        6,
+        6
+      ],
+      "source": "s48",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "571",
+      "en": [
+        6
+      ],
+      "source": "s112ZP_4_b",
+      "tc": []
+    },
+    {
+      "chapter": "602",
+      "en": [],
+      "source": "s42_5",
+      "tc": [
+        4
+      ]
+    },
+    {
+      "chapter": "612",
+      "en": [],
+      "source": "s59_3",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "615",
+      "en": [],
+      "source": "s53ZVK_3",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "618",
+      "en": [],
+      "source": "s154_4",
+      "tc": [
+        6
+      ]
+    },
+    {
+      "chapter": "622",
+      "en": [],
+      "source": "s445_5_6",
+      "tc": [
+        5
+      ]
+    },
+    {
+      "chapter": "622",
+      "en": [
+        5
+      ],
+      "source": "s445_6",
+      "tc": []
+    },
+    {
+      "chapter": "646",
+      "en": [],
+      "source": "s26_2",
+      "tc": [
+        2
+      ]
+    },
+    {
+      "chapter": "68",
+      "en": [],
+      "source": "s37_4",
+      "tc": [
+        2
+      ]
+    }
+  ],
+  "withheld_both_nonempty": 15,
+  "withheld_locations": 226
+}

@@ -1,0 +1,31 @@
+chapter	where	observed	comparison	count	version	printed_source	en_key	tc_key	en_labels	tc_labels	route	basis
+115	s37	s32_1	operational / ambiguous	1	2025-08-24	s37	s32_1	s32_1	s32_1	s32_1,s32_1A	shared_key	Detention pending removal. The TC key also labels (1A).
+115	s4B_2	s11_2	operational / ambiguous	1	2025-08-24	s4B_2	s11_2	s11_2	s11_2	s11_1A,s11_2	shared_key	Conditions imposed on stay. TC (1A) and (2) share one key.
+122	s4A_1_a	s4A_1	ambiguous / ambiguous	1	2025-08-24	s4A_1_a	s4A_1	s4A_1	s4A_1,s4A_4	s4A_1,s4A_4	former_text	Former salary rate. Section 4A(4) directs the reader to the text immediately before 24 August 2025. Both editions reuse the key for (1) and (4).
+155L	s15A_1	s15_4_a	operational / missing	1	2026-01-01	s15A_1	s15_4_a	s15_1_a	s15_4_a	s15_1_a,s15_1_b,s15_3_a,s15_3_b,s15_3_c,s15_4_a,s15_4_b	shared_key	Due diligence links back to s.15A. TC uses a single key for seven paragraphs.
+155L	s226BZE_5	s226M_6	operational / ambiguous	1	2026-01-01	s226BZE_5	s226M_6	s226M_6	s226M_6	s226M_6,s226M_7	shared_key	Formula 23E identifies the intended calculation. TC also assigns this key to (7).
+155M	s16A_a	s3_1	missing / operational	1	2026-01-01	s16A_a	s3_3	s3_1	s3_1	s3_1	other_key	Application of disclosure requirements to authorized institutions. EN (1) has key s3_3.
+155M	s17_a	s3_1	missing / operational	1	2026-01-01	s17_a	s3_3	s3_1	s3_1	s3_1	other_key	Application of disclosure requirements to authorized institutions. EN (1) has key s3_3.
+155M	s4	s3_1	missing / operational	1	2026-01-01	s4	s3_3	s3_1	s3_1	s3_1	other_key	Application of disclosure requirements to authorized institutions. EN (1) has key s3_3.
+279	s60_2_a	s30_1	operational / ambiguous	1	2026-08-01	s60_2_a	s30_1	s30_1	s30_1	s30_1,empty	empty_duplicate	Refusal to register a school manager. TC has an additional empty nested node under (1).
+295	s5AA_1_b	s5_1_b	ambiguous / ambiguous	1	2022-03-31	s5AA_1_b	s5_1_b	s5_1_b	s5_1_b,s5_1_ba,s5_1_ga,s5_1_ma,s5_1_mb,s5_1_mc	s5_1_b,s5_1_ba,s5_1_ga,s5_1_ma,s5_1_mb,s5_1_mc	shared_key	Exemption provision excluding subparagraph (ii) in this source. Both editions share the key across six printed paragraphs.
+359	s29_1C_a	s12_1_a_i	missing / operational	1	2026-01-01	s29_1C_a	s12_1_a_1	s12_1_a_i	s12_1_a_i	s12_1_a_i	other_key	Qualifications and experience for registration. EN uses numeric 1 for printed (i).
+374	s102C_1A_a_1_D	s102B_2_a_iv	operational / missing	1	2026-08-03	s102C_1A_a_i_D	s102B_2_a_iv	s102B_2_a_4	s102B_2_a_iv	s102B_2_a_iv	other_key	Conditions in a school designation. TC uses numeric 4 for printed (iv).
+374	s102C_1_a_1_D	s102B_2_a_iv	operational / missing	1	2026-08-03	s102C_1_a_i_D	s102B_2_a_iv	s102B_2_a_4	s102B_2_a_iv	s102B_2_a_iv	other_key	Conditions in a school designation. TC uses numeric 4 for printed (iv).
+374	s102F_1_b_4	s102B_2_a_iv	operational / missing	1	2026-08-03	s102F_1_b_iv	s102B_2_a_iv	s102B_2_a_4	s102B_2_a_iv	s102B_2_a_iv	other_key	Conditions in a school designation. TC uses numeric 4 for printed (iv).
+413P	s56_2	s39_2	ambiguous / ambiguous	1	2025-08-01	s56_2	s39_2	s39_2	s39_2,s39_3,s39_4,s39_5	s39_2,s39_3,s39_4,s39_5	shared_key	Approval of an electronic record book. Read printed (2) separately from the transitional language in (3) to (5).
+442	s30_b	s21_1_l	operational / missing	1	2026-05-21	s30_b	s21_1_l	s21_1_50	s21_1_l	s21_1_l	other_key	Witness expense allowances. Both texts display letter l. The TC key ends in 50.
+514	s110A_1_b	s110_1A	operational / missing	1	2025-08-24	s110A_1_b	s110_1A	s110_3A	s110_1A	s110_1A,s110_3A	shared_key	Twelve-month priority period. TC assigns the same key to (1A) and (3A).
+514	s114B_1	s113_1A_b	operational / missing	1	2025-08-24	s114B_1	s113_1A_b	s113_1_b	s113_1A_b	s113_1_b,s113_1A_b	shared_key	Specification including description and drawings. TC uses the same key for (1)(b) and (1A)(b).
+514	s114B_3_a	s113_1A_b	operational / missing	1	2025-08-24	s114B_3_a	s113_1A_b	s113_1_b	s113_1A_b	s113_1_b,s113_1A_b	shared_key	Specification including description and drawings. TC uses the same key for (1)(b) and (1A)(b).
+528	s239	s238_1A	operational / missing	1	2026-08-01	s239	s238_1A	s238_1a	s238_1A	s238_1A	other_key	Index entry for dealing in. TC key has lowercase a and the printed label has uppercase A.
+528	s35_7_g	s41_5	operational / ambiguous	1	2026-08-01	s35_7_g	s41_5	s41_5	s41_5	s41_5,s41_6	shared_key	Copies made for instruction or examination. TC reuses this key for (6).
+537AE	s10B_2	s10A_2D	operational / missing	1	2022-07-28	s10B_2	s10A_2D	s10A_2	s10A_2D	s10A_2,s10A_2D	shared_key	Cross-reference to the ship provision. TC assigns the same key to (2) and (2D).
+537AE	s10B_2_a	s10E_1	operational / missing	1	2022-07-28	s10B_2_a	s10E_1	s10E_3	s10E_1	s10E_1,s10E_2,s10E_3	shared_key	Cross-reference to the direction provision. TC uses the same key for (1), (2) and (3).
+571D	s6	s3_c	operational / missing	1	2018-07-13	s6	s3_c	s3_a	s3_c	s3_a,s3_b,s3_c,s3_d	shared_key	Corporations. The TC key is shared by paragraphs (a) through (d).
+571D	s7	s3_d	operational / missing	1	2018-07-13	s7	s3_d	s3_a	s3_d	s3_a,s3_b,s3_c,s3_d	shared_key	Partnerships. The TC key is shared by paragraphs (a) through (d).
+581	s33_2	s32_5	operational / ambiguous	1	2026-09-24	s33_2	s32_5	s32_5	s32_5	s32_5,s32_7B	shared_key	Compensation decision by the Board. TC also uses this key for (7B).
+622	s358_7_b	s403	operational / ambiguous	1	2026-11-16	s358_7_b	s403	s403	s403	s403,empty	empty_duplicate	Deemed reappointment of auditors. TC contains an extra empty section node with the same key.
+622	s396_3_b	s403	operational / ambiguous	1	2026-11-16	s396_3_b	s403	s403	s403	s403,empty	empty_duplicate	Deemed reappointment of auditors. TC contains an extra empty section node with the same key.
+622	s398_1_b_ii	s403	operational / ambiguous	1	2026-11-16	s398_1_b_ii	s403	s403	s403	s403,empty	empty_duplicate	Deemed reappointment of auditors. TC contains an extra empty section node with the same key.
+622	s425_3_b_ii	s403	operational / ambiguous	1	2026-11-16	s425_3_b_ii	s403	s403	s403	s403,empty	empty_duplicate	Deemed reappointment of auditors. TC contains an extra empty section node with the same key.

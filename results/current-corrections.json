@@ -1,0 +1,88 @@
+{
+  "scope": "selected_current_nodes",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "verified_archives": 4,
+  "catalogue_sha256": {
+    "en": "3c1e99dc266900026e873c88c957f0718376b98ba897b46d0412c90c31908408",
+    "zh-Hant": "ee7de9de0f567e052af6610e74d3290abbd42c46cfba585c4d2a61cd3d0d5a62"
+  },
+  "extracted_nodes": 8,
+  "legal_assessment": "not_performed",
+  "results": [
+    {
+      "chapter": "522A",
+      "temporalId": "s20_2",
+      "check": "numbers",
+      "versions": {
+        "en": "2026-09-24T00:00:00",
+        "zh-Hant": "2026-09-24T00:00:00"
+      },
+      "status": "no_match",
+      "reason": "same_path",
+      "signals": {
+        "en": "33",
+        "zh-Hant": "33"
+      }
+    },
+    {
+      "chapter": "480",
+      "temporalId": "s46_3",
+      "check": "acts",
+      "versions": {
+        "en": "2026-08-01T00:00:00",
+        "zh-Hant": "2026-08-01T00:00:00"
+      },
+      "status": "no_match",
+      "reason": "same_scopes",
+      "signals": {
+        "en": [
+          "act",
+          "kind"
+        ],
+        "zh-Hant": [
+          "act",
+          "kind"
+        ]
+      }
+    },
+    {
+      "chapter": "192",
+      "temporalId": "s10_1_a",
+      "check": "level",
+      "versions": {
+        "en": "2025-08-24T00:00:00",
+        "zh-Hant": "2025-08-24T00:00:00"
+      },
+      "status": "no_match",
+      "reason": "exact_path_exists",
+      "signals": {
+        "en": "6(1)(a)",
+        "zh-Hant": "6(1)(a)"
+      },
+      "by_language": {
+        "en": "no_match",
+        "zh-Hant": "no_match"
+      }
+    },
+    {
+      "chapter": "520A",
+      "temporalId": "s8_2_b",
+      "check": "label",
+      "versions": {
+        "en": "2025-08-24T00:00:00",
+        "zh-Hant": "2025-08-24T00:00:00"
+      },
+      "status": "no_match",
+      "reason": "label_absent",
+      "signals": {
+        "en": false,
+        "zh-Hant": false
+      },
+      "by_language": {
+        "en": "no_match",
+        "zh-Hant": "no_match"
+      }
+    }
+  ]
+}

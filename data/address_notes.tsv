@@ -1,0 +1,41 @@
+chapter	source	count	route	basis
+109	*	1	otherInstrument	Section 46AA(6)(a) expressly lists provisions of Cap. 374, including s.111.
+112	*	6	schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+123A	*	1	otherInstrument	The table deals with inclusion in the inspectors' register. Compare the parent Cap. 123 s.3(7AA).
+123O	*	1	otherInstrument	Section 16(1) identifies the Minor Works Regulation. Check Cap. 123N s.24(1).
+13	*	1	otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+131	*	1	history	Section 29(13)(b) expressly specifies the pre-amendment s.8(1A).
+138A	*	1	otherInstrument	The labelling power corresponds to the parent Cap. 138 s.27(ca).
+148A	*	5	otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+155L	*	3	layout	In ss.281I to 281K, formulas interrupt the hierarchy. Check the printed paragraph following the formula and the XML segments labelled zero.
+155S	s81	1	otherInstrument	Rule 81(5) names the Capital Rules. Check Cap. 155L s.99B(3)(a).
+155S	*	9	history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+16	*	1	otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+161E	*	1	otherInstrument	Registration under the Ordinance is in issue. Check Cap. 161 s.8(1)(ba).
+174	*	2	otherInstrument	Section 12(3)(b) identifies the Guardianship of Minors Ordinance, Cap. 13.
+17A	*	1	otherInstrument	Rule 58(1) identifies the Demolished Buildings (Re-development of Sites) Ordinance, Cap. 337.
+192	*	1	otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+227	s8A	2	review	Despite both references in s.8A(6), s.69 is a repeal marker. Check the 1996 costs legislation and savings.
+227	s122	2	review	The target appears as s.119(a). Check the printed hierarchy s.119(1)(a), the earlier arrangement and the connected reference in s.116(2).
+234A	*	1	review	Rule 254(a)(iii) uses 239(k)(i). Compare the fuller reference in r.248(b)(iii) and the actual hierarchy in r.239(1).
+362P	*	8	otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+372	*	1	history	The scheme was described in former s.10(1)(c). Section 10 was replaced in 1998. See the related editorial note in Schedule 2.
+426H	*	3	otherInstrument	The actuarial certificate obligations refer back to the parent Cap. 426.
+461	*	17	otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+482	*	3	otherInstrument	Section 9 applies Limitation Ordinance provisions, Cap. 347.
+485	*	3	otherInstrument	Sections 34J and 34K refer to the Securities and Futures Ordinance, Cap. 571.
+485A	*	4	otherInstrument	Sections 39 and 75 concern obligations under the parent Cap. 485.
+485H	*	3	otherInstrument	Rule 2 defines a section 17B application by reference to the parent Cap. 485.
+541B	*	8	layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+588B	*	2	history	The provision specifies the pre-amended Ordinance and pre-transition registration.
+591	*	1	history	Section 1(2) to (3) has a combined spent marker. The definition concerns a historical appointed day.
+599	*	1	history	Section 17 expressly preserves regulations despite an earlier repeal. Section 16 is marked omitted as spent.
+620	*	2	otherInstrument	The section specifies provisions of the Legal Practitioners Ordinance, Cap. 159.
+628	*	4	otherInstrument	The section heading identifies s.8 of the Insurance Ordinance, Cap. 41.
+633	*	17	amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+637	*	1	otherInstrument	Section 76 concerns winding-up provisions of Cap. 32.
+651	*	5	amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+658	*	2	amendment	Sections 94 and 95 amend provisions of the Buildings Ordinance, Cap. 123.
+A305	s106	1	otherInstrument	The cited section is in the Magistrates Ordinance, Cap. 227.
+A305	*	72	amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A405	*	4	amendment	Sections 13 and 14 amend other enactments. Read the amending headings.

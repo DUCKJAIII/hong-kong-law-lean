@@ -1,0 +1,2060 @@
+{
+  "observed": "2026-12-12",
+  "chapterURL": "https://www.basiclaw.gov.hk/{lang}/basiclaw/chapter{chapter}.html",
+  "articles": [
+    {
+      "number": 1,
+      "chapter": 1,
+      "en": {
+        "sha256": "b13318d0e5b5ff2e86017330f515b40b9990dd0f821bc4387edf52ecd85363dd",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "95553dbc523eed2752c553ead127996adb588b73d1e8208576d52c9937c0da0a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 2,
+      "chapter": 1,
+      "en": {
+        "sha256": "764a39d15fb17bfb96f781382dcf595b389e3184ff23aad24f875cf29ffb44d7",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "cf6dfff9c4f28e68b6279d77ee96c98e4af288c65801c9eb2dcc385dd5df6485",
+        "tokens": []
+      }
+    },
+    {
+      "number": 3,
+      "chapter": 1,
+      "en": {
+        "sha256": "4e95af4ad1326657766c48c6640c163b5b5b480fc53366601b1841d01c8821e9",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "3a83963275f6cbd1de0984cf3f5cb1414d00d3ba5f99bf01cb9edd0704a87ddc",
+        "tokens": []
+      }
+    },
+    {
+      "number": 4,
+      "chapter": 1,
+      "en": {
+        "sha256": "2d2774bd420e6790f80bb54ad91f50ac2609d0166fb732e82347fe70f532da2b",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "215b628d91ba64949de85a6ae8817cf7173d21eea037e493b06aab7afbeaaff4",
+        "tokens": []
+      }
+    },
+    {
+      "number": 5,
+      "chapter": 1,
+      "en": {
+        "sha256": "468facc5a0e22a23a8b060f4e0015005f18721a7b362f299bc067a9d49caccf2",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "725d490c89e310f2becb253ca124d2575d830824811dd94a7be36eb6eb032775",
+        "tokens": []
+      }
+    },
+    {
+      "number": 6,
+      "chapter": 1,
+      "en": {
+        "sha256": "8b7e75d50c03ce7379a66ca3b045680bfdaa85e435840f0b9d0bbca27915fe28",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "dbfad5e975fe4686d302b32cd5e8d803eeacf8a86ac9609458becead2f6cfbae",
+        "tokens": []
+      }
+    },
+    {
+      "number": 7,
+      "chapter": 1,
+      "en": {
+        "sha256": "80443347b0b4a2c8e9bd22e628de4f2cf08a078ccfd64d6018e06e52459aa7a9",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "fc49a39baeea1ddc62fbcf5c1b0a62217152105f85de45b392da442c8d94e0cf",
+        "tokens": []
+      }
+    },
+    {
+      "number": 8,
+      "chapter": 1,
+      "en": {
+        "sha256": "f8f4b1b6c4c492df6776cfa2e5cd7f62e222f87cf4c6981c898bbe6841465b91",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2b898e4732f53027dd4ad8527e10dfe48ab5552f7f8e38a88d67de257a99baab",
+        "tokens": []
+      }
+    },
+    {
+      "number": 9,
+      "chapter": 1,
+      "en": {
+        "sha256": "8621aa226ce61a716f4c13a55284e2083ce774e4ce5f8e4597b988229dc33d10",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "47f855439d5927662df5f4fd0e80da8a21d3ade56d156a531c6c461e78fa592b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 10,
+      "chapter": 1,
+      "en": {
+        "sha256": "66e4ae773085ede471451bd33946eb0bff1d83f1df002f5fba1e206a6b40081a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "d7f5b8e4a7ca75a81e3aaddc07bfb173919fd45fdcef33ad510f6b0c245aaa92",
+        "tokens": []
+      }
+    },
+    {
+      "number": 11,
+      "chapter": 1,
+      "en": {
+        "sha256": "18a48907c6303ee414bde0c39093c07f324a36efad09da40961a1bc9c39ca707",
+        "tokens": [
+          "Article 31 of the Constitution of the People's Republic of China"
+        ]
+      },
+      "tc": {
+        "sha256": "0ca00839fbadae9a742e2e821a5776722f192ae80ad7b1dadec31f872c79cbe6",
+        "tokens": [
+          "中華人民共和國憲法第三十一條"
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "chapter": 2,
+      "en": {
+        "sha256": "fb4c1da997ed29af306e9a7bc4c63e2d665d18ee000fe35ffc02a13ee98942cb",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "50a6a5c85cf0ac0065f64218ae6a4f88d9d67e5368373a64fd0e24d29cbe4081",
+        "tokens": []
+      }
+    },
+    {
+      "number": 13,
+      "chapter": 2,
+      "en": {
+        "sha256": "1727cd7f7052855e13f0cb5847a104976cadb10fe49e9168209a11e1449c9ce0",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "600bc245f1e01fbafd20ef22b9e9ff2c46a4daa3a2ee9f3eee6e90b6a459097e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 14,
+      "chapter": 2,
+      "en": {
+        "sha256": "af628e74a04d463a64625179ace03c5263976cf7ba5284d204f5cb77cc30ad7c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "4b45c67ca508edb1ed095172815e1e6f3d332006b06ff34103c12c3865b96f14",
+        "tokens": []
+      }
+    },
+    {
+      "number": 15,
+      "chapter": 2,
+      "en": {
+        "sha256": "eec0931f7b7f7e8a315c91d31792948feb01c07342eb1e770948a66911199adb",
+        "tokens": [
+          "Chapter IV"
+        ]
+      },
+      "tc": {
+        "sha256": "8be7a70dad239fb211c5d454c8db12b895fa92402a6e8fda45d986ab5b8f14b5",
+        "tokens": [
+          "第四章"
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "chapter": 2,
+      "en": {
+        "sha256": "b469c30fd8bd5c42898772ec61cee2d5db4a5e16d6be2f1be73b137857ef62ac",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "0b2ef016573d82a1c41a694a02fb212b7ea1ee96f8e71ee6a201b53948ae34f7",
+        "tokens": []
+      }
+    },
+    {
+      "number": 17,
+      "chapter": 2,
+      "en": {
+        "sha256": "1116ae975c7f1f840d9b9c77edac07c1d6dce54bce79837b71fffaa967348ef2",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c2c725f0faf74d39354c155950d6dc074281475c3b52220f9cc3d0357fdb7921",
+        "tokens": []
+      }
+    },
+    {
+      "number": 18,
+      "chapter": 2,
+      "en": {
+        "sha256": "95e6396555a3a86b8965178afc2ee22ccccb4ea4613bbcb7d89181debb65c269",
+        "tokens": [
+          "Article 8",
+          "Annex III",
+          "Annex III",
+          "Annex III"
+        ]
+      },
+      "tc": {
+        "sha256": "bd02c3262ee94dca00a51c865a07f01e67875bb9281d58a0521a5dbf72874761",
+        "tokens": [
+          "第八條",
+          "附件三",
+          "附件三",
+          "附件三",
+          "附件三"
+        ]
+      }
+    },
+    {
+      "number": 19,
+      "chapter": 2,
+      "en": {
+        "sha256": "e3bcc2d2e30cf6708223df494fece6dba73c887d3b35bb6970e5cb4d4b135989",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "7ac4a8b543f77a934e4fab8a0418ee7904ab9cd9fbe93ed478c96a59dddaa0ef",
+        "tokens": []
+      }
+    },
+    {
+      "number": 20,
+      "chapter": 2,
+      "en": {
+        "sha256": "9f033f5434b08dfe843e517ef4bec3be238c466c49689b931a2518d32ee3f374",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "a6abc827a8297b461ad5dd02cea739e116fd574acb990f1daca4b44846dac07d",
+        "tokens": []
+      }
+    },
+    {
+      "number": 21,
+      "chapter": 2,
+      "en": {
+        "sha256": "bf67bb8f1d98a42f02e06496c3a80a53f48f93237f5fcd784f49b692af68d4f7",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "4e07a65dfd95fdc981822277a95f45fa555fedd3bb7e980cb64cd52665b57f54",
+        "tokens": []
+      }
+    },
+    {
+      "number": 22,
+      "chapter": 2,
+      "en": {
+        "sha256": "2963a5db2fd839ddc7155cd7dd8fd91ca4266b72a9c9b567ce9e70c275b5bfb0",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9475f421bca2a753292da17fa2e1a6d575a4163a7ff96bc0e1272dc0b47fd69b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 23,
+      "chapter": 2,
+      "en": {
+        "sha256": "23d1deb2c6b01268b64cea1dc22d7791c67afaa3909426e7619906bf0aea4925",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b4ab2d0af135e99c082889aab0639c270f4b8522b6fd123d6e267e83870a7c1d",
+        "tokens": []
+      }
+    },
+    {
+      "number": 24,
+      "chapter": 3,
+      "en": {
+        "sha256": "46851dc1101207dc62881267d75d1586977bc4de2d2b92c122fb469bdb794e41",
+        "tokens": [
+          "categories (1) and (2)",
+          "category (4)",
+          "categories (1) to (5)"
+        ]
+      },
+      "tc": {
+        "sha256": "1d166ed4edc7a9aee7fc53348c6e872946cafd2e4ca856765e0e4fa6d6608eab",
+        "tokens": [
+          "第(一)、(二)兩項",
+          "第(四)項",
+          "第(一)至(五)項"
+        ]
+      }
+    },
+    {
+      "number": 25,
+      "chapter": 3,
+      "en": {
+        "sha256": "93234e8dcc36ab4083935d8a9cf832e2ae96547dd4846ccb9b2627480cff9fee",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "18fbdfd28c83c1ef3081567b7f319f375462f9d1a09b9bafdd3b82fb6b1d6354",
+        "tokens": []
+      }
+    },
+    {
+      "number": 26,
+      "chapter": 3,
+      "en": {
+        "sha256": "bca01a10667bfc7fa8b3483f2079bd782826174a6cf10a5218068b8e8c15d221",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "69e5ecf68d461c6a4c0d211fd42957a44dcfdf55d70eef0e601100d6f34565c9",
+        "tokens": []
+      }
+    },
+    {
+      "number": 27,
+      "chapter": 3,
+      "en": {
+        "sha256": "05c2ac5a272f2c168d64d75d60600b9962a1039b37c3de4c9312979a685c6e4f",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "09684a1101ac98b965d72dbb76768926f19f3a1915f000097e489d87f0b52150",
+        "tokens": []
+      }
+    },
+    {
+      "number": 28,
+      "chapter": 3,
+      "en": {
+        "sha256": "128a0f10170dcacbcac3791d2ab9d5afb6a1b3775ab20fb3417147a02885cf25",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "1878762bd2487833adcd40781e8c3465a831d6efdf394f321c9b52be344fd080",
+        "tokens": []
+      }
+    },
+    {
+      "number": 29,
+      "chapter": 3,
+      "en": {
+        "sha256": "81fffca1c8e90917da90f22423f6231422b7b67a26013759787172a3ff87d45c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b4775b2f499f2aa596d567af36fa29c200f2db478ecf56406e5c5d05919aac3d",
+        "tokens": []
+      }
+    },
+    {
+      "number": 30,
+      "chapter": 3,
+      "en": {
+        "sha256": "6ac59b7018d1fae7448b775643c7f00bf58e72edf35a29e51f49bdfafb2ab6cf",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "00c4812da49579db47d21547614a70a34c078883919d0495b4ba67d569f24a40",
+        "tokens": []
+      }
+    },
+    {
+      "number": 31,
+      "chapter": 3,
+      "en": {
+        "sha256": "c4c543a965cc8ac8ac2f7cf8b42abbf63a093b4f8acc6acfb06764fc2124754b",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "28fa62434211c65da7fb10f9970a05a53e4461eb4193e3f0da7c06cc87a877a9",
+        "tokens": []
+      }
+    },
+    {
+      "number": 32,
+      "chapter": 3,
+      "en": {
+        "sha256": "bb4145549983287e69146b13bc436771c9c7431906525d69c1d55440ee77b457",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5712da1a16b8542690e72dcf3088d8f43fb11b97bf7456dfa7a19daee9ef8c1f",
+        "tokens": []
+      }
+    },
+    {
+      "number": 33,
+      "chapter": 3,
+      "en": {
+        "sha256": "f082ab3f569802758be7ef2586127db6c64a0d552dea2471e05509e91517230c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "36888060c454e3cd9bc98f4279d9421fc8d2d064d8126be6ff3bba2e92d91cb0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 34,
+      "chapter": 3,
+      "en": {
+        "sha256": "174c30c1105dc51bfe6a81583e60566af072d804ead6433cbdffdb258d290174",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "43faa6a045cea3e252de793d2c37f7e478028f66c56605c0654e3a1b08c2fb8a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 35,
+      "chapter": 3,
+      "en": {
+        "sha256": "f0991efe45363a2fa156e6e649c30a932356a9c1380a38cafbc7992a6c228c0c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "83dd8daab2f1ac5ae4ab0df9b11f12fc2f40615cd0573a4689ad53f21545cb3b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 36,
+      "chapter": 3,
+      "en": {
+        "sha256": "708651b1c9410a7522a2e9ae253bebd65a0b8cfb32313fb855d6d2439ad191a7",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "d9d68465805425e160cfcdb8f420dc8761d9a87b6d2c48e86594fb643b767721",
+        "tokens": []
+      }
+    },
+    {
+      "number": 37,
+      "chapter": 3,
+      "en": {
+        "sha256": "de2de9338f859f83eb7441a861ea984711ed680ad6ff18a394e63b163c767bcd",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2bddf805f47b8567925dd26c64d248253e4c4ce1f8f01aeda54778b6d001ff1a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 38,
+      "chapter": 3,
+      "en": {
+        "sha256": "7c98be5c6693ffbab003361be4f7f4230e5a7e28e6d584492d1f3a6237f8190a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "919d3708c75a34f241d9ffa8c9a8f7c334b46cd4cfe69a8e98a6e6e401e3777f",
+        "tokens": []
+      }
+    },
+    {
+      "number": 39,
+      "chapter": 3,
+      "en": {
+        "sha256": "6f43908acc1a8afbcc4478f41bbf32da4a594d52b11d9a7124a278ff7dbf40cd",
+        "tokens": [
+          "preceding paragraph of this Article"
+        ],
+        "block_sha256": [
+          "0c61120f675acf52b044983b810979d856ddf60324d446878263ecc384b9789a",
+          "5cc8c7368bec4bc444632acb109187319252875e3a25278ff22ab5f220aaefdb"
+        ],
+        "mention_blocks": [
+          2
+        ]
+      },
+      "tc": {
+        "sha256": "9aa5054071e76cabb8dc00dacd454f001e78e95eab32542401022bc20878dbbe",
+        "tokens": [
+          "本條第一款"
+        ],
+        "block_sha256": [
+          "78b731371b27f0778f48a2f58b09255cb0c35bf15797384217aaa53f43c8c5f3",
+          "53963c1fcfeba55f418e12752df8e2e1d37a4accefc6a19269ceb4032208ed23"
+        ],
+        "mention_blocks": [
+          2
+        ]
+      }
+    },
+    {
+      "number": 40,
+      "chapter": 3,
+      "en": {
+        "sha256": "beafcf35de17f9b265defc0c90ea980860126dda4551221b2e885483792fa8fe",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "8cc860306cafa1f55fb6589d0f765cd307818afa58e3fddb5b762c7940893161",
+        "tokens": []
+      }
+    },
+    {
+      "number": 41,
+      "chapter": 3,
+      "en": {
+        "sha256": "75578a41b294597429837b6ab5b25659cb444e7f6485292c0868aa61c12b7e87",
+        "tokens": [
+          "this Chapter"
+        ]
+      },
+      "tc": {
+        "sha256": "a42072df898a96881fa7a3584edf2a2cd01048043710df1e0e78ace7612267f6",
+        "tokens": [
+          "本章"
+        ]
+      }
+    },
+    {
+      "number": 42,
+      "chapter": 3,
+      "en": {
+        "sha256": "91fb978b73322d41a0689d2634fd22c48d74c6201e75d0229e74c8f062ef7d44",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b2fb3029e92fc17c104d88c69a12f7c126b7efe77d4f615ef48f2e98cc111f08",
+        "tokens": []
+      }
+    },
+    {
+      "number": 43,
+      "chapter": 4,
+      "en": {
+        "sha256": "fc94f718aab91f2a00b0941820dcec8597d95d33e809cd6d0e59ff68edae989c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e3b4d79ff26a3225929a8fd40a38b5e2c0c9bd8ee048948047e37af12dcb8d23",
+        "tokens": []
+      }
+    },
+    {
+      "number": 44,
+      "chapter": 4,
+      "en": {
+        "sha256": "267cb591debd1596d3928f7a737c8f69307884b6dd8f90a0c26829bb569ceecd",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "84cff3c636baee92038bed85f914ab64e5085b42f19463e17ea532c0938ee654",
+        "tokens": []
+      }
+    },
+    {
+      "number": 45,
+      "chapter": 4,
+      "en": {
+        "sha256": "39104726ccdba55a78dc608e143c77a138ca0df7d6883c8b0f18557d94351f00",
+        "tokens": [
+          "Annex I"
+        ]
+      },
+      "tc": {
+        "sha256": "e2dbe6b03ecb4be66cb463d43931ab6fcda127c72492c93c1f06a72b80ed9626",
+        "tokens": [
+          "附件一"
+        ]
+      }
+    },
+    {
+      "number": 46,
+      "chapter": 4,
+      "en": {
+        "sha256": "74baa8ca10858b8b335c4938f743c5c9bf5b8a1bc7ec28d7645bb9865c4e9c77",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "aa1fee39c63aece07b892a2e95ec7fddd3fa0e5d50ec12e1654cad33a7e175ea",
+        "tokens": []
+      }
+    },
+    {
+      "number": 47,
+      "chapter": 4,
+      "en": {
+        "sha256": "0d3f0f81b3f096918c48709d88ebb7784ece0ead6d5ac16dce2e504fe8cf8eaa",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "26a3e2dc9983824c43ada72dd905fc99b277cd13a4c041cd1f97aaf1a60c36cc",
+        "tokens": []
+      }
+    },
+    {
+      "number": 48,
+      "chapter": 4,
+      "en": {
+        "sha256": "c4b0af9714c4149cb2aa189a536132daf4eb071914c0230145863f29fef5f90c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "88f3f404be7e9851090ce6606f1efe42d3543988a961d16551998db2a366fe9a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 49,
+      "chapter": 4,
+      "en": {
+        "sha256": "475dfab4ccd7238aad785f6b76ae1a64cff7e7fa690b600fc5e7381fb9e396f6",
+        "tokens": [
+          "Article 50"
+        ]
+      },
+      "tc": {
+        "sha256": "91d873e00673930489e05c80685d6877ec8a7eb9edabbe0585da7c035d0da9a1",
+        "tokens": [
+          "第五十條"
+        ]
+      }
+    },
+    {
+      "number": 50,
+      "chapter": 4,
+      "en": {
+        "sha256": "5dd5083bfab7d976dbc06dd62a77bd3aca716d417cfaa241c3c06988596af084",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "40dab1bfd1f582fd55e3b0a1e8b2b6c3de310345315430eb43d4b2f688432626",
+        "tokens": []
+      }
+    },
+    {
+      "number": 51,
+      "chapter": 4,
+      "en": {
+        "sha256": "f9ccc670021c4a203d8b448e9a54da6d743722c04b8bc77c6dcbee791d60c741",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e2e20fb1158ca00f0f3e1a7a2574fa3a03b1a3cdd4f1001bec33bd858a084081",
+        "tokens": []
+      }
+    },
+    {
+      "number": 52,
+      "chapter": 4,
+      "en": {
+        "sha256": "f83c68cf29b8c528b721e0e6bec1bde469c1a733e2f84259dea9d7043225f5e7",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2f58e5ca86cde18a8a440be6e6a39010e4e9d983eaa18c79c7a40b98ad41aae1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 53,
+      "chapter": 4,
+      "en": {
+        "sha256": "55dc353998df42378abe25aa96936fd3ac47e700fa740c2961004435de51f0a3",
+        "tokens": [
+          "Article 45",
+          "preceding paragraph"
+        ],
+        "block_sha256": [
+          "d0097034454250ea7704f4b2ab28aa02ef4bb779d6dd2d6b1f3331e0e88a8328",
+          "8ff2f708f4402d9f441881637906a2751d4054620d3efcc2d049b20eab9037a7"
+        ],
+        "mention_blocks": [
+          2,
+          2
+        ]
+      },
+      "tc": {
+        "sha256": "3f47d92ea4b81c1a1b4b25702fa356ab33e4807c15c38baf6973057937d8bc1f",
+        "tokens": [
+          "第四十五條",
+          "上款"
+        ],
+        "block_sha256": [
+          "0fa59dd2e653098984d998fba2ee7dfbb54082c01f54a89d44a764897eeac840",
+          "ea4cecbff8a04cf824a3101a7e8cf4b516a018168d61da003c78fd63df1687ac"
+        ],
+        "mention_blocks": [
+          2,
+          2
+        ]
+      }
+    },
+    {
+      "number": 54,
+      "chapter": 4,
+      "en": {
+        "sha256": "a8cd51b82057400648ba9efd0ec58c4a1a28da3dd1df1d27e1267a6222ba1d9b",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b663b971648b7e27dc0194f629492fed84fde1ed64944b28d53aa4a44c8a4070",
+        "tokens": []
+      }
+    },
+    {
+      "number": 55,
+      "chapter": 4,
+      "en": {
+        "sha256": "09a9f5725e40163d54a92b8268d794063c725776aeba966cdeba762ec5cca67a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "034a6fef9b7b92a73d47091d338ec5e29c983715910a31e85dab6b5241ed49f8",
+        "tokens": []
+      }
+    },
+    {
+      "number": 56,
+      "chapter": 4,
+      "en": {
+        "sha256": "1049b8d079bef6d00d9cc57b75e0977b6fc501c634651325af9d8e4bd2646810",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2b76c8049967d35d1e5d2196bff16e98ec4206bd7e28c406f6fb6ed0688d3b6a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 57,
+      "chapter": 4,
+      "en": {
+        "sha256": "81cd67f6e5c57432438c49ff58293cb204ee33b9b2618886b2a707afd92f1e16",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "1064f682c919e238ca7da7440958e9e313e7f016c96706a02bc0139d41cb766b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 58,
+      "chapter": 4,
+      "en": {
+        "sha256": "f65ef8a085d23781e7227d9f35fbb9b7ed8ede414460b59ed5db54e88e9319bd",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "6129979013d03b2f8d646edf3d3ef7a65e9de5660b79feb6d148a7c98abbdfc0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 59,
+      "chapter": 4,
+      "en": {
+        "sha256": "e4bea28d4c0c2a900f6d9c60fee469e5fbf8ad1e011507cc9b99701ed5a29647",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "8a1e176bc848a1f80a4cca3ed5d445845347c8847c2bc350b0c90af290c24928",
+        "tokens": []
+      }
+    },
+    {
+      "number": 60,
+      "chapter": 4,
+      "en": {
+        "sha256": "6fa5fde9ff9dd41adc7422eca0470b624b17853287fa9e525e96f00533aabd86",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2f66cc7c7847f451775a4fecb74b386cda0e54642df886e7fff381c72b35abe0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 61,
+      "chapter": 4,
+      "en": {
+        "sha256": "6bcf084e3d770651b2783de34f68373ebf7fa1eced5ecac1fc8a308b61c51b85",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "1fbc3bce07c1bdd5798a9828e16f0336ad1a5fb1fe92b22a37a2fea3d07db1a5",
+        "tokens": []
+      }
+    },
+    {
+      "number": 62,
+      "chapter": 4,
+      "en": {
+        "sha256": "232b9920b34087d2cc8ecf9f399dc79b56f3a0ef6753ea326f98e99c05602b47",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c84d72d9cae21dd59ac9fdd790ed2865b53855ae54ad4e52c0b128abcf9d0d1c",
+        "tokens": []
+      }
+    },
+    {
+      "number": 63,
+      "chapter": 4,
+      "en": {
+        "sha256": "a411da17373a390c49e735e4875b74f9054288f300854f03f50e7b1bca3b5e26",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c8da46379b8970dc14d6f7557321937f9eda151499353559b4c4c8fbe2bfe8c9",
+        "tokens": []
+      }
+    },
+    {
+      "number": 64,
+      "chapter": 4,
+      "en": {
+        "sha256": "54a55f6ab64a4561b733684645f79f146cd1d4b34555dc2ab07cdbaf619a8505",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "a310ca2af5d766ab8ee223ebf64dadb0739c99d1e477b6236d13feb0d6a10e8b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 65,
+      "chapter": 4,
+      "en": {
+        "sha256": "4e0416ae840305fa461587a70e2a7495dca0dd49c13dcc52189ec34b61fc9e51",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c8459208b82d0282f8de7f7967a70e2f2c92c1e05e4b1b5403f82b785ec7e23a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 66,
+      "chapter": 4,
+      "en": {
+        "sha256": "343cb68b9f5b40fd28aaa2e418781907c8279b09f42017a214e682d6e6084682",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9d52b1a2e6b49ab651f0edd0c5ed6c97240d59d59ed7ff6fa1f4f9a518a137e1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 67,
+      "chapter": 4,
+      "en": {
+        "sha256": "d9820b7d7c16a0007e1b6c4df908d8f842887a1dcdc6c0ad7c5d1795678e075d",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "f00153417fd52b4d09aff953a57da7363573785350f258c8650d6876a2cc3b57",
+        "tokens": []
+      }
+    },
+    {
+      "number": 68,
+      "chapter": 4,
+      "en": {
+        "sha256": "4d4b872a2a34a5bcc91b30900bdb0d040585da3b031ec79d98527a590b7f0c43",
+        "tokens": [
+          "Annex II"
+        ]
+      },
+      "tc": {
+        "sha256": "25402315cfb81b17c9bcfcc68f3361e682031bbbbe5b15922e472e90a7834e00",
+        "tokens": [
+          "附件二"
+        ]
+      }
+    },
+    {
+      "number": 69,
+      "chapter": 4,
+      "en": {
+        "sha256": "dc1fb9f550ca60626d4ada37d2103ca7a0f7501e8cb3c2e8b107048e23fe0d2e",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "696d8c84c51fb6260cbfa73d979e3910c7e02dd7ff88fd8c7c428816544213f6",
+        "tokens": []
+      }
+    },
+    {
+      "number": 70,
+      "chapter": 4,
+      "en": {
+        "sha256": "2c224311176ca055e3b9166efc2654025772bfa0e3b709aaaf1a9d645d82c24b",
+        "tokens": [
+          "Article 68"
+        ]
+      },
+      "tc": {
+        "sha256": "4c220cb04ece8a39848c78f0754e1c327cb8e2f5c959ff210ea301e7952e942d",
+        "tokens": [
+          "第六十八條"
+        ]
+      }
+    },
+    {
+      "number": 71,
+      "chapter": 4,
+      "en": {
+        "sha256": "0e2792336e6d8423c480d55e1cb4188a65de9187aec23eec6b5ca772c28ac716",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "94c666ba41a9cd3d9973d07719a56b84acdc1499dbf5926ad6d0e6b132a3390a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 72,
+      "chapter": 4,
+      "en": {
+        "sha256": "358b68220f060256dc2d935a5348cd046fbb86e773f11c4c83c0b77fade4bc52",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "72ee8f258f1358eec72a69136d10b3a32780d8fa1693d2bf9bdf109674acf49b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 73,
+      "chapter": 4,
+      "en": {
+        "sha256": "5b6ed0fc7ac3f165fe34fcf8c7c6169d9d010c4a86a81ea8ba04174ac82a6692",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "19842f043a65e74cbd08045630e8aab8976864a771293c6d6d56033298a062bf",
+        "tokens": []
+      }
+    },
+    {
+      "number": 74,
+      "chapter": 4,
+      "en": {
+        "sha256": "42758c0001e116ee66680f357c671cd2b26b944b2d2b3f04e01e666f242b6ba2",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "8297f048a3457747ce402c44e4876500573c86621ccaaaba254008f6f951c1d7",
+        "tokens": []
+      }
+    },
+    {
+      "number": 75,
+      "chapter": 4,
+      "en": {
+        "sha256": "8f44a10315eed525dd78bd26ff96c93fa2e325c8b72dbb72bb680428680aab98",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "302a94e2d63c9b3933b4e4b0842f2e59be547db13badd61141c01b72dffbf1ee",
+        "tokens": []
+      }
+    },
+    {
+      "number": 76,
+      "chapter": 4,
+      "en": {
+        "sha256": "fbf4fc25c278f53548b7b349c1295b3aff648265f48a92eeb2cff8827f7d1377",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "392a4f1b63496a1c42d79b54b40bb0b3b6faad0271abc327723d0e71be58eee4",
+        "tokens": []
+      }
+    },
+    {
+      "number": 77,
+      "chapter": 4,
+      "en": {
+        "sha256": "f8e69a59d7d5309041a9ef9212dfce37a667fb03e84f29d71fc2203833133859",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "02456b22d03722579cf9c108da297fa8e82675fdd618f6c6bbffc475ae3253e7",
+        "tokens": []
+      }
+    },
+    {
+      "number": 78,
+      "chapter": 4,
+      "en": {
+        "sha256": "3b7ce79c76b30ac0118102824cd4c7615a85178d249adfec4130b7d222ead749",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "133fdc3b48ead3ab85919266b1ae94a37ca7381c7f32c2870acefdf49a66621a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 79,
+      "chapter": 4,
+      "en": {
+        "sha256": "bf6cf708b6ec4b8667f0a68afce1b6e12c503bec8d1ef37adfc2e448d4a24901",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "fe6baa70a8bf07fb07d114f6695b8ef93336a3084b70cc2575fb5e7eb93803fa",
+        "tokens": []
+      }
+    },
+    {
+      "number": 80,
+      "chapter": 4,
+      "en": {
+        "sha256": "6028ceb145833925b2dce497fb84b3ee20a2cbbc19a59c7542a56c387bfc2ad3",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "194a5338144440c16ac6e24b6950ca7cb7ce9dfd9fb72683096c08e95831885e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 81,
+      "chapter": 4,
+      "en": {
+        "sha256": "ab82076ec4cc3129667f8c0fd0ab458e0b47c179164376beda4cbd3878a93b52",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c5e68c3713c2a63844274ce9a12778ba2429524f4be151758515f7765f057da7",
+        "tokens": []
+      }
+    },
+    {
+      "number": 82,
+      "chapter": 4,
+      "en": {
+        "sha256": "98f87b61add1d83e7c99805c9f89eddf541d54f456299da9e80d138947ab6876",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5da00922818c010bebe7d15874623505cdc104bd367785602eb5b9566e607122",
+        "tokens": []
+      }
+    },
+    {
+      "number": 83,
+      "chapter": 4,
+      "en": {
+        "sha256": "e87df7e32377972ac449e7260d0eec8f8947af09244950588b88fe273fbb4758",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "a2005e146f9df925eca0561d5a7ac9fdb903d99af87fed1c8526af0a30c919da",
+        "tokens": []
+      }
+    },
+    {
+      "number": 84,
+      "chapter": 4,
+      "en": {
+        "sha256": "da1596c2741ac2069e1dca44ca34cd5ab883969eaccc76bb8a105719180147c5",
+        "tokens": [
+          "Article 18"
+        ]
+      },
+      "tc": {
+        "sha256": "5cd6a349a171437f49249e0b11e0f848f45b15c47e78fae2528405ad2ef10bf4",
+        "tokens": [
+          "第十八條"
+        ]
+      }
+    },
+    {
+      "number": 85,
+      "chapter": 4,
+      "en": {
+        "sha256": "1ece3aa0c14b942ebfd50f9cb19a4a41b4292c9fdfc279c8b498eb82fc1872f0",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c75c53e51ef58c998e1b1b023862b1b82f6dd2073099c106a380964b45474252",
+        "tokens": []
+      }
+    },
+    {
+      "number": 86,
+      "chapter": 4,
+      "en": {
+        "sha256": "783b365eac146a4d95bae1a5679411225e459cbc577e060a37e2a8e8491d1a5a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "912ec5c1ec2e01094e8323600fd7a78986ccf9b103c3a79bc4d09b33af9fa9f1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 87,
+      "chapter": 4,
+      "en": {
+        "sha256": "61b45ca33d44366fe6a39a836c1b241244a77f7c270c614f1c19a1994bffab6f",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "4861ad26e1a778766412a499df5f5168b937313947055bf0a5ee3c7e5c574c13",
+        "tokens": []
+      }
+    },
+    {
+      "number": 88,
+      "chapter": 4,
+      "en": {
+        "sha256": "01424eb0cadad95d90f4f8a6a54a95121551ec8a9bf308875280651cf2af3131",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c89595ec2b9dfd040045a94db433939f9beb7b43059328120f9795f14571eda0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 89,
+      "chapter": 4,
+      "en": {
+        "sha256": "a279c0dffe75bbcf8f3eea601a36573cf9d01cca66e589fac68437dcfea29b85",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e6360ad36e2c7eda24623df89ccd31018ff9d66109f64609752e021fd45fc46b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 90,
+      "chapter": 4,
+      "en": {
+        "sha256": "5c5a6b28f86a3f7d91d0f687ce1fbaab5c839d3f4bfd03bf6208a668809ced4b",
+        "tokens": [
+          "Articles 88 and 89"
+        ]
+      },
+      "tc": {
+        "sha256": "06694e6f06efcf3795f92c3b26168bffcfdfa728fb638c4af88e617bf747a45c",
+        "tokens": [
+          "第八十八條",
+          "第八十九條"
+        ]
+      }
+    },
+    {
+      "number": 91,
+      "chapter": 4,
+      "en": {
+        "sha256": "e4228c7dd66c419ced8135758dcdb79a0f7a62a3828959750ba4e0dd529f184c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b9f4c2369a2648b124178a8db768cc4ad5d4f875c89e6aec6cd649fc9f3f711c",
+        "tokens": []
+      }
+    },
+    {
+      "number": 92,
+      "chapter": 4,
+      "en": {
+        "sha256": "2d54060be5ec718ce335e4014f4e5132061b036162ceb30e80b0c746685720ea",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "ef037808b8c209496138be6a09c4c56a466b46470d2fc4905647665a6ecae6a3",
+        "tokens": []
+      }
+    },
+    {
+      "number": 93,
+      "chapter": 4,
+      "en": {
+        "sha256": "9bc58fcba6ac66527645af679693c44d08a7c497341148f95a94ccbebc4f2f54",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "bd07de6337708d405796c6c1af8bfc0723deaa018a60f4257339eeba9e3c1e8b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 94,
+      "chapter": 4,
+      "en": {
+        "sha256": "fe4acc200c8981d9a5bd8adefccd8218fc66fd6c87a759bfb62323b24b55a1f1",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "75d6250e5fe0c06f1c7e67125077e215e51df135689e450cdb719715fc936404",
+        "tokens": []
+      }
+    },
+    {
+      "number": 95,
+      "chapter": 4,
+      "en": {
+        "sha256": "408c016264f6ac0af092ad4dca54af6643059bfc98b8db63ba165596c5d8fa9a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "ec8b0efb95a14c909d3df2e18063384ba8d0eece95546c6badf1e5f8bf20748c",
+        "tokens": []
+      }
+    },
+    {
+      "number": 96,
+      "chapter": 4,
+      "en": {
+        "sha256": "420eb0bf3d6a47a9f3eb7a708a04009950e5f3c4f7f0d7feb28ac6521dbc8edd",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "fdacabc756147d9e31f2f875e708ebe437cbfe34e1867d0dd1ae0484642d3936",
+        "tokens": []
+      }
+    },
+    {
+      "number": 97,
+      "chapter": 4,
+      "en": {
+        "sha256": "e13d24b208b730835488a0ee0eec7ca77910ea73aff943d1cc815701ca4ddaa9",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "821bb403b204711c623c48f8a5fbb65fd7b6cc623d76663757d372bb5c14cb11",
+        "tokens": []
+      }
+    },
+    {
+      "number": 98,
+      "chapter": 4,
+      "en": {
+        "sha256": "ca7441135883974fa49f2d077112c000bc131c4642bac16cea571d0e2f342e56",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "868e102f9dbcde7981be392fbebd334dc8f1b28cb145ac27338eed17bf12beef",
+        "tokens": []
+      }
+    },
+    {
+      "number": 99,
+      "chapter": 4,
+      "en": {
+        "sha256": "c12b25ee8382ff1dcaecab0134881776e5eaefd0082279ea2fbad09656a98237",
+        "tokens": [
+          "Article 101"
+        ]
+      },
+      "tc": {
+        "sha256": "d41fb682621b8083727386d1101c411c32cc006689f5c9a382fe6eebf8197b50",
+        "tokens": [
+          "第一百零一條"
+        ]
+      }
+    },
+    {
+      "number": 100,
+      "chapter": 4,
+      "en": {
+        "sha256": "a776562fce54cfe849df6b3428ea8daf7c50ded04e5a784999d07e45f558b965",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "53b8a233e0d72e8dad44b7810da329e903391bcdf4c799dd9bf1669198611cf0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 101,
+      "chapter": 4,
+      "en": {
+        "sha256": "d41e22a2dc0c7fe96cd268ad3b6264cbdce6009d787e558709015599bb3b63bc",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "58ecd640c9ba4ac010621c185fcc631b8b8258af02661d50b1ad237302cd29e5",
+        "tokens": []
+      }
+    },
+    {
+      "number": 102,
+      "chapter": 4,
+      "en": {
+        "sha256": "31c4733534453572b797faef5aed197025057467d4575a091ae170388c4f07d7",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "c237a3fd140c77f38d7e5f5f7f56b78f621e37125d90ac0e6205bcc67c5a3da6",
+        "tokens": []
+      }
+    },
+    {
+      "number": 103,
+      "chapter": 4,
+      "en": {
+        "sha256": "faf03ff95016785a123c081ede568a05ac3d0ddae0568aeed38efa81771ada1f",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "39d9cdb19411f7712709ea8fef91a7c41191829f91d2e95f1201f2a6cf556122",
+        "tokens": []
+      }
+    },
+    {
+      "number": 104,
+      "chapter": 4,
+      "en": {
+        "sha256": "d9ab9aeacd10782a71bacae751dee259647499cbcc4aa4029f75fa25718a8f61",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "39b52bcb36720c97b572eeee2f2ea88da0b4b6fd96420ddfbc93f4bdd74e0cb2",
+        "tokens": []
+      }
+    },
+    {
+      "number": 105,
+      "chapter": 5,
+      "en": {
+        "sha256": "8cf80e43a000ca112e962e0a622b1dbbeb9ad2b6cb302c2a7f868a9c38511b19",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "cee41539b7fa186b9564a0310fe58f39c475fbb9d96d333be5ed0403b91ab336",
+        "tokens": []
+      }
+    },
+    {
+      "number": 106,
+      "chapter": 5,
+      "en": {
+        "sha256": "14d859a1ae2d53385f9982be362298ee00f9801685486e5f8bee794847578b2e",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9dd1bb5bf4e1ba260542c054bffd7cd5ea1df48bd2b21f6e817946c2d7ae32a6",
+        "tokens": []
+      }
+    },
+    {
+      "number": 107,
+      "chapter": 5,
+      "en": {
+        "sha256": "a4d853a865a61d26ac49ca0e0debd05128a1e4e7fac8bc8c0d288ba859032153",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "6f1194c51d1c522b42036aa477b6a7ef4cff5e2c76720e1827c3f7fd4634739d",
+        "tokens": []
+      }
+    },
+    {
+      "number": 108,
+      "chapter": 5,
+      "en": {
+        "sha256": "1c12a475cddd5f10cc0240b338b430702979f1db3e45025a234570f453dfca75",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9c2535da9f2dfe93977d3cf767bc649e6bb517da2170fe1af4ae1c0bf336c489",
+        "tokens": []
+      }
+    },
+    {
+      "number": 109,
+      "chapter": 5,
+      "en": {
+        "sha256": "045b65bcaa53851b2ce0361cf270d7317d180bc62b1abf706a1f1ef6618cf1f0",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "01193c38fcca5463fb9886fd739cc05c63bba0e6474c37bf45f18b6cdddfb39e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 110,
+      "chapter": 5,
+      "en": {
+        "sha256": "431ff28b56cebe97b7df3137c716363237bcbc2aab5c0ceb2cfbc90a85e13013",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5ccc7a898ae4977b90e6899ca34d4a98161ce5f8d1d0fa8b08b717c884f171a1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 111,
+      "chapter": 5,
+      "en": {
+        "sha256": "9dc6dd5ef93f92f78aae4b53a32862735b2e31f9529e724d8205dcd7734facf8",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "ed1e110e0b8888b548c036772a0c8613b6e25b51cbc639a2e1004be88300db06",
+        "tokens": []
+      }
+    },
+    {
+      "number": 112,
+      "chapter": 5,
+      "en": {
+        "sha256": "091d1f3c4048bb12f44010ef727c5cdccde49ecee52f3e1aa4f330432f42dffe",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "853bcb23d8b6768eeba9fbd3a357281d6c67e0d17d34450e22352141cc841ae6",
+        "tokens": []
+      }
+    },
+    {
+      "number": 113,
+      "chapter": 5,
+      "en": {
+        "sha256": "6af9e89f47b20498d8c9ae3ab8c8cb08011b7e6e5f5d6a33e94b593de18a030e",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "ae5798ba3116e0fe62173ad6f78c0a01d5f26ad46fc99b6858a3d0d22796bcbd",
+        "tokens": []
+      }
+    },
+    {
+      "number": 114,
+      "chapter": 5,
+      "en": {
+        "sha256": "fec3d72a6b59c74d28727ad5d2714960e423aea3146f767ad1c33c0adc336d5c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2846cc62b62886b298586c82be9ce944f03845e1e3bd26f6572bb4d9ea2e27d5",
+        "tokens": []
+      }
+    },
+    {
+      "number": 115,
+      "chapter": 5,
+      "en": {
+        "sha256": "ce1f2b2132af00596a15698aa649be33f0fa69a4ac0e4b2524bf7692946dc385",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "4597f5dcb90d479a86783abf10937aec411dfa29535c9c88b66c6c50b1cee1fe",
+        "tokens": []
+      }
+    },
+    {
+      "number": 116,
+      "chapter": 5,
+      "en": {
+        "sha256": "8c923104bbaad7a1ef50fdbb0a7137581423e92e2e85ab5b567154ac52817bae",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "7c6d19c71ed1cd1c56d14f3e9102ba98d370474783817b9f23bcd4df5ac6b791",
+        "tokens": []
+      }
+    },
+    {
+      "number": 117,
+      "chapter": 5,
+      "en": {
+        "sha256": "4c4beac5cc9f7149a3febad23715a45f662aff6717956c30bfe9c2eecb41f3f9",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "27b77d7b4bf249c4a2c775729b18140eba22b5cbc6da3a37ff13dc95609d1881",
+        "tokens": []
+      }
+    },
+    {
+      "number": 118,
+      "chapter": 5,
+      "en": {
+        "sha256": "b920eceb8a83f55d15eef02590eba37047359bdf46e9ff77c890931044668e22",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2c51ccab6dff5e0aed09fa786f5d89549941350dda1bdf2a81f2bdeae676af3b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 119,
+      "chapter": 5,
+      "en": {
+        "sha256": "7dd5c2371cb6f42ec622dfd7a48816aec93226273e9e5e0a735decd412bbc0d4",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "68833f762aed0f6978ce096610aa4af4df610ed1f46eeb2940446090d8ba63da",
+        "tokens": []
+      }
+    },
+    {
+      "number": 120,
+      "chapter": 5,
+      "en": {
+        "sha256": "8d6eb2bdd6395088e404ceeeaba6c0dff972caab2345f423df3e7f80539f0bb4",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "db264cd061097785d7156188d8854e96d8659d9dda60a34434626eb012d49e6c",
+        "tokens": []
+      }
+    },
+    {
+      "number": 121,
+      "chapter": 5,
+      "en": {
+        "sha256": "dd7ee8320d1a0656cc531222d7407d95305440c6bc483eb83a844b7289bad410",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b5f3c5b71174f27ddc49386ecf1c71d5330e48e5099b3effa0e15325e3137842",
+        "tokens": []
+      }
+    },
+    {
+      "number": 122,
+      "chapter": 5,
+      "en": {
+        "sha256": "d0c60f4572f0688731fb87b932105ddf134186a1b6570663fd3dfb535baf797b",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "684afc5387cec2fe6ac338deb619a3f62464575074e196aa2c4b9e402efbda55",
+        "tokens": []
+      }
+    },
+    {
+      "number": 123,
+      "chapter": 5,
+      "en": {
+        "sha256": "6f0b2d506cf9867a6512081ba27867e9c135e04f139208a775a77a3d11255a29",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "50010a07ead4cb36ef132329879ab35ec9e405721a53c63c005182f6d1b00131",
+        "tokens": []
+      }
+    },
+    {
+      "number": 124,
+      "chapter": 5,
+      "en": {
+        "sha256": "1cb0eed7e376838e03f44a3da5617724c9599ced5502915cb0e41b5a7c6ce5cf",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5321cbc0443becf7757a4903123afec0922a834a8939703d9dd6d033479e9b22",
+        "tokens": []
+      }
+    },
+    {
+      "number": 125,
+      "chapter": 5,
+      "en": {
+        "sha256": "feb4c6466b5ef6a55cf2b72da045880c431adb221b09b5ed586158c570f7fe8f",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "470b265ab599e4b900c5e7a982241d40ca0776b9f1322564a2f1b0bd47248c2e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 126,
+      "chapter": 5,
+      "en": {
+        "sha256": "49d769b8981bc03d3d5a234112c9caa822fe91140cf8ec45eb56309e5906aea6",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "77bfe70c1ac54c8756619fa5165e125458212306ae8b938b7d64f6220aeeb07b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 127,
+      "chapter": 5,
+      "en": {
+        "sha256": "4b129e782e542b31407414c99ca6b48d3d8f4ba3ab24e7d32cb06d27eb4d5c04",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "cc9c10ed7fa08b1924f5ffaa8e5e0a5502956d3f18f739e5d204a8e361dd52d5",
+        "tokens": []
+      }
+    },
+    {
+      "number": 128,
+      "chapter": 5,
+      "en": {
+        "sha256": "d4bb4f2d3cb619e1b8df66cd4305bda316fd7b5023491aea6e3456e08566016d",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9b64a4487ab07ea4d6a6ee50fc3e200dbaca40740bc8ef777f6463ef2c2cb8d7",
+        "tokens": []
+      }
+    },
+    {
+      "number": 129,
+      "chapter": 5,
+      "en": {
+        "sha256": "343c42cfd9fdd562e29cbf3a3f393cba74bc28b59c600f83cafa001705174d5e",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "a7546ba12d19328572e5664cfaac03e0ed0d0321584c13e4c01258533f5ebbe1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 130,
+      "chapter": 5,
+      "en": {
+        "sha256": "2826445c5b1748d7368480c7e1cd585d44ae6d690e329bb2241e13a3c17a88b2",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "a8a50345374cbd2b7729e1fbf47faf0d65008cac0213c7cd841175b5578c7f94",
+        "tokens": []
+      }
+    },
+    {
+      "number": 131,
+      "chapter": 5,
+      "en": {
+        "sha256": "aff8f9bd0f21e32a90b054206696482450660301fe164fedec6571b0b4ba6f4e",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b3a5f9e6a0c49588c2d9e023f003afc5fb9aacabeb5b2e844f4651d10fdcc0ac",
+        "tokens": []
+      }
+    },
+    {
+      "number": 132,
+      "chapter": 5,
+      "en": {
+        "sha256": "f854a1aed3120cac0e01f32eda4aba907d67af08e152de97745357bcf58d61f3",
+        "tokens": [
+          "first paragraph of this Article",
+          "first paragraph of this Article"
+        ],
+        "block_sha256": [
+          "cd1754486163c316635e2f9a31278da0ed77c40b86739acc96ae4ddfe760e357",
+          "09e16cbc1880fba1420240f59f6fe7a59e35df8532a1bb04c16c31901ce6271e",
+          "b802e7dd35615bfef9cffdaca371cbea80dcaf1a9667c6d3dcd352de115c8e8c"
+        ],
+        "mention_blocks": [
+          2,
+          3
+        ]
+      },
+      "tc": {
+        "sha256": "2c1165ed7ed9bde9978574bfc950f20c8a1fffab065fdd666cd1bb57581764ab",
+        "tokens": [
+          "本條第一款",
+          "本條第一款"
+        ],
+        "block_sha256": [
+          "695b123f7ac88017e75eaf8d6fde84a2aede2ccb20c11efac811efc37639a85e",
+          "9ff36e3525038ad6c7c86a9e6f0898279e1bacb844e9296eec5bf46926436d6e",
+          "cffea9195d5b8f0bbdb2312f07cf83afa7be47149dce5aee5fe40791356c008d"
+        ],
+        "mention_blocks": [
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "number": 133,
+      "chapter": 5,
+      "en": {
+        "sha256": "909403be85544b072076f8df2c15a3ab33c41f3df7ac03280408a1ecfb88c5a8",
+        "tokens": [
+          "this Article"
+        ]
+      },
+      "tc": {
+        "sha256": "38a0a13de82ee4c660db51f4d1c70af4f49b36d7adc9bfcd1409c9b7f7b6ad9d",
+        "tokens": [
+          "本條"
+        ]
+      }
+    },
+    {
+      "number": 134,
+      "chapter": 5,
+      "en": {
+        "sha256": "d76ed005069cdfd5eee6863bda4639b39f91a68914fe81f5372d8c100b64f587",
+        "tokens": [
+          "Article 133",
+          "Article 133"
+        ]
+      },
+      "tc": {
+        "sha256": "14f14a8ba4c4a338e78551c7a8bcac4bc5bcf75486ef328c376c3dd8fe77be67",
+        "tokens": [
+          "第一百三十三條",
+          "第一百三十三條"
+        ]
+      }
+    },
+    {
+      "number": 135,
+      "chapter": 5,
+      "en": {
+        "sha256": "3434efcfe95d08983c828bc52e4975db4a2f1c165dca9d90619d325118b6dd58",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "62451a9cf63d7e7624267f988e72354b0eb73d8f0efbd1077986422eac6ee57f",
+        "tokens": []
+      }
+    },
+    {
+      "number": 136,
+      "chapter": 6,
+      "en": {
+        "sha256": "dc6d7fe7b1d8b821d03d7004973c158e693d18a70b96ddfbee6f37282bdbc083",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "840f31718ce2a43fb363824d587bb84d7dcf89d400920b6e4462966e0bbaaa8e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 137,
+      "chapter": 6,
+      "en": {
+        "sha256": "2a0789e013bccd712534f5619dc82ea31c878d573d2dcd788455d95a392aa524",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "1ba3f0ea25b835632aa6626abacb05aa2d164e1d61feb6810fa33c10edf1773a",
+        "tokens": []
+      }
+    },
+    {
+      "number": 138,
+      "chapter": 6,
+      "en": {
+        "sha256": "534e6800e9a0a49f2104f2471a045cba66b89b4dfd055a597e180c76de9cbf4d",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "9978ccb9abd6955bd579772933d7ddb59e3d02570687de2b565cd7c540756146",
+        "tokens": []
+      }
+    },
+    {
+      "number": 139,
+      "chapter": 6,
+      "en": {
+        "sha256": "d2f39d4446ba4957628184ef0c228f59ba06199e3da092bcc3ec7e2e30f8fd4c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "6e1ea8107fa80658f3801e6ce3b6aa6330ffb66c6eb17646ba14ed5e3876baac",
+        "tokens": []
+      }
+    },
+    {
+      "number": 140,
+      "chapter": 6,
+      "en": {
+        "sha256": "b984e63b64b8875c40ef5cf40ff0bf677ef6145b44fe622f32e3fd740c8bbb17",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "963c1fbcdfa832189add1c2e1b5172f77c32ba5910b68938168e6a513a817776",
+        "tokens": []
+      }
+    },
+    {
+      "number": 141,
+      "chapter": 6,
+      "en": {
+        "sha256": "793841988daab7676847d50d940103393b4adbefc59e425fe46ebcebb986de31",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "45b840ae4f1334e425fe296ad8728d95dae790df5ea6674d7f0bfd9421bd801b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 142,
+      "chapter": 6,
+      "en": {
+        "sha256": "e97de62efd3fddc9a2a8e9bed6d7b1a5c77dbed5e1255016bc42ae5ae59dbb84",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "daf81ba7afd5116d2d9bb4ea184eefb5f4b8c1b0d44b9ee081ed55e7f81d70e0",
+        "tokens": []
+      }
+    },
+    {
+      "number": 143,
+      "chapter": 6,
+      "en": {
+        "sha256": "ce1e8be1d266cfde1594dc59d0d8d04fd8a85a7a06944d0f17b8bb019ef2578c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "43a2bce136aa310847a980fab015eb0f6305aee15e293ab37085c35619bc4502",
+        "tokens": []
+      }
+    },
+    {
+      "number": 144,
+      "chapter": 6,
+      "en": {
+        "sha256": "1243fad4a29d6fbc500047362ea221a01ac37590eca47dce27bf7f71d509ca40",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "07b3a765b90bfe5a3342f8648a9c84985df274be4e1db613f99cc13cad57d952",
+        "tokens": []
+      }
+    },
+    {
+      "number": 145,
+      "chapter": 6,
+      "en": {
+        "sha256": "e3d20fd0883577327f611a3778f2522a778aa840963e6e7b8199b06fd43dc37c",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b170f3276aeac1dce57a8da4572df716107ccb4681a6e4b7b7e7db9bde053c4e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 146,
+      "chapter": 6,
+      "en": {
+        "sha256": "78935b660ac194591c3c932f646d5ca92dd76112a1d7a126fa252d2342f2c4a8",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "59b8aebb53f7d46ecc96530d84354237c109d25b1235683cc141f900fb33d7bc",
+        "tokens": []
+      }
+    },
+    {
+      "number": 147,
+      "chapter": 6,
+      "en": {
+        "sha256": "da484c0593f6e4a59d7090625c58ff27fd80b06193ca6a1a1f0ff2e3207780ab",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "6c95e45794dd3845dd6782395205e9603f8240b7ed9060033be7293aa17c5152",
+        "tokens": []
+      }
+    },
+    {
+      "number": 148,
+      "chapter": 6,
+      "en": {
+        "sha256": "6be80374f89f677988c9c7c9f0b1e9982ba7b29a703480dee70fb79b08708b93",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e5e9fdf7b3880834de64b5a3b18411435fc71c6f0e8a60413b0009d10c6fb385",
+        "tokens": []
+      }
+    },
+    {
+      "number": 149,
+      "chapter": 6,
+      "en": {
+        "sha256": "aaf82be1724edb656c2f4a9509f7c1bd7a364f6d4cea883ad5ac032cf16a47b2",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "7e7c35df4d454c0270ba5b97de0028540301b9e8a1738f7ba9b06c8aee7c20cc",
+        "tokens": []
+      }
+    },
+    {
+      "number": 150,
+      "chapter": 7,
+      "en": {
+        "sha256": "a519cf6bc6653d5595d8f91cec86558065cb1f04a1bcdcdb962149cea66a24cf",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "3d11fad779890c13baf398f773d0b1a8477dd0d2f6207ed9c7d4ab0b36887443",
+        "tokens": []
+      }
+    },
+    {
+      "number": 151,
+      "chapter": 7,
+      "en": {
+        "sha256": "fb75c20ac32acef03e4b2d2e1dcc24eefbd0dfd6b267ac633ba70a83efb23364",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "761026539cf776c180264de5eeddb30a36d29c0c295fed4e657e708f484d658e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 152,
+      "chapter": 7,
+      "en": {
+        "sha256": "a8bc9aa8ff803fbf9fe053597343834f0c2bea69d21a7680e9a0c20d501223ab",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "2360de01c455f467f09f70773b603db34d377abe968dfa2ade117d01c0e4610e",
+        "tokens": []
+      }
+    },
+    {
+      "number": 153,
+      "chapter": 7,
+      "en": {
+        "sha256": "218947df83aafb6e268c0e08e7e29d928f503bfe3eed3a8243e48944038f0568",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e28eb00f98ad894f1a9b5b378d77d18d053fbebb67baf9631285f1a7086a4264",
+        "tokens": []
+      }
+    },
+    {
+      "number": 154,
+      "chapter": 7,
+      "en": {
+        "sha256": "ba37d920caeb2c9005a1cd981da7c95b70ea6440a8b81be315af3939fc76b075",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "4a172b2f81501c53d9f94faa80cba21f23c802f97b01c8af36a9fb836d5f1e56",
+        "tokens": []
+      }
+    },
+    {
+      "number": 155,
+      "chapter": 7,
+      "en": {
+        "sha256": "e68a06fdf9ac3126cb65d07fa7ebd9d1d77ddd0b61906ceb810a31be4d17a63d",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "b6dcac591414ad65333ec690499fd16e782ead5e6f2cdf8dfd2951eb554e0e9c",
+        "tokens": []
+      }
+    },
+    {
+      "number": 156,
+      "chapter": 7,
+      "en": {
+        "sha256": "dfc8e8af77b7955c23749467c9626d56a5a7bc736e4bec7a710475d8235c5a10",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "e29df2a022eb1950a8bbb1c99bf06cd6b3bec3aaffcf7392e2903e75eee133f1",
+        "tokens": []
+      }
+    },
+    {
+      "number": 157,
+      "chapter": 7,
+      "en": {
+        "sha256": "64edbbb5cdc235b036d2bd427ed1931586a58a2cf594813c37e6f2f43ee8cc1a",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5574e02ddb61d98ca2f46659b79b62c6ba7ceaebc9baae3fd039efe2dbda594d",
+        "tokens": []
+      }
+    },
+    {
+      "number": 158,
+      "chapter": 8,
+      "en": {
+        "sha256": "e33e5fa3dd010aefb06283045588427d3dc144985bb61a5a3066f03cf87379ac",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "638e6abf2621585d042a3b83b66b7394ec71a14c23f57a473623ce3fe291461b",
+        "tokens": []
+      }
+    },
+    {
+      "number": 159,
+      "chapter": 8,
+      "en": {
+        "sha256": "cbcf43538fca5e9da77acac52ca40a692b53726f404343b030e273832525e3ff",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "1e05d14b93c1b39ae2dc66645a6a176b468cd53ab4f8683be83bf3473e85d370",
+        "tokens": []
+      }
+    },
+    {
+      "number": 160,
+      "chapter": 9,
+      "en": {
+        "sha256": "eb44967a90fdf93e6988b8a8c96dad27ef6eae0f753238c6a699a7c77a1a6d08",
+        "tokens": []
+      },
+      "tc": {
+        "sha256": "5bf59ecd3fc9be39850520c5116a2beaa4c3ece12c9ed710e173dae9829ce737",
+        "tokens": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "alignment": {
+    "different_cues": 364,
+    "one_language_only": 6637,
+    "repeated": 337,
+    "same_cue": 6125
+  },
+  "audit_sha256": "dbb2698ecbfa4bc818ceeb1cf6db49b2d0f067f05a5b00b857cbf521e20b8489",
+  "bilingual_cues": {
+    "conditions": 494,
+    "consequence": 1,
+    "definition": 4454,
+    "mixed": 82,
+    "procedure": 1089,
+    "quantity": 5
+  },
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "editions": 6348,
+  "eligible_chapters": 2277,
+  "format": 1,
+  "legal_assessment": "not_performed",
+  "rules": {
+    "en": {
+      "apply": 500,
+      "apply+definition_context": 3,
+      "definition_context": 5475,
+      "definition_context+filing": 188,
+      "definition_context+manner": 30,
+      "definition_context+meaning": 438,
+      "definition_context+requirements": 45,
+      "definition_context+specified_quantity": 4,
+      "filing": 3562,
+      "hypothetical_amount": 1,
+      "manner": 146,
+      "meaning": 240,
+      "requirements": 1003,
+      "specified_quantity": 73
+    },
+    "zh-Hant": {
+      "apply": 436,
+      "apply+definition_context": 1,
+      "definition_context": 5746,
+      "definition_context+filing": 112,
+      "definition_context+manner": 1,
+      "definition_context+meaning": 192,
+      "definition_context+requirements": 32,
+      "definition_context+specified_quantity": 3,
+      "filing": 1471,
+      "hypothetical_amount": 1,
+      "manner": 40,
+      "meaning": 287,
+      "requirements": 1314,
+      "specified_quantity": 11
+    }
+  },
+  "sources": {
+    "en": {
+      "archives": {
+        "hkel_c_instruments_en.zip": "51a4d2f38e2d025df4ae2e96292caf8e6fe7b93b7eba7514bf8b8a9d81271b26",
+        "hkel_c_leg_cap_1_cap_300_en.zip": "c58bd196a222e02656bef36686e4bf01a5124ebf94633b2f1a50fda4ff5e7d48",
+        "hkel_c_leg_cap_301_cap_600_en.zip": "95e4b991898b172593d1cc8ad5b72fb963be6f117a940a9ae46da99c770770a8",
+        "hkel_c_leg_cap_601_cap_end_en.zip": "90df20c64cfc8001790c3ff27d19f5f5058489c64dd368c729e5fbe91ab421b5"
+      },
+      "file_size": {
+        "hkel_c_instruments_en.zip": 51811189,
+        "hkel_c_leg_cap_1_cap_300_en.zip": 235946241,
+        "hkel_c_leg_cap_301_cap_600_en.zip": 560590616,
+        "hkel_c_leg_cap_601_cap_end_en.zip": 129351805
+      },
+      "generated_at": "2026-12-07T21:39:28",
+      "sha256": "3c1e99dc266900026e873c88c957f0718376b98ba897b46d0412c90c31908408",
+      "url": "https://resource.data.one.gov.hk/doj/data/hkel_list_c_all_en.xml"
+    },
+    "zh-Hant": {
+      "archives": {
+        "hkel_c_instruments_zh-Hant.zip": "85ed0a7ec778f2ce89e7b99393b96839a8ca96b1a6ec4f257529059ccab8d85d",
+        "hkel_c_leg_cap_1_cap_300_zh-Hant.zip": "2c0d40b2230bf86bbee09c5a5511a10e36dc0abb62eea1983ee8ebc3ba124a40",
+        "hkel_c_leg_cap_301_cap_600_zh-Hant.zip": "fb7afb870945ff0568edc061354cb98941329b2a2e8125b866547ba6d07699cf",
+        "hkel_c_leg_cap_601_cap_end_zh-Hant.zip": "5cacc061e274cf704bc7a83869d06466d09b9698d44f6b2c70102f5507adc7ce"
+      },
+      "file_size": {
+        "hkel_c_instruments_zh-Hant.zip": 51049323,
+        "hkel_c_leg_cap_1_cap_300_zh-Hant.zip": 220319747,
+        "hkel_c_leg_cap_301_cap_600_zh-Hant.zip": 551881395,
+        "hkel_c_leg_cap_601_cap_end_zh-Hant.zip": 126114975
+      },
+      "generated_at": "2026-12-07T21:39:33",
+      "sha256": "ee7de9de0f567e052af6610e74d3290abbd42c46cfba585c4d2a61cd3d0d5a62",
+      "url": "https://resource.data.one.gov.hk/doj/data/hkel_list_c_all_zh-Hant.xml"
+    }
+  },
+  "totals": {
+    "en": {
+      "plain": {
+        "conditions": 636,
+        "definition": 643,
+        "mixed": 36,
+        "procedure": 2347,
+        "quantity": 47,
+        "unresolved": 35146
+      },
+      "tagged": {
+        "conditions": 867,
+        "consequence": 1,
+        "definition": 5510,
+        "history": 139351,
+        "mixed": 234,
+        "procedure": 1361,
+        "quantity": 26,
+        "unresolved": 180985
+      }
+    },
+    "zh-Hant": {
+      "plain": {
+        "conditions": 1019,
+        "definition": 763,
+        "mixed": 24,
+        "procedure": 1006,
+        "quantity": 9,
+        "unresolved": 35990
+      },
+      "tagged": {
+        "conditions": 731,
+        "consequence": 1,
+        "definition": 5462,
+        "history": 144071,
+        "mixed": 125,
+        "procedure": 505,
+        "quantity": 2,
+        "unresolved": 180194
+      }
+    }
+  },
+  "unresolved_reasons": {
+    "en": {
+      "edition_withheld": 18264,
+      "external_or_link_context": 24009,
+      "linked_or_not_single_label": 58138,
+      "no_local_cue": 60333,
+      "no_unique_active_address": 1363,
+      "outside_numbered_blocks": 54024
+    },
+    "zh-Hant": {
+      "edition_withheld": 19021,
+      "external_or_link_context": 19413,
+      "linked_or_not_single_label": 63906,
+      "no_local_cue": 59718,
+      "no_unique_active_address": 1214,
+      "outside_numbered_blocks": 52912
+    }
+  },
+  "zero_tagged": 126
+}

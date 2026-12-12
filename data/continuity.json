@@ -1,0 +1,98 @@
+[
+  {
+    "id": "architects",
+    "source": "Cap. 408 s.24(3)(b)",
+    "old": "Cap. 336B First Schedule",
+    "date": "2008-07-11",
+    "kind": "textualAmendment",
+    "candidates": ["Cap. 336H O.62 Sch.1 Part I"],
+    "authority": "Ord. 25 of 2008 s.14",
+    "url": "https://www.legco.gov.hk/yr07-08/english/ord/ord025-08-e.pdf#page=8",
+    "en": "The disciplinary costs reference was expressly amended. This records a historical cleanup. It does not decide the legal effect of any earlier order.",
+    "tc": "建築師紀律研訊的訟費引用經明文修訂。這項修訂不能單獨決定過往命令的效力。"
+  },
+  {
+    "id": "tax",
+    "source": "Cap. 112 s.88B(1) and heading",
+    "old": "Cap. 32 s.291AA",
+    "date": "2014-03-03",
+    "kind": "textualAmendment",
+    "candidates": ["Cap. 622 s.750"],
+    "authority": "Cap. 622 Sch.10 s.95",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule10-e.pdf#page=58",
+    "en": "The Inland Revenue Ordinance reference in this particular notice-of-no-objection provision was expressly updated.",
+    "tc": "《稅務條例》關於不反對通知書的這項提述，已經明文更新。"
+  },
+  {
+    "id": "deregistration",
+    "source": "Company deregistration and dissolution",
+    "old": "Cap. 32 s.291AA",
+    "date": "2014-03-03",
+    "kind": "saving",
+    "candidates": ["Cap. 32 s.291AA (pre-repeal text)"],
+    "authority": "Cap. 622 Sch.11 s.129(5)",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=64",
+    "en": "For a section 291AA(1) application made before commencement, the former provision continues to govern the company’s deregistration and dissolution.",
+    "tc": "若在生效日前按舊第 291AA(1) 條提出申請，原條文繼續適用於該公司的撤銷註冊及解散。"
+  },
+  {
+    "id": "notice",
+    "source": "Length of notice for calling meetings",
+    "old": "Cap. 32 s.114",
+    "date": "2014-03-03",
+    "kind": "noticeSaving",
+    "candidates": ["Cap. 622 s.571"],
+    "authority": "Cap. 622 Sch.11 s.102(1), s.921",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=50",
+    "en": "The old notice rule continues if notice of the meeting was given before commencement. The meeting date alone cannot resolve the citation.",
+    "tc": "若在生效日前已發出會議通知，原有通知規定繼續適用。單憑會議日期不能判斷。"
+  },
+  {
+    "id": "agm",
+    "source": "Annual general meetings",
+    "old": "Cap. 32 s.111",
+    "date": "2014-03-03",
+    "kind": "multiple",
+    "candidates": ["Cap. 622 s.576", "Cap. 622 s.610", "Cap. 622 s.612"],
+    "authority": "Cap. 622 Sch.11 s.107(2)–(5)",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=51",
+    "en": "The destination table gives three leads. For the meeting at which the specified old accounts must be laid, parts of old section 111 survive with modifications. Section 610 applies to subsequent annual general meetings in that sequence.",
+    "tc": "對照表列出三處。對於須呈交指定舊帳目的會議，舊第 111 條的部分規定經修改後繼續適用。其後的周年成員大會適用第 610 條。"
+  },
+  {
+    "id": "registration",
+    "source": "Pending non-Hong Kong company registration",
+    "old": "Cap. 32 s.333(1)",
+    "date": "2014-03-03",
+    "kind": "pending",
+    "candidates": ["Cap. 622 s.776(2)"],
+    "authority": "Cap. 622 Sch.11 s.132(1)",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=65",
+    "en": "An application pending immediately before commencement is treated as an application under the new provision.",
+    "tc": "緊接生效日前仍待決的註冊申請，視為按新訂條文提出的申請。"
+  },
+  {
+    "id": "certificateFee",
+    "source": "Cap. 32 Eighth Schedule Part III para. (a)",
+    "old": "Cap. 32 s.333AA(2)(c)",
+    "date": "2014-03-03",
+    "kind": "pending",
+    "candidates": ["Cap. 622 s.777(4)(a)"],
+    "authority": "Cap. 622 Sch.11 s.132(2)",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=65",
+    "en": "For the application described in section 132(1), keep the old paragraph but read its certificate reference as the specified new one.",
+    "tc": "就第 132(1) 條所指的申請，保留原段落，並按指明的新條文理解其中關於證明書的提述。"
+  },
+  {
+    "id": "registrationFee",
+    "source": "Cap. 32 Eighth Schedule Part III para. (aa)",
+    "old": "Cap. 32 s.333",
+    "date": "2014-03-03",
+    "kind": "pending",
+    "candidates": ["Cap. 622 s.776"],
+    "authority": "Cap. 622 Sch.11 s.132(3)",
+    "url": "https://www.cr.gov.hk/en/companies_ordinance/docs/schedule11-e.pdf#page=65",
+    "en": "For that same pending application, paragraph (aa) survives with its reference redirected. The scope is this paragraph and this situation.",
+    "tc": "就同一類待決申請，第 (aa) 段繼續有效，其提述轉指新條文。此項安排只適用於指明段落及情況。"
+  }
+]

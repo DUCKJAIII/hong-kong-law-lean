@@ -1,0 +1,167 @@
+{
+  "instrument": "Employment Ordinance (Cap. 57), s. 2(1)",
+  "as_of": "2022-01-01",
+  "sources": {
+    "en": "https://www.legco.gov.hk/yr2022/english/brief/ldlrd1211302c_20220302-e.pdf",
+    "tc": "https://www.legco.gov.hk/yr2022/chinese/brief/ldlrd1211302c_20220302-c.pdf"
+  },
+  "terms": [
+    {
+      "id": "employee",
+      "en": "employee",
+      "tc": "僱員",
+      "annex_b_pages": {"en": [1], "tc": [5]},
+      "clauses": [
+        {
+          "id": "application", "role": "scope", "mentions": ["employee"], "references": ["s. 4"],
+          "en": "The text reuses employee and limits coverage by reference to section 4.",
+          "tc": "釋義沿用「僱員」一詞，並以第4條界定條例的適用範圍。"
+        }
+      ],
+      "review": {
+        "en": "What is the working relationship in practice? Which provisions on application or exclusions apply?",
+        "tc": "雙方實際上有何工作關係？須考慮哪些適用或豁免條文？"
+      }
+    },
+    {
+      "id": "contract",
+      "en": "contract of employment",
+      "tc": "僱傭合約",
+      "annex_b_pages": {"en": [1], "tc": [5]},
+      "clauses": [
+        {
+          "id": "agreement", "role": "condition", "mentions": ["employee", "employer"],
+          "en": "One party undertakes to hire the other, who agrees to work for the employer as an employee. The agreement may be oral or written, implicit or express.",
+          "tc": "一方同意聘用對方，對方同意以僱員身分為僱主工作。雙方可以口頭或書面訂約，協議可屬明訂或隱含。"
+        },
+        {
+          "id": "apprenticeship", "role": "alternative", "mentions": [],
+          "en": "The definition separately includes an apprenticeship contract.",
+          "tc": "釋義另列學徒訓練合約。"
+        }
+      ],
+      "review": {
+        "en": "What did each party promise by words or conduct? Is there an apprenticeship agreement? Check coverage separately.",
+        "tc": "雙方的言行顯示各自作過甚麼承諾？有否訂立學徒訓練合約？另須核對條例的適用範圍。"
+      }
+    },
+    {
+      "id": "employer",
+      "en": "employer",
+      "tc": "僱主",
+      "annex_b_pages": {"en": [2], "tc": [5]},
+      "clauses": [
+        {
+          "id": "hiring", "role": "condition", "mentions": ["contract", "employee"],
+          "en": "The hiring party contracts to engage someone as an employee under a contract of employment.",
+          "tc": "聘用一方訂立僱傭合約，將他人聘為僱員。"
+        },
+        {
+          "id": "authority", "role": "extension", "mentions": [],
+          "en": "The definition extends to that party’s duly authorised agent, manager or factor.",
+          "tc": "獲該方妥為授權的代理人、經理人或代辦人也在釋義範圍內。"
+        }
+      ],
+      "review": {
+        "en": "Who engaged the worker? What evidence establishes the representative’s authority?",
+        "tc": "誰聘用了工作者？有甚麼證據證明代表獲得授權？"
+      }
+    },
+    {
+      "id": "wages",
+      "en": "wages",
+      "tc": "工資",
+      "annex_b_pages": {"en": [5, 6], "tc": [1, 2]},
+      "clauses": [
+        {
+          "id": "qualifications", "role": "scope", "mentions": [], "references": ["s. 2(2)", "s. 2(3)"],
+          "en": "Two further subsections qualify this definition.",
+          "tc": "此釋義受第2條第(2)及(3)款規限。"
+        },
+        {
+          "id": "pay", "role": "condition", "mentions": ["employee", "contract"],
+          "en": "Pay must be expressible as money and due to an employee for past or future work under the contract of employment.",
+          "tc": "款項須可用金錢表示，並因僱員按僱傭合約已做或將做的工作而應付給該僱員。"
+        },
+        {
+          "id": "included", "role": "inclusion", "mentions": ["tips"],
+          "en": "The listed items include tips and service charges.",
+          "tc": "列明的項目包括小費及服務費。"
+        },
+        {
+          "id": "a", "role": "exclusion", "mentions": ["employer"],
+          "en": "Excluded benefits include the value of housing supplied by the employer.",
+          "tc": "不計入的福利包括僱主提供的居所的價值。"
+        },
+        {
+          "id": "c", "role": "exclusion", "mentions": ["employer"],
+          "en": "A gratuitous commission or one paid solely at the employer’s discretion is excluded.",
+          "tc": "賞贈性質的佣金及純由僱主酌情支付的佣金均不計入。"
+        },
+        {
+          "id": "da", "role": "exclusion", "mentions": [], "references": ["Part IIA"],
+          "en": "An end-of-year payment due under Part IIA, including a fraction of it, is excluded.",
+          "tc": "按第IIA部應付的年終酬金，無論全部或部分，均不計入。"
+        },
+        {
+          "id": "e", "role": "exclusion", "mentions": ["contract"],
+          "en": "A gratuity due when the contract of employment ends or is completed is excluded.",
+          "tc": "因僱傭合約終止或完成而應付的酬金也不計入。"
+        }
+      ],
+      "review": {
+        "en": "Which work generated the payment? Check the relevant calculation, exclusions and any discretionary terms.",
+        "tc": "該款項涉及甚麼工作？須核對有關計算方法、豁除項目及酌情付款條款。"
+      }
+    },
+    {
+      "id": "tips",
+      "en": "tips and service charges",
+      "tc": "小費及服務費",
+      "annex_b_pages": {"en": [5], "tc": [1]},
+      "clauses": [
+        {
+          "id": "context", "role": "scope", "mentions": ["wages"],
+          "en": "The definition is framed in the context of wages.",
+          "tc": "本釋義以工資為適用語境。"
+        },
+        {
+          "id": "receipt", "role": "condition", "mentions": ["employee"],
+          "en": "The employee receives the money directly or indirectly during and in connection with employment.",
+          "tc": "僱員在受僱期間直接或間接收取款項，收款也須與受僱有關。"
+        },
+        {
+          "id": "a", "role": "condition", "mentions": ["employer"],
+          "en": "The money comes from, or derives from payments by, someone other than the employer.",
+          "tc": "款項由僱主以外的人支付，或源自他們的付款。"
+        },
+        {
+          "id": "b", "role": "recognition", "mentions": ["employer", "employee", "wages"],
+          "en": "The employer recognises the money as a component of the employee’s wages.",
+          "tc": "僱主承認款項屬於該僱員的工資。"
+        }
+      ],
+      "review": {
+        "en": "Who paid and received the money? What do payroll records and actual practice show about the employer’s recognition?",
+        "tc": "誰付款和收款？薪酬紀錄及實際做法如何反映僱主是否承認款項屬於工資？"
+      }
+    },
+    {
+      "id": "wagePeriod",
+      "en": "wage period",
+      "tc": "工資期",
+      "annex_b_pages": {"en": [5], "tc": [2]},
+      "clauses": [
+        {
+          "id": "period", "role": "condition", "mentions": ["contract", "wages"], "references": ["s. 22"],
+          "en": "The relevant interval is the one for which wages are due under the contract of employment or section 22.",
+          "tc": "有關期間是按僱傭合約或第22條應付工資所涵蓋的期間。"
+        }
+      ],
+      "review": {
+        "en": "What interval does the contract specify, and how does section 22 apply?",
+        "tc": "合約訂明甚麼期間？第22條如何適用？"
+      }
+    }
+  ]
+}

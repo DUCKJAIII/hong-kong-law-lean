@@ -1,0 +1,401 @@
+chapter	source	target	occurrences	en	tc	printed_en	printed_tc	route	basis
+109	s46AA_6_a_iv	s111	1	missing	missing			otherInstrument	Section 46AA(6)(a) expressly lists provisions of Cap. 374, including s.111.
+112	s14L_1	s14J_2_b_iii	1	missing	missing	s14J_2_b_3	s14J_2_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14V_1	s14T_2_b_iii	1	missing	missing	s14T_2_b_3	s14T_2_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14W_1	s14P_4_a_ii	1	missing	missing	s14P_4_a_2	s14P_4_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14W_2	s14T_5_a_ii	1	missing	missing	s14T_5_a_2	s14T_5_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14ZG_1	s14ZD_7_a_ii	1	missing	missing	s14ZD_7_a_2	s14ZD_7_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14ZP_1	s14ZM_7_a_ii	1	missing	missing	s14ZM_7_a_2	s14ZM_7_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s14ZY_1	s14ZV_7_a_ii	1	missing	missing	s14ZV_7_a_2	s14ZV_7_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s50G_2	s50F_2_f_iv	1	missing	missing	s50F_2_f_4	s50F_2_f_4	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s80D_2_b	s50B_1_a_iii	1	missing	missing	s50B_1_a_3	s50B_1_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+112	s80_2Z_50	s29_8	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+112	s80_2Z_b	s28_3	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+112	s80_2Z_c	s28_4	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+112	s80_2Z_d	s28_5	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+112	s80_2Z_e	s28_6	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+112	s80_2Z_k	s29_7	1	missing	missing			schedule	Section 80(2Z) defines provisions of Schedule 16E and enumerates that schedule's sections.
+117	s29CA_9_a	s29C_5_c_i	1	missing	missing	s29C_5_c_1	s29C_5_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29CA_9_b	s29C_5_c_ii	1	missing	missing	s29C_5_c_2	s29C_5_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DK_1	s29DJ_1_b_i	1	missing	missing	s29DJ_1_b_1	s29DJ_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DK_2	s29DJ_2_b_i	1	missing	missing	s29DJ_2_b_1	s29DJ_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DK_4	s29DJ_1_b_ii	1	missing	missing	s29DJ_1_b_2	s29DJ_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DK_5	s29DJ_3_b_i	1	missing	missing	s29DJ_3_b_1	s29DJ_3_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DL_a_2_A	s29DJ_1_b_i	1	missing	missing	s29DJ_1_b_1	s29DJ_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DL_a_2_B	s29DJ_1_b_ii	1	missing	missing	s29DJ_1_b_2	s29DJ_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DL_b_4_A	s29DJ_1_b_i	1	missing	missing	s29DJ_1_b_1	s29DJ_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DL_b_4_B	s29DJ_1_b_ii	1	missing	missing	s29DJ_1_b_2	s29DJ_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DT_2_a_2	s29DU_1_a_i	1	missing	missing	s29DU_1_a_1	s29DU_1_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+117	s29DT_2_b_2	s29DU_1_a_ii	1	missing	missing	s29DU_1_a_2	s29DU_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+123	s53I_6_a	s3_6A_b_ii	1	missing	missing	s3_6A_b_2	s3_6A_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+123A	s42	s3_7AA	1	missing	missing			otherInstrument	The table deals with inclusion in the inspectors' register. Compare the parent Cap. 123 s.3(7AA).
+123O	s16_1_a	s24_1	1	missing	missing			otherInstrument	Section 16(1) identifies the Minor Works Regulation. Check Cap. 123N s.24(1).
+13	s20A_3_b	s50	1	missing	missing			otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+131	s29_13_b	s8_1A	1	missing	missing			history	Section 29(13)(b) expressly specifies the pre-amendment s.8(1A).
+132AK	s4_2A	s4_1_ab_iii	1	missing	missing	s4_1_ab_3	s4_1_ab_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+138	s31_1_b	s3_2_g	1	missing	missing	s3_d_g	s3_d_g	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+138A	s15_2	s27_ca	1	missing	missing			otherInstrument	The labelling power corresponds to the parent Cap. 138 s.27(ca).
+148A	s2	s22_1_a_i	1	missing	missing			otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+148A	s2	s22_1_a_ii	1	missing	missing			otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+148A	s2	s22_1_a_iii	1	missing	missing			otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+148A	s2	s22_1_a_iv	1	missing	missing			otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+148A	s2	s22_1_b	1	missing	missing			otherInstrument	The licence table sets out forms for the parent Cap. 148 s.22(1).
+155L	s213_3	s99_1_l_iii	1	missing	missing	s99_1_50_3	s99_1_50_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s259_1	s255_1_a_i	1	missing	missing	s255_1_a_1	s255_1_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s322E_1	s322D_2_a_ii_A	1	missing	missing	s322D_2_a_2_A	s322D_2_a_2_A	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s326_1	s325_3_a_i	1	missing	missing	s325_3_a_1	s325_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s326_2	s325_3_a_ii	1	missing	missing	s325_3_a_2	s325_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_2_a	s325_3_a_i	1	missing	missing	s325_3_a_1	s325_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_2_b	s325_3_a_ii	1	missing	missing	s325_3_a_2	s325_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_3_a	s325_3_a_i	1	missing	missing	s325_3_a_1	s325_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_3_b	s325_3_a_ii	1	missing	missing	s325_3_a_2	s325_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_4_a	s325_3_a_i	1	missing	missing	s325_3_a_1	s325_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s327_4_b	s325_3_a_ii	1	missing	missing	s325_3_a_2	s325_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s357_a_2	s356_2_a_iii	1	missing	missing	s356_2_a_3	s356_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s357_b_1	s356_2_b_i	1	missing	missing	s356_2_b_1	s356_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155L	s382_5	s281I_2_e	1	missing	missing			layout	In ss.281I to 281K, formulas interrupt the hierarchy. Check the printed paragraph following the formula and the XML segments labelled zero.
+155L	s382_6	s281J_2_e	1	missing	missing			layout	In ss.281I to 281K, formulas interrupt the hierarchy. Check the printed paragraph following the formula and the XML segments labelled zero.
+155L	s382_7	s281K_2_b	1	missing	missing			layout	In ss.281I to 281K, formulas interrupt the hierarchy. Check the printed paragraph following the formula and the XML segments labelled zero.
+155L	s99B_3	s99_1_l_iii	1	missing	missing	s99_1_50_3	s99_1_50_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s102_1	s79A	2	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s103_1	s87A_2_a	1	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s103_2	s87A_2_a	1	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s104_2_a	s23_3_a_ii	1	missing	missing	s23_3_a_2	s23_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s109_1	s79A	2	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s111	s38_b_i_B	1	missing	missing	s38_b_1_B	s38_b_1_B	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s114_1	s79A	2	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s116_1_a	s57_1_d_i	1	missing	missing	s57_1_d_1	s57_1_d_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s116_1_b	s57_1_d_i	1	missing	missing	s57_1_d_1	s57_1_d_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s116_2	s57_1_d_i	1	missing	missing	s57_1_d_1	s57_1_d_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s116_3	s57_1_d_i	1	missing	missing	s57_1_d_1	s57_1_d_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s116_4	s57_1_d_i	3	missing	missing	s57_1_d_1	s57_1_d_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s120_1	s79A	2	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s122_1	s83_4A	1	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s122_1_a	s83_4A	1	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s122_1_b	s83_4A	1	missing	missing			history	The provisions address former approvals, notices and permits under the earlier exposure limits regime.
+155S	s7_2_1	s38_b_ii	1	missing	missing	s38_b_2	s38_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s7_2_b_1	s14_1_b_ii	1	missing	missing	s14_1_b_2	s14_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s7_2_b_2	s14_1_c_ii	1	missing	missing	s14_1_c_2	s14_1_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s7_2_k_3	s57_1_d_ii	1	missing	missing	s57_1_d_2	s57_1_d_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s81_c	s99B_3_a	1	missing	missing			otherInstrument	Rule 81(5) names the Capital Rules. Check Cap. 155L s.99B(3)(a).
+155S	s99_2	s14_1_b_i_B	1	missing	missing	s14_1_b_1_B	s14_1_b_1_B	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+155S	s99_4_a	s14_1_c_i_B	1	missing	missing	s14_1_c_1_B	s14_1_c_1_B	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+156	s9E_1	s9D_2_a_ii	1	missing	missing	s9D_2_a_2	s9D_2_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+159	s73_1_df_i	s7AI_1_e	1	missing	missing	s7AI_1_b	s7AI_1_b	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+159	s7AF_1	s7AC_1	1	missing	missing	s2_3	s2_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+159	s7AF_2	s7AC_1	1	missing	missing	s2_3	s2_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+159	s7AF_3	s7AC_1	1	missing	missing	s2_3	s2_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+159	s7AH	s7AC_1	1	missing	missing	s2_3	s2_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+16	s9B_3_b	s50	1	missing	missing			otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+161	s14C_10_b_1	s7A_1_b_ii	1	missing	missing	s7A_1_b_2	s7A_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+161	s20X_1_b	s26_1A_b_ii	1	missing	missing	s26_1A_b_2	s26_1A_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+161E	s3_3_50_2	s8_1_ba	1	missing	missing			otherInstrument	Registration under the Ordinance is in issue. Check Cap. 161 s.8(1)(ba).
+161F	s4_1_a	s3_3_b_i	1	missing	missing	s3_3_b_1	s3_3_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+161F	s5_2	s3_3_b_i	1	missing	missing	s3_3_b_1	s3_3_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+174	s12_3_b_i	s3_1_d	1	missing	missing			otherInstrument	Section 12(3)(b) identifies the Guardianship of Minors Ordinance, Cap. 13.
+174	s12_3_b_ii	s10_1	1	missing	missing			otherInstrument	Section 12(3)(b) identifies the Guardianship of Minors Ordinance, Cap. 13.
+17A	s58_1_b	s6_3	1	missing	missing			otherInstrument	Rule 58(1) identifies the Demolished Buildings (Re-development of Sites) Ordinance, Cap. 337.
+192	s28AA_3_b	s50	1	missing	missing			otherInstrument	The provision names the District Court Ordinance, Cap. 336 s.50.
+200	s159AAJ_3_a	s159AAB_1_a_iii	1	missing	missing	s159AAB_1_a_3	s159AAB_1_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+200	s159AAJ_3_b	s159AAB_1_a_iii	1	missing	missing	s159AAB_1_a_3	s159AAB_1_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+221	s9M_1_b	s9D_3_b_viii	1	missing	missing	s9D_3_b_8	s9D_3_b_8	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+227	s122_4	s119_a	1	missing	missing			review	The target appears as s.119(a). Check the printed hierarchy s.119(1)(a), the earlier arrangement and the connected reference in s.116(2).
+227	s122_6	s119_a	1	missing	missing			review	The target appears as s.119(a). Check the printed hierarchy s.119(1)(a), the earlier arrangement and the connected reference in s.116(2).
+227	s8A_6	s69_1	1	missing	missing			review	Despite both references in s.8A(6), s.69 is a repeal marker. Check the 1996 costs legislation and savings.
+227	s8A_6	s69_2	1	missing	missing			review	Despite both references in s.8A(6), s.69 is a repeal marker. Check the 1996 costs legislation and savings.
+234A	s254_a_iii	s239_k_i	1	missing	missing			review	Rule 254(a)(iii) uses 239(k)(i). Compare the fuller reference in r.248(b)(iii) and the actual hierarchy in r.239(1).
+261	s9_b	s7_2_l	1	missing	missing	s7_2_50	s7_2_50	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295	s5AA_1_c	s5_1_ba	1	missing	missing	s5_1_b	s5_1_b	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s10_1	s7_b_i	1	missing	missing	s7_b_1	s7_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s11_1	s7_b_i	1	missing	missing	s7_b_1	s7_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s12_3	s7_b_ii	1	missing	missing	s7_b_2	s7_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s3	s22_1_a_i	1	missing	missing	s22_1_a_1	s22_1_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s3	s22_1_a_ii	1	missing	missing	s22_1_a_2	s22_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+295G	s44_1_b_1	s24_i	1	missing	missing	s24_1	s24_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+311	s30F_1	s30D_2_b_iv	1	missing	missing	s30D_2_b_4	s30D_2_b_4	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+359H	s6_2	s8_1_b_i	1	missing	missing	s8_1_b_1	s8_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+362P	s2_1_a	s15_1_a	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_b	s15_1_b	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_c	s15_1_c	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_d	s15_1_e	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_e	s15_1_f_i	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_f	s15_2	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_g	s16A	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+362P	s2_1_h	s16B	1	missing	missing			otherInstrument	The listed powers are in the parent Trade Descriptions Ordinance, Cap. 362.
+369AY	s4A_1	s4_4	1	missing	missing	s4_5	s4_5	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+369AY	s4A_4	s4_4_b	1	missing	missing	s4_5_b	s4_5_b	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+372	s24	s10_1_c	1	missing	missing			history	The scheme was described in former s.10(1)(c). Section 10 was replaced in 1998. See the related editorial note in Schedule 2.
+374	s102C_1A_a_1_C	s102B_2_a_iii	1	missing	missing	s102B_2_a_3	s102B_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+374	s102C_1_a_1_C	s102B_2_a_iii	1	missing	missing	s102B_2_a_3	s102B_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+374	s102F_1_b_3	s102B_2_a_iii	1	missing	missing	s102B_2_a_3	s102B_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+374	s63A_1	s63_3_b_ii	1	missing	missing	s63_3_b_2	s63_3_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+41	s95L_3_b	s9_1_a_iii_B	1	missing	missing	s9_1_a_3_B	s9_1_a_3_B	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+413N	s14_1_b	s13_3_i	1	missing	missing	s13_3_1	s13_3_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+41R	s10_1_e	s8_3_l	1	missing	missing	s8_3_50	s8_3_50	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+426H	s2_a	s15_e	1	missing	missing			otherInstrument	The actuarial certificate obligations refer back to the parent Cap. 426.
+426H	s2_b	s31_2	1	missing	missing			otherInstrument	The actuarial certificate obligations refer back to the parent Cap. 426.
+426H	s2_c	s32_2_b	1	missing	missing			otherInstrument	The actuarial certificate obligations refer back to the parent Cap. 426.
+459A	s3B_1	s3A_2_a_i	1	missing	missing	s3A_2_a_1	s3A_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3C	s3A_2_a_iii	1	missing	missing	s3A_2_a_3	s3A_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3N	s3M_2_a_i	1	missing	missing	s3M_2_a_1	s3M_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3O	s3M_2_a_iii	1	missing	missing	s3M_2_a_3	s3M_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3ZA	s3Z_2_a_iii	1	missing	missing	s3Z_2_a_3	s3Z_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3ZA_b	s3Z_2_a_i	1	missing	missing	s3Z_2_a_1	s3Z_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+459A	s3ZK_1_e	s3Z_2_a_i	1	missing	missing	s3Z_2_a_1	s3Z_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+461	s2_2_a	s16A	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s17	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s18	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s18A	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s18B	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s18D	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s19	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s21	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s22_2	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s23	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_a	s24	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s71	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s72	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s73	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s74	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s75	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+461	s2_2_b	s76	1	missing	missing			otherInstrument	Section 2(2) enumerates offences under Caps. 210 and 200.
+478AF	s2_1	s70_2_a_ii	1	missing	missing	s70_2_a_2	s70_2_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+478AI	s5_a	s9_1_c_i	1	missing	missing	s9_1_c_1	s9_1_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+478AI	s7_a	s9_2_c_i	1	missing	missing	s9_2_c_1	s9_2_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+478V	s4_4_a	s4B_2_c_i	1	missing	missing	s4B_2_c_1	s4B_2_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+482	s9_2_a	s22_1	1	missing	missing			otherInstrument	Section 9 applies Limitation Ordinance provisions, Cap. 347.
+482	s9_2_b	s26	1	missing	missing			otherInstrument	Section 9 applies Limitation Ordinance provisions, Cap. 347.
+482	s9_2_c	s35	1	missing	missing			otherInstrument	Section 9 applies Limitation Ordinance provisions, Cap. 347.
+485	s19ZD_5_a	s19V_2_c_i	1	missing	missing	s19V_2_c_1	s19V_2_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+485	s19ZD_5_b	s19V_2_c_ii	1	missing	missing	s19V_2_c_2	s19V_2_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+485	s34J_2_b_ii	s197_4	1	missing	missing			otherInstrument	Sections 34J and 34K refer to the Securities and Futures Ordinance, Cap. 571.
+485	s34J_2_c_ii	s195_4	1	missing	missing			otherInstrument	Sections 34J and 34K refer to the Securities and Futures Ordinance, Cap. 571.
+485	s34K_2_f_ii	s195_4	1	missing	missing			otherInstrument	Sections 34J and 34K refer to the Securities and Futures Ordinance, Cap. 571.
+485A	s39_2_ca_1	s27_2A	1	missing	missing			otherInstrument	Sections 39 and 75 concern obligations under the parent Cap. 485.
+485A	s39_2_ca_8	s34DK_2	1	missing	missing			otherInstrument	Sections 39 and 75 concern obligations under the parent Cap. 485.
+485A	s75_1_aa_1	s27_2A	1	missing	missing			otherInstrument	Sections 39 and 75 concern obligations under the parent Cap. 485.
+485A	s75_1_aa_8	s34DK_2	1	missing	missing			otherInstrument	Sections 39 and 75 concern obligations under the parent Cap. 485.
+485H	s4_1	s17B	1	missing	missing			otherInstrument	Rule 2 defines a section 17B application by reference to the parent Cap. 485.
+485H	s4_2	s17B	1	missing	missing			otherInstrument	Rule 2 defines a section 17B application by reference to the parent Cap. 485.
+485H	s5	s17B	1	missing	missing			otherInstrument	Rule 2 defines a section 17B application by reference to the parent Cap. 485.
+514	s114A_6	s113_1A_b_i	1	missing	missing	s113_1A_b_1	s113_1_b_i	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+514	s114A_6	s113_1A_b_iii	1	missing	missing	s113_1A_b_3	s113_1_b_iii	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+514	s127C_2_c	s113_1A_b_ii	1	missing	missing	s113_1A_b_2	s113_1_b_ii	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+514	s37L_2_d	s37B_2_b_ii	1	missing	missing	s37B_2_b_2	s37B_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+514	s37N_6	s37L_2_b_i	1	missing	missing	s37L_2_b_1	s37L_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+514	s37N_6	s37L_2_b_iii	1	missing	missing	s37L_2_b_3	s37L_2_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+528	s88C_4_a	s88B_2_a_i	1	missing	missing	s88B_2_a_1	s88B_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+528D	s18_3_b	s17_3_f_ii	1	missing	missing	s17_3_f_2	s17_3_f_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s10A_12_a_ii	1	missing	missing	s10A_12_a_2	s10A_12_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s10A_12_b_i	1	missing	missing	s10A_12_b_1	s10A_12_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s10A_12_b_ii	1	missing	missing	s10A_12_b_2	s10A_12_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s10A_12_c_i	2	missing	missing	s10A_12_c_1	s10A_12_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s10A_12_c_ii	1	missing	missing	s10A_12_c_2	s10A_12_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s4_3_a_i	1	missing	missing	s4_3_a_1	s4_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s4_3_a_ii	1	missing	missing	s4_3_a_2	s4_3_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s4_3_b_i	1	missing	missing	s4_3_b_1	s4_3_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_4	s4_3_b_ii	1	missing	missing	s4_3_b_2	s4_3_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_5	s12_c_ii_A	1	missing	missing	s12_c_2_A	s12_c_2_A	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_5	s12_c_ii_B	1	missing	missing	s12_c_2_B	s12_c_2_B	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_5	s12_c_iii	1	missing	missing	s12_c_3	s12_c_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_5	s4_3_a_i	1	missing	missing	s4_3_a_1	s4_3_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541A	s2A_5	s4_3_b_i	1	missing	missing	s4_3_b_1	s4_3_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s19_4A_a_i	1	missing	missing	s19_4A_a_1	s19_4A_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s19_4A_a_ii	1	missing	missing	s19_4A_a_2	s19_4A_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s19_4A_b_i	1	missing	missing	s19_4A_b_1	s19_4A_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s19_4A_b_ii	1	missing	missing	s19_4A_b_2	s19_4A_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26A_12_a_ii	1	missing	missing	s26A_12_a_2	s26A_12_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26A_12_b_i	1	missing	missing	s26A_12_b_1	s26A_12_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26A_12_b_ii	1	missing	missing	s26A_12_b_2	s26A_12_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26A_12_c_i	2	missing	missing	s26A_12_c_1	s26A_12_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26A_12_c_ii	1	missing	missing	s26A_12_c_2	s26A_12_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_4	s26_4A_a_i_B	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_a_ii_B	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_b_i_A	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_b_i_B	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_b_ii_A	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_b_ii_B	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_c_i	3	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s26_4A_c_ii	1	missing	missing			layout	Section 26(4A) has its following (a) to (d) as sibling XML elements. Compare the visible sequence and (i)/(ii) labels.
+541B	s2A_4	s29_1A_b_i	1	missing	missing	s29_1A_b_1	s29_1A_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_5	s19_4A_a_i	1	missing	missing	s19_4A_a_1	s19_4A_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541B	s2A_5	s19_4A_b_i	1	missing	missing	s19_4A_b_1	s19_4A_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541K	s1A_4	s19A_12_a_ii	1	missing	missing	s19A_12_a_2	s19A_12_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541K	s1A_4	s19A_12_b_i	2	missing	missing	s19A_12_b_1	s19A_12_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+541K	s1A_4	s19A_12_b_ii	1	missing	missing	s19A_12_b_2	s19A_12_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+547A	s8_1_b	s7_2_a_i	1	missing	missing	s7_2_a_1	s7_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+547A	s8_1_c	s7_2_b_i	1	missing	missing	s7_2_b_1	s7_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+57	s32NB_1	s32NA_1_b_ii	1	missing	missing	s32NA_1_b_2	s32NA_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+57	s43N_1_50_2	s32NA_1_a_ii	1	missing	missing	s32NA_1_a_2	s32NA_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+571	s122_4	s121_2_b_i	1	missing	missing	s121_2_b_1	s121_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+571AN	s14_b_1	s6_1_a_i	1	missing	missing	s6_1_a_1	s6_1_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+571V	s10_1	s9_3_b_iii	1	missing	missing	s9_3_b_3	s9_3_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+584	s8ZZT_1_b_1	s8ZZS_2_b_ii	1	missing	missing	s8ZZS_2_b_2	s8ZZS_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+588	s37J_1_a	s37D_3_b_iv	1	missing	missing	s37D_3_b_4	s37D_3_b_4	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+588	s37J_1_b	s37E_3_b_iii	1	missing	missing	s37E_3_b_3	s37E_3_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+588	s37W_1_a	s37U_1_c_i	1	missing	missing	s37U_1_c_1	s37U_1_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+588B	s16_3	s20T	1	missing	missing			history	The provision specifies the pre-amended Ordinance and pre-transition registration.
+588B	s16_3	s20X	1	missing	missing			history	The provision specifies the pre-amended Ordinance and pre-transition registration.
+591	s2_1	s1_2	1	missing	missing			history	Section 1(2) to (3) has a combined spent marker. The definition concerns a historical appointed day.
+599	s17_a	s16_1	1	missing	missing			history	Section 17 expressly preserves regulations despite an earlier repeal. Section 16 is marked omitted as spent.
+603C	s17_1	s7_1_c_i	1	missing	missing	s7_1_c_1	s7_1_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+603C	s2_1	s7_1_c_ii	1	missing	missing	s7_1_c_2	s7_1_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3B_1	s3A_2_a_i	1	missing	missing	s3A_2_a_1	s3A_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3C	s3A_2_a_iii	1	missing	missing	s3A_2_a_3	s3A_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3N	s3M_2_a_i	1	missing	missing	s3M_2_a_1	s3M_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3O	s3M_2_a_iii	1	missing	missing	s3M_2_a_3	s3M_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3ZA	s3Z_2_a_iii	1	missing	missing	s3Z_2_a_3	s3Z_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3ZA_b	s3Z_2_a_i	1	missing	missing	s3Z_2_a_1	s3Z_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+613A	s3ZK_1_e	s3Z_2_a_i	1	missing	missing	s3Z_2_a_1	s3Z_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+615	s53ZD_1_a	s53Z_2_a_i	1	missing	missing	s53Z_2_a_1	s53Z_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+615	s53ZVJ_1_a	s53ZVF_2_a_i	1	missing	missing	s53ZVF_2_a_1	s53ZVF_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+619D	s13_3_a	s13_2_b_i	1	missing	missing	s13_2_b_1	s13_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+619D	s13_3_b	s13_2_b_ii	1	missing	missing	s13_2_b_2	s13_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+619D	s13_4_a_1	s13_2_b_i	1	missing	missing	s13_2_b_1	s13_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+619D	s13_4_a_2	s13_2_b_ii	1	missing	missing	s13_2_b_2	s13_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+619D	s13_4_b	s13_2_b_i	1	missing	missing	s13_2_b_1	s13_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+620	s7_a	s44	1	missing	missing			otherInstrument	The section specifies provisions of the Legal Practitioners Ordinance, Cap. 159.
+620	s7_c	s47	1	missing	missing			otherInstrument	The section specifies provisions of the Legal Practitioners Ordinance, Cap. 159.
+625	s30B	s37A_a_i	1	missing	missing	s37A_a_1	s37A_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+625	s30C	s37A_a_ii	1	missing	missing	s37A_a_2	s37A_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+626B	s4_1_b_8	s7_1_a_ii	1	missing	missing	s7_1_a_2	s7_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+626B	s4_1_b_9	s8_1_a_ii	1	missing	missing	s8_1_a_2	s8_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+626B	s5_1_b_6	s7_1_a_ii	1	missing	missing	s7_1_a_2	s7_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+626B	s5_1_b_7	s8_1_a_ii	1	missing	missing	s8_1_a_2	s8_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+627	s2	s9_1_a_i	1	missing	missing	s9_1_a_1	s9_1_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+627	s2	s9_1_a_ii	1	missing	missing	s9_1_a_2	s9_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+628	s78_2_a	s8_1_b_i	1	missing	missing			otherInstrument	The section heading identifies s.8 of the Insurance Ordinance, Cap. 41.
+628	s78_2_a	s8_3	1	missing	missing			otherInstrument	The section heading identifies s.8 of the Insurance Ordinance, Cap. 41.
+628	s78_2_b	s8_1_b_ii	1	missing	missing			otherInstrument	The section heading identifies s.8 of the Insurance Ordinance, Cap. 41.
+628	s78_2_c	s8_3	1	missing	missing			otherInstrument	The section heading identifies s.8 of the Insurance Ordinance, Cap. 41.
+628B	s33_1_c	s32_2_a_i	2	missing	missing	s32_2_a_1	s32_2_a_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+628B	s33_1_d	s32_2_a_ii	2	missing	missing	s32_2_a_2	s32_2_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+628B	s34_1_c	s32_2_b_i	2	missing	missing	s32_2_b_1	s32_2_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+628B	s34_1_d	s32_2_b_ii	2	missing	missing	s32_2_b_2	s32_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+629	s14_1	s13_1_f_i	1	missing	missing	s13_1_f_1	s13_1_f_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+629	s15_2_b	s13_1_f_i	1	missing	missing	s13_1_f_1	s13_1_f_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+630	s19_2	s18_1_a_iii	1	missing	missing	s18_1_a_3	s18_1_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+630	s24_1	s23_1_b_ii	1	missing	missing	s23_1_b_2	s23_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+630	s25_1	s23_1_b_iii	1	missing	missing	s23_1_b_3	s23_1_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+630	s84_1_e	s40_1_a_ii	1	missing	missing	s40_1_a_2	s40_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+630	s99A	s40_1_a_ii	1	missing	missing	s40_1_a_2	s40_1_a_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+633	s143	s6A	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s146	s3_a	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s147_3	s11_3	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s152	s33_6_a	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s153	s26D_5	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s163_1	s5_1_c	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s163_2	s5_1_c	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s164	s3_1_b_ii	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s165_2	s3_aa	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s186	s20I_l	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s189_1	s15A_9	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s189_2	s15A_9	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s189_3	s15A_9	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s192_1	s35_1_b_ii	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s192_2	s35_1_b	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s192_3	s35_1_b_iii	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+633	s194	s4_1	1	missing	missing			amendment	The sections are amendments to other enactments. Consult each division heading for the instrument being amended.
+634	s19_2	s8_2_a_iii	1	missing	missing	s8_2_a_3	s8_2_a_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+637	s5_n	s51_1_h_ii	1	missing	missing	s51_1_h_2	s51_1_h_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+637	s5_r	s59_1_b_ii	1	missing	missing	s59_1_b_2	s59_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+637	s76_1_b	s179_1	1	missing	missing			otherInstrument	Section 76 concerns winding-up provisions of Cap. 32.
+651	s71_1	s7_1	1	missing	missing			amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+651	s71_2	s7_1	1	missing	missing			amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+651	s71_3	s7_1_d	1	missing	missing			amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+651	s71_4	s7_1	1	missing	missing			amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+651	s72	s59ZF	1	missing	missing			amendment	Sections 71 and 72 amend other legislation. Read the surrounding amending Part.
+652	s2_1	s19_2_c_i	1	missing	missing	s19_2_c_1	s19_2_c_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s13_1_b	s10_1_b_ii	1	missing	missing	s10_1_b_2	s10_1_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s13_3_b	s10_2_b_ii	1	missing	missing	s10_2_b_2	s10_2_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s16	s15_5_b_ii	1	missing	missing	s15_5_b_2	s15_5_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s22_1_a	s15_5_b_ii	1	missing	missing	s15_5_b_2	s15_5_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s2_1	s15_5_b_i	1	missing	missing	s15_5_b_1	s15_5_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s30_1_a	s31_1_b_i	1	missing	missing	s31_1_b_1	s31_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s30_1_b	s31_1_b_iii	1	missing	missing	s31_1_b_3	s31_1_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s34_1_b_1	s35_1_b_i	1	missing	missing	s35_1_b_1	s35_1_b_1	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+656	s34_1_b_2	s35_1_b_iii	1	missing	missing	s35_1_b_3	s35_1_b_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s18_1_a	s17_1_c_ii	1	missing	missing	s17_1_c_2	s17_1_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s22_1_a	s21_1_c_ii	1	missing	missing	s21_1_c_2	s21_1_c_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s24_5	s22_2_e_iii	1	missing	missing	s22_2_e_3	s22_2_e_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s32_4	s18_2_e_iii	1	missing	missing	s18_2_e_3	s18_2_e_3	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s33_1	s31_6_b_ii	1	missing	missing	s31_6_b_2	s31_6_b_2	printedPath	Both printed hierarchies contain this label. Inspect their different XML keys.
+658	s94	s24AA_10	1	missing	missing			amendment	Sections 94 and 95 amend provisions of the Buildings Ordinance, Cap. 123.
+658	s95	s24C_7	1	missing	missing			amendment	Sections 94 and 95 amend provisions of the Buildings Ordinance, Cap. 123.
+A305	s106_3_b_3	s80C	1	missing	missing			otherInstrument	The cited section is in the Magistrates Ordinance, Cap. 227.
+A305	s124	s77_3	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s125_1	s181_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s125_2	s181_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s126_1	s186_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s126_2	s186_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s127_1	s360C_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s127_2	s360C_2	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s127_3	s360C_3	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s128	s360G	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s129	s360M	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s130_1	s360N	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s130_1	s360N_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s130_2	s360N_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s130_3	s360N_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s131	s15_1_a_iii	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s133	s29_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s134_1	s2_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s134_2	s2_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s134_3	s2_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s134_4	s2_4	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s135	s5A_3_b	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s136	s5D_1_b	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s140	s9_3	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s141	s9G	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s142_1	s14A_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s142_2	s14A	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s143	s51_2	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s144_1	s79I_2_a	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s144_2	s79I_2	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_1	s123_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_2	s123_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_3	s123_1A_b	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_4	s123_1B_a	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_5	s123_1B_a	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_7	s123_1B_e	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s147_8	s123_1B_f	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s149_3	s13_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s153	s2_2	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s154	s31_1_a	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s157_1	s17A_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s157_2	s17A_4	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s158	s17B_5	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s159_1	s17BA_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s159_2	s17BA_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s160_1	s17BB	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s160_1	s17BB_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s160_2	s17BB_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s160_3	s17BB_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s161	s31_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s162	s3_6_m	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s169_4	s18_5	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s169_5	s18_5	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s169_7	s18_7	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s171_1	s20_2	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s171_2	s20_2_a	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s171_3	s20_4	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s171_4	s20_6	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s172	s21_4	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s173_2	s22_4	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s173_3	s22_6	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s176	s11_1	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s178	s39_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s179	s40_1_b_iii_C	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s180	s14_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s181	s19_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s183	s26A_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s184	s14_1_g	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s185	s16_5_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s186	s26_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s188	s9_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s189	s23_1_c	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A305	s190	s4_1_a_vi	1	missing	missing			amendment	These entries in sections 124 to 190 are amending instructions. Identify the enactment from its heading.
+A405	s13_1	s11_6_a	1	missing	missing			amendment	Sections 13 and 14 amend other enactments. Read the amending headings.
+A405	s13_2	s11_9	1	missing	missing			amendment	Sections 13 and 14 amend other enactments. Read the amending headings.
+A405	s13_3	s11_9	1	missing	missing			amendment	Sections 13 and 14 amend other enactments. Read the amending headings.
+A405	s14	s4_1_a_v	1	missing	missing			amendment	Sections 13 and 14 amend other enactments. Read the amending headings.

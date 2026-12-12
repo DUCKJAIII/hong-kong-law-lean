@@ -1,0 +1,14 @@
+name = "HKLaw"
+version = "0.1.0"
+defaultTargets = ["HKLaw", "hkexport", "hkprovisions"]
+
+[[lean_lib]]
+name = "HKLaw"
+
+[[lean_exe]]
+name = "hkexport"
+root = "Export"
+
+[[lean_exe]]
+name = "hkprovisions"
+root = "CheckProvisions"

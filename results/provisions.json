@@ -1,0 +1,72 @@
+{
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "editions": 6348,
+  "kind": {
+    "annex": 22,
+    "appendix": 44,
+    "article": 108,
+    "chapter": 160,
+    "commencementNote": 2,
+    "content": 27,
+    "continued": 146,
+    "crossHeading": 3,
+    "def": 71368,
+    "division": 5281,
+    "docTitle": 4667,
+    "heading": 1,
+    "item": 201,
+    "leadIn": 33,
+    "longTitle": 1788,
+    "main": 6348,
+    "marker": 1,
+    "note": 2,
+    "paragraph": 404217,
+    "part": 16549,
+    "preamble": 129,
+    "proviso": 3408,
+    "schedule": 7769,
+    "section": 177616,
+    "statutoryNote": 770,
+    "subdivision": 1310,
+    "subparagraph": 114126,
+    "subsection": 315894,
+    "td": 1280,
+    "text": 897
+  },
+  "legal_assessment": "not_performed",
+  "nodes": 1134167,
+  "recorded_status": {
+    "-": 965629,
+    "expiredSpent": 48,
+    "omitted": 8822,
+    "operational": 132076,
+    "other": 1711,
+    "pending": 636,
+    "repealed": 24806,
+    "superseded": 13,
+    "suspended": 426
+  },
+  "release": "a06088fd2679d2bf48262ac6",
+  "scope": {
+    "checkEdition": 72354,
+    "checkStatus": 13395,
+    "operationalPath": 1042980,
+    "unmarked": 5438
+  },
+  "scope_by_language": {
+    "en": {
+      "checkEdition": 36203,
+      "checkStatus": 6678,
+      "operationalPath": 523136,
+      "unmarked": 2722
+    },
+    "zh-Hant": {
+      "checkEdition": 36151,
+      "checkStatus": 6717,
+      "operationalPath": 519844,
+      "unmarked": 2716
+    }
+  },
+  "scope_definition": "Metadata screening path through the retained main-body hierarchy only",
+  "uncompressed_sha256": "04d679333b820ac46ddca6a8fe4cbae889c2ae59e272dff49aa1f61ce1713149"
+}

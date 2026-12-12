@@ -1,0 +1,297 @@
+chapter	version	unit	scope	term_a	詞語甲	term_b	詞語乙	both_after_marker
+102	2024-06-16T00:00:00	s2	條例	connexion to the main	總水管接駁裝配	fire service	消防供水系統	1
+102	2024-06-16T00:00:00	s2	條例	connexion to the main	總水管接駁裝配	inside service	內部供水系統	1
+102	2024-06-16T00:00:00	s2	條例	connexion to the main	總水管接駁裝配	main	總水管	1
+102	2024-06-16T00:00:00	s2	條例	fire service	消防供水系統	premises	處所	1
+102	2024-06-16T00:00:00	s2	條例	inside service	內部供水系統	premises	處所	1
+106	2024-10-01T00:00:00	s2_1	條例	telecommunications installation	電訊裝置	telecommunications system	電訊系統	1
+1066	2022-10-06T00:00:00	s2	條例	constitution	章程	executive committee	執行委員會	1
+1068	2022-09-15T00:00:00	s2	條例	board of directors	董事局	constitution	章程	1
+1112A	2025-08-01T00:00:00	s3_1	規則	ashes	骨灰	human remains	人類遺骸	1
+1112A	2025-08-01T00:00:00	s3_1	規則	exhumable lot	須起回骨殖墓地	grave space	墳墓用地	1
+1112A	2025-08-01T00:00:00	s3_1	規則	grave space	墳墓用地	ordinary lot	普通墓地	1
+1112A	2025-08-01T00:00:00	s3_1	規則	grave space	墳墓用地	subscriber lot	值理墓地	1
+113A	2022-12-15T00:00:00	s2	附例	hospital	醫院	public hospital	公營醫院	1
+1143	2023-11-30T00:00:00	s2	條例	assembly	總會	constitution	章程	1
+1154	2023-11-30T00:00:00	s2_1	條例	excluded property	除外財產	undertaking	業務	1
+1156	2022-11-10T00:00:00	s2	條例	corporation	公司	kadoorie farm and botanic garden	嘉道理農場暨植物園	1
+1157	2023-01-19T00:00:00	s2	條例	constitution and canons	憲章及規例	province	敎省	1
+1159	2023-01-19T00:00:00	s2	條例	constitution and canons	憲章及規例	province	敎省	1
+1160	2021-07-29T00:00:00	s2_1	條例	appointed day	指定日期	mitsubishi bank	三菱銀行	1
+1169	2021-07-29T00:00:00	s2_1	條例	appointed day	指定日期	corporate business bank	實業商務銀行	1
+117	2026-11-16T00:00:00	s19_16	條	specified payment	指明付款	stock borrowing and lending agreement	證券借用及借出協議	1
+117	2026-11-16T00:00:00	s19_16	條	stock return	證券交還	transaction	交易	0
+117	2026-11-16T00:00:00	s2_1	條例	loan capital	借貸資本	stock	證券	1
+117	2026-11-16T00:00:00	s5AAB_9	條	purchase	購買	sale	售賣	1
+1177	2020-10-08T00:00:00	s2_1	條例	corporate banking business	公司銀行業務	retail banking business	零售銀行業務	1
+1177	2020-10-08T00:00:00	s2_1	條例	private banking business	私人銀行業務	retail banking business	零售銀行業務	1
+118	2026-09-17T00:00:00	s2	條例	demised	批租	lease	租契	1
+123	2026-03-01T00:00:00	s2_1	條例	composite building	綜合用途建築物	domestic	住用	0
+123	2026-03-01T00:00:00	s2_1	條例	composite building	綜合用途建築物	non-domestic	非住用	0
+123	2026-03-01T00:00:00	s53E	部	amending ordinance	修訂條例	relevant date	有關日期	0
+123F	2026-09-17T00:00:00	s2_1	規例	floor	樓面	storey	樓層	1
+123L	2021-05-13T00:00:00	s2	規例	hearing	聆訊	preliminary hearing	初步聆訊	1
+125	2025-05-22T00:00:00	s2	條例	owner	擁有人	relevant interest	有關權益	1
+126	2019-12-12T00:00:00	s2	條例	owner	擁有人	relevant interest	有關權益	1
+132AC	2014-04-10T00:00:00	s3	規例	full licence	正式牌照	licence	牌照	1
+132AC	2014-04-10T00:00:00	s3	規例	licence	牌照	provisional licence	暫准牌照	1
+132AF	2023-12-01T00:00:00	s2	規例	condensed milk	煉奶	milk	奶類	1
+132AF	2023-12-01T00:00:00	s2	規例	dried milk	奶粉	milk	奶類	1
+132AF	2023-12-01T00:00:00	s2	規例	milk	奶類	milk beverage	奶類飲品	1
+132AF	2023-12-01T00:00:00	s2	規例	milk	奶類	reconstituted milk	再造奶	1
+132AI	2018-09-20T00:00:00	s2	規例	deputy	替手	hawker	小販	1
+132AK	2022-02-17T00:00:00	s2	規例	fresh	新鮮	game	野味	1
+132AK	2022-02-17T00:00:00	s2	規例	fresh	新鮮	meat	肉類	1
+132AK	2022-02-17T00:00:00	s2	規例	fresh	新鮮	poultry	家禽	1
+132AQ	2022-07-01T00:00:00	s3	規例	full licence	正式牌照	licence	牌照	1
+132AQ	2022-07-01T00:00:00	s3	規例	licence	牌照	provisional licence	暫准牌照	1
+132AQ	2022-07-01T00:00:00	s3	規例	heat-treatment	熱處理	processing	加工處理	1
+132W	2026-09-17T00:00:00	s2_1	規例	catering establishment	飲食供應機構	ultimate consumer	最後消費者	1
+132W	2026-09-17T00:00:00	s2_1	規例	nutrient comparative claim	營養素比較聲稱	nutrition claim	營養聲稱	1
+132W	2026-09-17T00:00:00	s2_1	規例	nutrient content claim	營養素含量聲稱	nutrition claim	營養聲稱	1
+132W	2026-09-17T00:00:00	s2_1	規例	nutrient function claim	營養素功能聲稱	nutrition claim	營養聲稱	1
+134	2026-11-27T00:00:00	s2_1	條例	opium	鴉片	opium dross	鴉片煙渣	1
+134	2026-11-27T00:00:00	s2_1	條例	opium	鴉片	prepared opium	熟鴉片	1
+134	2026-11-27T00:00:00	s2_1	條例	opium	鴉片	raw opium	生鴉片	1
+139B	2018-02-01T00:00:00	s2	規例	animal trader licence	動物售賣商牌照	licence	牌照	1
+155	2026-09-17T00:00:00	s2_1	條例	dealing service	交易服務	money broker	貨幣經紀	1
+155L	2026-01-01T00:00:00	s227_1	部	originator	發起人	underlying exposures	組成項目	1
+155L	2026-01-01T00:00:00	s227_1	部	re-securitization transaction	再證券化交易	underlying exposures	組成項目	1
+155L	2026-01-01T00:00:00	s227_1	部	securitization transaction	證券化交易	underlying exposures	組成項目	1
+155L	2026-01-01T00:00:00	s2_1	規則	basel framework	巴塞爾框架	current basel framework	現行巴塞爾框架	1
+155L	2026-01-01T00:00:00	s2_1	規則	credit protection	信用保障	securitization exposure	證券化類別風險承擔	1
+155L	2026-01-01T00:00:00	s2_1	規則	foreign public sector entity	非本地公營單位	public sector entity	公營單位	1
+155Q	2025-05-23T00:00:00	s39	分部	margin lending transaction	保證金借出交易	secured lending transaction	有抵押借出交易	1
+155Q	2025-05-23T00:00:00	s39	分部	small business customer	小型企業客户	total aggregated funding	整體借款總額	0
+159A	2022-10-01T00:00:00	s2	規則	firm	律師行	solicitor	律師	1
+159F	2022-10-01T00:00:00	s2	規則	firm	律師行	solicitor	律師	1
+159M	2022-10-01T00:00:00	s2	規則	indemnified	獲彌償保障者	practice	執業業務	1
+159M	2022-10-01T00:00:00	s2	規則	former solicitor	前律師	indemnity	彌償	1
+161F	2018-09-20T00:00:00	s2_1	規例	by-election	補選	election	選舉	1
+161F	2018-09-20T00:00:00	s2_1	規例	election	選舉	ordinary election	一般選舉	1
+161F	2018-09-20T00:00:00	s2_1	規例	ordinary election	一般選舉	term of office	任期	1
+177	2018-04-26T00:00:00	s1A_1	條例	identity card	身分證	permanent identity card	永久性居民身分證	1
+20	2021-11-04T00:00:00	s2	條例	bill of sale	賣據	personal chattels	非土地實產	1
+200A	2012-08-02T00:00:00	s2	規例	ship	船舶	vessel	船隻	1
+234	2019-12-12T00:00:00	s2	條例	chief officer	總懲教主任	senior officer	高級人員	1
+234	2019-12-12T00:00:00	s2	條例	senior officer	高級人員	superintendent	監督	1
+238	2025-07-25T00:00:00	s2_1	條例	licence	牌照	licence for possession	管有權牌照	1
+25	2025-03-28T00:00:00	s2	條例	authorized officer	獲授權人員	conciliation	調停	1
+25	2025-03-28T00:00:00	s2	條例	claimant	申索人	defendant	被告人	1
+25	2025-03-28T00:00:00	s2	條例	claimant	申索人	representative claim	代表申索	1
+25	2025-03-28T00:00:00	s2	條例	contract of employment	僱傭合約	employee	僱員	1
+254	2023-03-02T00:00:00	s2_1	條例	duty	職責	training	訓練	1
+254	2023-03-02T00:00:00	s2_1	條例	duty	職責	voluntary duty	志願職責	1
+272	2025-08-24T00:00:00	s2	條例	authorized insurer	獲授權保險人	insurer	保險人	1
+272A	2025-08-24T00:00:00	s14	部	motor vehicle	汽車	visitor	到港人士	1
+281	2025-08-24T00:00:00	s2	條例	junk	中式帆船	vessel	船隻	1
+282	2026-05-14T00:00:00	s3_1	條例	compensation	補償	interim payment	臨時付款	1
+283	2026-03-31T00:00:00	s2	條例	owner	擁有人	registered mortgagee	註冊承按人	1
+295G	2026-08-03T00:00:00	s3	部	mode a licence	甲類牌照	store and use licence	貯存暨使用牌照	1
+295G	2026-08-03T00:00:00	s3	部	mode b licence	乙類牌照	store and use licence	貯存暨使用牌照	1
+311R	2023-03-30T00:00:00	s2_1	規例	notifiable work	應呈報工程	regulatory work	規管工程	1
+311W	2022-03-17T00:00:00	s2	規例	aerosol coating	噴霧塗料	coating	塗料	1
+313	2025-08-24T00:00:00	s2	條例	agent	代理人	owner	擁有人	1
+313	2025-08-24T00:00:00	s2	條例	aid to navigation	助航設備	beacon	航標	1
+313	2025-08-24T00:00:00	s2	條例	aid to navigation	助航設備	buoy	浮標	1
+313	2025-08-24T00:00:00	s2	條例	beacon	航標	buoy	浮標	1
+313	2025-08-24T00:00:00	s2	條例	beacon	航標	lighthouse	燈塔	1
+313	2025-08-24T00:00:00	s2	條例	buoy	浮標	lighthouse	燈塔	1
+313	2025-08-24T00:00:00	s2	條例	dead ship	廢船	laid-up vessel	閑置船隻	1
+313	2025-08-24T00:00:00	s2	條例	junk	中式帆船	vessel	船隻	1
+313	2025-08-24T00:00:00	s2	條例	marine construction	海上建造工程	works	工程	1
+313	2025-08-24T00:00:00	s2	條例	repairs	修理	works	工程	1
+313A	2026-11-27T00:00:00	s3	部	seaward limits of the vessel traffic service coverage	船隻航行監察服務範圍的朝海界限	vessel traffic service	船隻航行監察服務	1
+318	2025-07-11T00:00:00	s2	條例	clothing item	成衣製品	manufactured	製造	0
+330	2023-12-22T00:00:00	s2_1	條例	locally assembled vehicle	本地裝配汽車	specified additions	指明附加物	1
+332	2026-01-05T00:00:00	s2	條例	branch	分會	funds	經費	0
+332	2026-01-05T00:00:00	s2	條例	funds	經費	welfare fund	福利經費	1
+337	2020-10-08T00:00:00	s2_1	條例	protected building	受保障建築物	the relevant date	有關日期	0
+338	2025-03-28T00:00:00	s2	條例	claim	申索	claimant	申索人	1
+338	2025-03-28T00:00:00	s2	條例	claim	申索	defendant	被告人	1
+338	2025-03-28T00:00:00	s2	條例	claimant	申索人	defendant	被告人	1
+338	2025-03-28T00:00:00	s2	條例	claimant	申索人	representative claim	代表申索	1
+344	2025-07-13T00:00:00	s2_1	條例	owner	業主	registered mortgagee	已登記承按人	1
+344	2025-07-13T00:00:00	s2_1	條例	owner	業主	share	份數	1
+348	2025-01-01T00:00:00	s2_1	條例	accommodation	住房	hotel	酒店	1
+354	2026-08-03T00:00:00	s2_1	條例	animal waste	動物廢物	waste	廢物	1
+354	2026-08-03T00:00:00	s2_1	條例	clinical waste	醫療廢物	waste	廢物	1
+354	2026-08-03T00:00:00	s2_1	條例	household waste	住戶廢物	waste	廢物	1
+354	2026-08-03T00:00:00	s2_1	條例	trade waste	行業廢物	waste	廢物	1
+354	2026-08-03T00:00:00	s2_1	條例	livestock keeper	禽畜飼養人	livestock premises	禽畜飼養場	1
+354A	2021-07-15T00:00:00	s2	規例	liquid livestock waste	液體禽畜廢物	solid livestock waste	固體禽畜廢物	1
+362	2026-08-24T00:00:00	s2_1	條例	commercial practice	營業行為	trader	商戶	1
+369AL	2022-06-30T00:00:00	s1_2	規例	bulkhead deck	艙壁甲板	watertight	水密	1
+369AL	2022-06-30T00:00:00	s1_2	規例	floodable length	可浸長度	margin line	限界線	1
+369AM	2025-08-24T00:00:00	s1_2	規例	alteration	改動	constructed	建造	0
+369AM	2025-08-24T00:00:00	s1_2	規例	bulkhead deck	艙壁甲板	watertight	水密	1
+369AM	2025-08-24T00:00:00	s1_2	規例	emergency source of electrical power	應急電源	emergency switchboard	應急配電板	1
+369AM	2025-08-24T00:00:00	s1_2	規例	main source of electrical power	主電源	main switchboard	主配電板	1
+369AX	2024-06-20T00:00:00	s1	規例	chemical tanker	化學品液貨船	oil tanker	油輪	1
+369BD	2026-01-01T00:00:00	s2_1	規例	alteration	改動	constructed	建造	0
+369R	2024-08-18T00:00:00	s1_2	規例	alteration	改動	constructed	建造	0
+369S	2024-08-18T00:00:00	s1_2	規例	alteration	改動	constructed	建造	0
+369S	2024-08-18T00:00:00	s1_2	規例	emergency source of electrical power	應急電源	emergency switchboard	應急配電板	1
+369S	2024-08-18T00:00:00	s1_2	規例	main source of electrical power	主電源	main switchboard	主配電板	1
+369Y	2022-11-01T00:00:00	s1_3	規例	alteration	改動	constructed	建造	0
+372	2024-08-18T00:00:00	s2_1	條例	north-west transit service area	西北鐵路服務範圍	plan	圖則	0
+374	2026-08-03T00:00:00	s2	條例	display ticket	泊車票	pay and display machine	憑票泊車機	1
+374	2026-08-03T00:00:00	s2	條例	parking meter	停車收費錶	space sensor	車位感應器	1
+374	2026-08-03T00:00:00	s2	條例	pay and display machine	憑票泊車機	space sensor	車位感應器	1
+374	2026-08-03T00:00:00	s2	條例	semi-trailer	半拖車	trailer	拖車	1
+374	2026-08-03T00:00:00	s2	條例	vehicle	車輛	vehicle of the north-west railway	西北鐵路車輛	1
+374F	2026-02-06T00:00:00	s2_1	規例	automatically locking retractor	自動鎖緊式回卷器	retractable belt	可回卷安全帶	1
+374F	2026-02-06T00:00:00	s2_1	規例	emergency locking retractor	緊急鎖緊式回卷器	retractable belt	可回卷安全帶	1
+376	2022-07-01T00:00:00	s2	條例	club	會社	club-house	會址	1
+384	2022-01-31T00:00:00	s2	條例	dangerous goods	危險品	technical instructions	技術指令	1
+400	2024-08-18T00:00:00	s2	條例	intruder	侵擾者	intruder alarm system	侵擾者警報系統	1
+401	2024-03-23T00:00:00	s2_1	條例	deferred pension	延付退休金	pension	退休金	1
+401	2024-03-23T00:00:00	s2_1	條例	dependant pension	受養人退休金	pension	退休金	1
+401	2024-03-23T00:00:00	s2_1	條例	pensionable emoluments	可供計算退休金的薪酬	pensionable emoluments enjoyed or drawn	享有或支取的可供計算退休金的薪酬	1
+403B	2025-04-11T00:00:00	s2	規例	refrigerant charge	製冷劑量	refrigeration equipment	冷凍設備	1
+406G	2025-08-24T00:00:00	s2_1	規例	accreditation	審定	accreditation body	審定團體	1
+406G	2025-08-24T00:00:00	s2_1	規例	plug	插頭	socket	插座	1
+413O	2024-05-01T00:00:00	s2_1	規例	all plastics	全塑料	garbage	廢物	1
+413O	2024-05-01T00:00:00	s2_1	規例	garbage	廢物	incinerator ashes	焚化爐灰燼	1
+414	2023-07-21T00:00:00	s2_1	條例	pollution damage	污染損害	preventive measures	預防措施	1
+415	2025-05-23T00:00:00	s2_1	條例	demise charter	轉管租約	demise charterer	轉管租約承租人	1
+41O	2025-05-23T00:00:00	s2	規則	laws relating to regulatory capital	與規管資本有關的法律	regulated entity	受規管實體	1
+426	2025-05-23T00:00:00	s2_1	條例	declared return	已公布收益	defined contribution scheme	界定供款計劃	0
+426K	2019-12-12T00:00:00	s2_2	規則	contribution	供款	contribution requirements	供款規定	1
+435	2022-07-01T00:00:00	s2_1	條例	amusement game centre	遊戲機中心	machine or device	機器或裝置	1
+446	2023-09-01T00:00:00	s2	條例	bank	堤岸	watercourse	水道	1
+453	2021-09-17T00:00:00	s2	條例	authorized officer	獲授權人員	conciliation	調停	1
+453	2021-09-17T00:00:00	s2	條例	claimant	申索人	defendant	被告人	1
+453	2021-09-17T00:00:00	s2	條例	claimant	申索人	representative claim	代表申索	1
+459A	2026-10-14T00:00:00	s2	規例	ancillary worker	助理員	care worker	護理員	1
+465	2022-07-01T00:00:00	s5DA_3	條	beneficiary	受益人	dyad	兩人組合	1
+47	2022-03-31T00:00:00	s2	條例	apprentice	學徒	contract of apprenticeship	學徒訓練合約	1
+470	2021-02-25T00:00:00	s2_1	條例	platform	平台	tower working platform	塔式工作平台	1
+473	2024-08-18T00:00:00	s2	條例	authorized land surveyor	認可土地測量師	registration	註冊	1
+480	2026-08-01T00:00:00	s2_1	條例	education	敎育	training	訓練	1
+484	2026-05-21T00:00:00	s2_1	條例	judge	法官	non-permanent judge	非常任法官	1
+484	2026-05-21T00:00:00	s2_1	條例	judge	法官	permanent judge	常任法官	1
+485	2026-10-05T00:00:00	s2_1	條例	associate	有聯繫者	controller	控權人	0
+485	2026-10-05T00:00:00	s2_1	條例	employer sponsored scheme	僱主營辦計劃	registered scheme	註冊計劃	1
+485	2026-10-05T00:00:00	s2_1	條例	master trust scheme	集成信託計劃	registered scheme	註冊計劃	1
+485	2026-10-05T00:00:00	s2_1	條例	provident fund scheme	公積金計劃	scheme	計劃	1
+485	2026-10-05T00:00:00	s2_1	條例	relevant income	有關入息	self-employed person	自僱人士	1
+485A	2026-10-05T00:00:00	s21_1	部	applicant	申請人	the scheme	計劃	0
+486	2022-10-01T00:00:00	s2_1	條例	personal data	個人資料	processing	處理	0
+487	2024-08-18T00:00:00	s2_1	條例	education	敎育	training	訓練	1
+494A	2019-12-12T00:00:00	s2	規例	airport restricted area	機場禁區	restricted area	禁區	1
+494A	2019-12-12T00:00:00	s2	規例	restricted area	禁區	tenant restricted area	租戶禁區	1
+498	2025-09-15T00:00:00	s2	條例	management agreement	管理協議	operator	營運者	1
+51	2022-07-01T00:00:00	s2	條例	gas main	供氣主喉	service pipe	供氣分喉	1
+51	2022-07-01T00:00:00	s2	條例	primary meter	主錶	secondary meter	分錶	1
+51	2022-07-01T00:00:00	s2	條例	service pipe	供氣分喉	service valve	供氣分喉閥	1
+515	2025-05-22T00:00:00	s2	條例	lease	租契	short term tenancy	短期租約	1
+522	2025-08-24T00:00:00	s2_1	條例	design	外觀設計	designer	設計人	0
+541B	2025-05-02T00:00:00	s2_1	規例	election committee omissions list	選舉委員會取消登記名單	omissions list	取消登記名單	1
+541B	2025-05-02T00:00:00	s2_1	規例	functional constituencies omissions list	功能界別取消登記名單	omissions list	取消登記名單	1
+541B	2025-05-02T00:00:00	s2_1	規例	omissions list	取消登記名單	subsector omissions list	界別分組取消登記名單	1
+541K	2022-07-15T00:00:00	s1_1	規例	existing villages provisional register	現有鄉村臨時選民登記冊	provisional register	臨時選民登記冊	1
+541K	2022-07-15T00:00:00	s1_1	規例	indigenous villages and composite indigenous villages provisional register	原居鄉村暨共有代表鄉村臨時選民登記冊	provisional register	臨時選民登記冊	1
+541K	2022-07-15T00:00:00	s1_1	規例	market towns provisional register	墟鎮臨時選民登記冊	provisional register	臨時選民登記冊	1
+541K	2022-07-15T00:00:00	s1_1	規例	final register	正式選民登記冊	final register for existing villages	現有鄉村正式選民登記冊	1
+541K	2022-07-15T00:00:00	s1_1	規例	final register	正式選民登記冊	final register for market towns	墟鎮正式選民登記冊	1
+541K	2022-07-15T00:00:00	s1_1	規例	final register	正式選民登記冊	indigenous villages and composite indigenous villages final register	原居鄉村暨共有代表鄉村正式選民登記冊	1
+541M	2024-01-01T00:00:00	s2_1	規例	by-election	補選	dc election	區議會選舉	1
+541M	2024-01-01T00:00:00	s2_1	規例	by-election	補選	lc election	立法會選舉	0
+541M	2024-01-01T00:00:00	s2_1	規例	dc election	區議會選舉	election	選舉	1
+541M	2024-01-01T00:00:00	s2_1	規例	election	選舉	lc election	立法會選舉	1
+542	2026-08-24T00:00:00	s3_1	條例	by-election	補選	election	選舉	1
+542	2026-08-24T00:00:00	s3_1	條例	elector	選民	registered	登記	1
+547	2026-07-17T00:00:00	s2	條例	by-election	補選	election	選舉	1
+547	2026-07-17T00:00:00	s2	條例	election	選舉	ordinary election	一般選舉	1
+548	2025-08-24T00:00:00	s2	條例	aid to navigation	助航設備	beacon	航標	1
+548	2025-08-24T00:00:00	s2	條例	aid to navigation	助航設備	buoy	浮標	1
+548	2025-08-24T00:00:00	s2	條例	beacon	航標	buoy	浮標	1
+548	2025-08-24T00:00:00	s2	條例	beacon	航標	lighthouse	燈塔	1
+548	2025-08-24T00:00:00	s2	條例	buoy	浮標	lighthouse	燈塔	1
+548	2025-08-24T00:00:00	s2	條例	dynamically supported craft	動力承托的航行器	vessel	船隻	1
+548	2025-08-24T00:00:00	s2	條例	junk	中式帆船	vessel	船隻	1
+548	2025-08-24T00:00:00	s2	條例	marine construction	海上建造工程	works	工程	1
+548	2025-08-24T00:00:00	s2	條例	repairs	修理	works	工程	1
+548F	2026-11-27T00:00:00	s2	規例	seaward limits of the vessel traffic service coverage	船隻航行監察服務範圍的朝海界限	vessel traffic service	船隻航行監察服務	1
+549F	2026-05-21T00:00:00	s2	規例	excipient	賦形劑	ingredient	成分	1
+55	2013-04-25T00:00:00	s2	條例	conciliation	調停	conciliation officer	調停員	1
+55	2013-04-25T00:00:00	s2	條例	employee	僱員	employer	僱主	1
+55	2013-04-25T00:00:00	s2	條例	special conciliation	特別調停	special conciliation officer	特派調停員	1
+553	2026-11-16T00:00:00	s2_1	條例	asymmetric cryptosystem	非對稱密碼系統	digital signature	數碼簽署	1
+553	2026-11-16T00:00:00	s2_1	條例	asymmetric cryptosystem	非對稱密碼系統	key pair	配對密碼匙	0
+553	2026-11-16T00:00:00	s2_1	條例	certificate	證書	certification authority	核證機關	1
+553	2026-11-16T00:00:00	s2_1	條例	digital signature	數碼簽署	private key	私人密碼匙	1
+553	2026-11-16T00:00:00	s2_1	條例	key pair	配對密碼匙	private key	私人密碼匙	1
+553	2026-11-16T00:00:00	s2_1	條例	key pair	配對密碼匙	public key	公開密碼匙	1
+553	2026-11-16T00:00:00	s2_1	條例	public key	公開密碼匙	verify a digital signature	核實數碼簽署	1
+556	2023-12-22T00:00:00	s2_1	條例	mass transit railway	地下鐵路	railway	鐵路	1
+563	2023-09-01T00:00:00	s2	條例	project	項目	proposal	提案	1
+566	2021-11-04T00:00:00	s2	條例	drug dependence	藥物倚賴	drug dependent person	藥物倚賴者	1
+57	2026-05-14T00:00:00	s2_1	條例	alternative holiday	另定假日	holiday	假日	1
+57	2026-05-14T00:00:00	s2_1	條例	holiday	假日	statutory holiday	法定假日	1
+57	2026-05-14T00:00:00	s2_1	條例	holiday	假日	substituted holiday	代替假日	1
+57	2026-05-14T00:00:00	s2_1	條例	contract of employment	僱傭合約	employer	僱主	1
+57	2026-05-14T00:00:00	s2_1	條例	tips and service charges	小費及服務費	wages	工資	1
+571	2026-11-16T00:00:00	s101A	部	clearing obligation	結算責任	prescribed person	訂明人士	1
+571	2026-11-16T00:00:00	s101A	部	prescribed person	訂明人士	record keeping obligation	備存紀錄責任	1
+571	2026-11-16T00:00:00	s101A	部	prescribed person	訂明人士	reporting obligation	匯報責任	1
+571	2026-11-16T00:00:00	s308_1	部	equity derivatives	股本衍生工具	underlying shares	相關股份	0
+571N	2025-08-24T00:00:00	s2_1	規則	controlled asset	受管制資產	relevant prohibition	相關禁制	1
+571X	2018-12-13T00:00:00	s2_1	規則	collateral	抵押品	relevant agreement	有關協議	1
+571X	2018-12-13T00:00:00	s2_1	規則	equivalent shares	相等股份	shares	股份	1
+572	2024-12-13T00:00:00	s3_1	條例	composite building	綜合用途建築物	domestic purposes	住用用途	0
+572	2024-12-13T00:00:00	s3_1	條例	composite building	綜合用途建築物	non-domestic purposes	非住用用途	0
+572	2024-12-13T00:00:00	s3_1	條例	domestic building	住用建築物	domestic purposes	住用用途	0
+576	2024-03-23T00:00:00	s2_1	條例	election	選舉	rural by-election	鄉郊補選	1
+576	2024-03-23T00:00:00	s2_1	條例	election	選舉	rural ordinary election	鄉郊一般選舉	1
+577	2022-07-01T00:00:00	s2_1	條例	ngong ping terminal	昂坪終點站	terminal	終點站	1
+577	2022-07-01T00:00:00	s2_1	條例	terminal	終點站	tung chung terminal	東涌終點站	1
+579	2021-03-11T00:00:00	s2_1	條例	film	影片	still film	定畫影片	1
+584	2025-05-23T00:00:00	s2	條例	clearing and settlement system	結算及交收系統	obligations	義務	0
+584	2025-05-23T00:00:00	s2	條例	default arrangements	違責處理安排	obligations	義務	0
+59	2023-04-28T00:00:00	s2_1	條例	container	貨櫃	corner fittings	夾角接頭	1
+593	2014-12-05T00:00:00	s2_1	條例	domain name	域名	domain name authority	域名當局	1
+593	2014-12-05T00:00:00	s2_1	條例	electronic address	電子地址	electronic mail address	電郵地址	1
+593	2014-12-05T00:00:00	s2_1	條例	electronic address	電子地址	electronic message	電子訊息	1
+594	2025-09-15T00:00:00	s2_1	條例	control area	管制區	tunnel	隧道	1
+594	2025-09-15T00:00:00	s2_1	條例	owner	車主	registered owner	登記車主	1
+598	2023-09-01T00:00:00	s2	條例	disposition	處置	specified premises	指明處所	1
+59AC	2023-04-28T00:00:00	s3_1	規例	climber	爬升器	lifting appliance	起重機械	1
+59M	2024-07-25T00:00:00	s3_1	規例	decant lock	覆壓減壓室	medical lock	高壓醫療室	1
+59M	2024-07-25T00:00:00	s3_1	規例	man-lock	員工氣壓調節室	working chamber	氣壓施工室	1
+59Z	2023-04-28T00:00:00	s2	規例	ship	船舶	vessel	船隻	1
+6	2025-07-14T00:00:00	s2	條例	ordinary resolution	普通決議	resolution	決議	1
+60	2025-09-19T00:00:00	s2	條例	cargo	貨物	owner	擁有人	1
+602	2026-08-01T00:00:00	s2_1	條例	education	教育	training	訓練	1
+604	2022-10-01T00:00:00	s3_1	條例	reportable complaint	須匯報投訴	request for review	覆核要求	1
+605	2023-07-21T00:00:00	s2_1	條例	pollution damage	污染損害	preventive measures	預防措施	1
+606	2025-08-24T00:00:00	s2_1	條例	civil service pay scale	公務員薪級表	pay scale	薪級表	1
+606	2025-08-24T00:00:00	s2_1	條例	hospital authority pay scale	醫院管理局薪級表	pay scale	薪級表	1
+606	2025-08-24T00:00:00	s2_1	條例	icac pay scale	廉署人員薪級表	pay scale	薪級表	1
+609	2022-12-16T00:00:00	s98F	部	potential third party funder	潛在出資第三者	third party funder	出資第三者	1
+60A	2026-05-14T00:00:00	s6DA	部	kimberley process	金伯利進程	scheme	計劃	1
+610	2026-09-20T00:00:00	s2_1	條例	composite building	綜合用途建築物	residential building	住宅建築物	1
+613A	2026-10-14T00:00:00	s2	規例	ancillary worker	助理員	care worker	護理員	1
+622	2026-11-16T00:00:00	s274_1	分部	financial assistance	資助	net assets	淨資產	1
+622F	2019-02-01T00:00:00	s2_1	規例	original financial statements	原財務報表	revised financial statements	經修改財務報表	1
+622F	2019-02-01T00:00:00	s2_1	規例	original statement of financial position	原財務狀況表	revised statement of financial position	經修改財務狀況表	1
+622F	2019-02-01T00:00:00	s2_1	規例	original summary financial report	原財務摘要報告	revised summary financial report	經修改財務摘要報告	1
+622J	2025-05-23T00:00:00	s10_1	部	original accounts	原有帳目	revised accounts	經修改帳目	1
+628B	2025-05-23T00:00:00	s2_1	規則	preferred resolution strategy	首選處置策略	resolution group	處置集團	0
+628C	2025-05-23T00:00:00	s2	規則	covered contract	受涵蓋合約	termination right	終止權	0
+635A	2020-09-10T00:00:00	s2_1	規例	export licence	出口許可證	licence	許可證	1
+635A	2020-09-10T00:00:00	s2_1	規例	import licence	進口許可證	licence	許可證	1
+635A	2020-09-10T00:00:00	s2_1	規例	licence	許可證	re-export licence	再出口許可證	1
+637	2025-05-23T00:00:00	s2	條例	general partner	普通合夥人	partner	合夥人	1
+637	2025-05-23T00:00:00	s82A_1	部	application date	申請日期	non-hong kong fund	非香港基金	0
+646	2023-11-02T00:00:00	s2_1	條例	cfi judge	原訟法庭法官	judge	法官	1
+646	2023-11-02T00:00:00	s2_1	條例	family judge	家事法官	judge	法官	1
+646	2023-11-02T00:00:00	s2_1	條例	registrar	司法常務官	registrar of the district court	區域法院司法常務官	1
+646	2023-11-02T00:00:00	s2_1	條例	registrar	司法常務官	registrar of the high court	高等法院司法常務官	1
+649	2025-05-22T00:00:00	s2_1	條例	junk	中式帆船	vessel	船隻	1
+651	2026-07-31T00:00:00	s2_1	條例	advance medical directive	預設醫療指示	specified precondition	指明先決條件	0
+658	2026-03-01T00:00:00	s2_1	條例	approved building plan	獲准建築圖則	building	建築物	1
+66	2019-09-19T00:00:00	s2	條例	foreign exchange	外匯	freely convertible	可自由兌換	1
+7	2024-04-19T00:00:00	s120AA_1	部	building	建築物	building plan	建築圖則	1
+99	2024-03-23T00:00:00	s2_1	條例	pensionable emoluments	可供計算退休金的薪酬	pensionable emoluments enjoyed or drawn	享有或支取的可供計算退休金的薪酬	1

@@ -1,0 +1,16 @@
+.lake/
+.cache/
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+data/tmp*/
+hkel_c_*.zip
+hkel_list_c_all_*.xml
+hkel_list_c_all_*.json
+texts/Doc*.lean
+*.log
+lean-*.tar.zst
+lean-*.zip
+lean-*-darwin*/
+lean-*-linux*/
