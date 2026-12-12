@@ -72,3 +72,20 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
+example : MissingReview.reviewed.length = 400 := by decide +kernel
+example : MissingReview.routeTally .printedPath = (197, 206) := by decide +kernel
+example : MissingReview.routeTally .layout = (11, 13) := by decide +kernel
+example : MissingReview.routeTally .schedule = (6, 6) := by decide +kernel
+example : MissingReview.selectSbmFormula .group2aCryptoAsset .deltaBucketCapital_281I_2_e = .formula32 := by decide
+
+#print axioms HKLaw.MissingReview.noExactKey_block_partition
+#print axioms HKLaw.MissingReview.reviewed_covers_noExactKey
+#print axioms HKLaw.MissingReview.route_totals_and_printed_gate
+#print axioms HKLaw.MissingReview.layout_partition
+#print axioms HKLaw.MissingReview.layout_edition_paths
+#print axioms HKLaw.MissingReview.crypto2a_always_substitutes_formula
+#print axioms HKLaw.MissingReview.schedule_exact
+#print axioms HKLaw.MissingReview.cap112_schedule16E_paths
+#print axioms HKLaw.MissingReview.schedule_scope_required_for_cap112_80_2Z
+#print axioms HKLaw.MissingReview.printedPath_xml_anomalies
+#print axioms HKLaw.MissingReview.no_single_xml_key_for_cap514_s113

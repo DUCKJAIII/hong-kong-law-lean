@@ -26,6 +26,7 @@ import HKLaw.Stale
 import HKLaw.SubsectionChecks
 import HKLaw.Transitions
 import HKLaw.Wages
+import HKLaw.MissingReview
 
 /-!
 Hong Kong Law in Lean. All examples use only the Lean distribution.
