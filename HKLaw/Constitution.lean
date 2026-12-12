@@ -4,12 +4,104 @@ import HKLaw.References
 # Selected gates in the Basic Law of the Hong Kong SAR
 
 The predicates test only the stated facts. They do not confer office,
-pass a bill, or determine whether an exercise of discretion was lawful.
-Text and pinpoints: https://www.basiclaw.gov.hk/en/basiclaw/chapter4.html
+establish nationality or residence from raw evidence, pass a bill, or
+determine whether an exercise of discretion was lawful.
+Text and pinpoints: https://www.basiclaw.gov.hk/en/basiclaw/chapter3.html,
+https://www.basiclaw.gov.hk/en/basiclaw/chapter4.html
 and https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html
 -/
 
 namespace HKLaw.Constitution
+
+/-! ## Article 24(2)(1)–(6) · six permanent-residence categories
+
+Each factual or interpretive premise is supplied explicitly by the caller.
+In particular, whether a parent had the required status at the legally
+relevant time (see the 26 June 1999 interpretation on category (3)) and
+whether continuous ordinary residence or permanent-home intention is
+established are external inputs, not derived here.
+-/
+
+structure ResidenceFacts where
+  chineseCitizen : Bool
+  bornInHongKong : Bool
+  sevenYearsContinuous : Bool
+  parentIn1Or2AtQualifyingTime : Bool
+  enteredWithValidDocument : Bool
+  hongKongPermanentHome : Bool
+  parentIn4AtBirth : Bool
+  age : Nat
+  pre1997HongKongOnlyAbode : Bool
+  deriving Repr, DecidableEq
+
+def cat24_1 (f : ResidenceFacts) : Bool :=
+  f.chineseCitizen && f.bornInHongKong
+
+def cat24_2 (f : ResidenceFacts) : Bool :=
+  f.chineseCitizen && f.sevenYearsContinuous
+
+def cat24_3 (f : ResidenceFacts) : Bool :=
+  f.chineseCitizen && !f.bornInHongKong && f.parentIn1Or2AtQualifyingTime
+
+def cat24_4 (f : ResidenceFacts) : Bool :=
+  !f.chineseCitizen && f.enteredWithValidDocument &&
+    f.sevenYearsContinuous && f.hongKongPermanentHome
+
+def cat24_5 (f : ResidenceFacts) : Bool :=
+  decide (f.age < 21) && f.bornInHongKong && f.parentIn4AtBirth
+
+/-- Category (6) expressly excludes persons listed in categories (1) to (5). -/
+def cat24_6 (f : ResidenceFacts) : Bool :=
+  !(cat24_1 f || cat24_2 f || cat24_3 f || cat24_4 f || cat24_5 f) &&
+    f.pre1997HongKongOnlyAbode
+
+def category24 (n : Nat) (f : ResidenceFacts) : Bool :=
+  match n with
+  | 1 => cat24_1 f
+  | 2 => cat24_2 f
+  | 3 => cat24_3 f
+  | 4 => cat24_4 f
+  | 5 => cat24_5 f
+  | 6 => cat24_6 f
+  | _ => false
+
+def permanentResident24 (f : ResidenceFacts) : Bool :=
+  cat24_1 f || cat24_2 f || cat24_3 f || cat24_4 f || cat24_5 f || cat24_6 f
+
+theorem category24_domain {n : Nat} {f : ResidenceFacts}
+    (h : category24 n f = true) :
+    resolve (.category 24 2 n) = .indexed := by
+  match n with
+  | 1 | 2 | 3 | 4 | 5 | 6 => rfl
+  | 0 => simp [category24] at h
+  | k + 7 => simp [category24] at h
+
+theorem cat24_1_and_3_disjoint (f : ResidenceFacts) :
+    (cat24_1 f && cat24_3 f) = false := by
+  rcases f with ⟨c, b, _, _, _, _, _, _, _⟩
+  cases c <;> cases b <;> rfl
+
+theorem cat24_6_disjoint {f : ResidenceFacts} (h : cat24_6 f = true) :
+    cat24_1 f = false ∧ cat24_2 f = false ∧ cat24_3 f = false ∧
+      cat24_4 f = false ∧ cat24_5 f = false := by
+  simp only [cat24_6, Bool.and_eq_true, Bool.not_eq_true', Bool.or_eq_false_iff] at h
+  exact ⟨h.1.1.1.1.1, h.1.1.1.1.2, h.1.1.1.2, h.1.1.2, h.1.2⟩
+
+/-- Turning 21 ends category (5); continued status then depends on an
+independent category such as category (4). -/
+theorem cat24_5_age_transition :
+    let childAt20 : ResidenceFacts :=
+      ⟨false, true, false, false, false, false, true, 20, false⟩
+    let adultWithout4 : ResidenceFacts := { childAt20 with age := 21 }
+    let adultWith4 : ResidenceFacts :=
+      { adultWithout4 with
+        enteredWithValidDocument := true,
+        sevenYearsContinuous := true,
+        hongKongPermanentHome := true }
+    cat24_5 childAt20 = true ∧ permanentResident24 childAt20 = true ∧
+    cat24_5 adultWithout4 = false ∧ permanentResident24 adultWithout4 = false ∧
+    cat24_4 adultWith4 = true ∧ permanentResident24 adultWith4 = true := by
+  decide
 
 /-! ## Articles 44, 55, 61 and 71 · office qualifications -/
 
@@ -161,6 +253,73 @@ theorem dissolution_counterfactual :
     let f : BillFacts := ⟨true, 90, 60, true, true, true, true⟩
     dissolutionRoute .ground f = false ∧ dissolutionRoute .consequence f = true := by decide
 
+/-! ## Articles 50 and 52 · both dissolution triggers and post-dissolution resignation
+
+Article 50 covers two triggers: refusal to sign a returned bill passed a
+second time under Article 49, and legislative refusal to pass a budget or
+any other important government bill. Article 52(2) and (3) pair each
+dissolution reason with its own post-election threshold. Whether a bill is
+an "other important bill" or whether ability to discharge duties is lost
+under Article 52(1) is supplied by the caller.
+-/
+
+inductive DissolutionCause where
+  | returnedBillTwiceRefused
+  | budgetOrImportantBillRefused
+  deriving Repr, DecidableEq, BEq
+
+def dissolution50 (cause : DissolutionCause) (returned : BillFacts)
+    (budgetOrImportantRefused : Bool) : Bool :=
+  let triggered := match cause with
+    | .returnedBillTwiceRefused => billTrigger returned
+    | .budgetOrImportantBillRefused => budgetOrImportantRefused
+  triggered && dissolutionConditions returned
+
+structure ResignationFacts where
+  lostAbility52_1 : Bool
+  priorDissolution : Option DissolutionCause
+  newAllMembers : Nat
+  newVotedFor : Nat
+  stillRefusesSignature : Bool
+  newCouncilRefusesOriginalBill : Bool
+  deriving Repr, DecidableEq
+
+def mustResign52 (f : ResignationFacts) : Bool :=
+  f.lostAbility52_1 ||
+    match f.priorDissolution with
+    | none => false
+    | some .returnedBillTwiceRefused =>
+      twoThirds f.newAllMembers f.newVotedFor && f.stillRefusesSignature
+    | some .budgetOrImportantBillRefused =>
+      f.newCouncilRefusesOriginalBill
+
+theorem resignation_without_illness_needs_dissolution (f : ResignationFacts)
+    (able : f.lostAbility52_1 = false) (nonePrior : f.priorDissolution = none) :
+    mustResign52 f = false := by
+  simp [mustResign52, able, nonePrior]
+
+/-- After one dissolution in the term, Article 50 bars a second dissolution
+while Article 52(2) requires resignation if the new Council re-passes the
+original bill by two-thirds of all members and signature is still refused. -/
+theorem no_second_dissolution_at_52_2 (returned : BillFacts) (resign : ResignationFacts)
+    (alreadyUsed : returned.alreadyDissolvedThisTerm = true)
+    (cause : resign.priorDissolution = some .returnedBillTwiceRefused)
+    (repassed : twoThirds resign.newAllMembers resign.newVotedFor = true)
+    (refused : resign.stillRefusesSignature = true) :
+    dissolution50 .returnedBillTwiceRefused returned false = false ∧
+      mustResign52 resign = true := by
+  constructor
+  · simp [dissolution50, dissolutionConditions, alreadyUsed]
+  · simp [mustResign52, cause, repassed, refused]
+
+theorem resignation_branch_contrasts :
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 59, true, false⟩ = false ∧
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, true, false⟩ = true ∧
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, false, false⟩ = false ∧
+    mustResign52 ⟨false, some .budgetOrImportantBillRefused, 90, 0, false, true⟩ = true ∧
+    mustResign52 ⟨false, some .budgetOrImportantBillRefused, 90, 60, true, false⟩ = false := by
+  decide
+
 /-! ## Article 53(2) → 53(1) · importing only the acting order
 
 The enumerated state avoids assuming that a vacant office has a temporarily
@@ -220,6 +379,68 @@ theorem vacancy_practice_2005 (fin just : Bool) :
 theorem listed_order_exhausted (s : Situation) :
     actingOffice s false false false = none := by
   cases s <;> decide
+
+/-! ## Article 74 · two-tier gate on bills introduced by members
+
+Article 74 separates three excluded subjects (public expenditure, political
+structure and operation of the government) from a fourth subject (government
+policies) that requires the Chief Executive's prior written consent. How a
+particular draft bill is characterised on each subject is an input.
+-/
+
+structure MemberBill74 where
+  compliesWithLawAndProcedure : Bool
+  relatesToPublicExpenditure : Bool
+  relatesToPoliticalStructure : Bool
+  relatesToGovernmentOperation : Bool
+  relatesToGovernmentPolicy : Bool
+  writtenConsentOfCE : Bool
+  deriving Repr, DecidableEq
+
+def excludedSubject74 (b : MemberBill74) : Bool :=
+  b.relatesToPublicExpenditure || b.relatesToPoliticalStructure ||
+    b.relatesToGovernmentOperation
+
+def memberMayIntroduce74 (b : MemberBill74) : Bool :=
+  b.compliesWithLawAndProcedure && !excludedSubject74 b &&
+    (!b.relatesToGovernmentPolicy || b.writtenConsentOfCE)
+
+theorem memberMayIntroduce74_iff (b : MemberBill74) :
+    memberMayIntroduce74 b = true ↔
+      b.compliesWithLawAndProcedure = true ∧
+      b.relatesToPublicExpenditure = false ∧
+      b.relatesToPoliticalStructure = false ∧
+      b.relatesToGovernmentOperation = false ∧
+      (b.relatesToGovernmentPolicy = true → b.writtenConsentOfCE = true) := by
+  rcases b with ⟨proc, exp, pol, op, govPol, consent⟩
+  cases proc <;> cases exp <;> cases pol <;> cases op <;>
+    cases govPol <;> cases consent <;> decide
+
+theorem consent_cannot_cure_excluded_subject (b : MemberBill74)
+    (barred : excludedSubject74 b = true) :
+    memberMayIntroduce74 { b with writtenConsentOfCE := true } = false := by
+  rcases b with ⟨proc, exp, pol, op, govPol, _⟩
+  simp only [excludedSubject74] at barred
+  simp [memberMayIntroduce74, excludedSubject74, barred]
+
+/-- Collapsing the three barred subjects and government policy into one
+combined subject flag loses the distinction that written consent resolves
+only the policy branch. -/
+theorem no_single_tier_subject_screen :
+    ¬ ∃ screen : Bool → Bool → Bool,
+      ∀ b : MemberBill74, b.compliesWithLawAndProcedure = true →
+        screen (excludedSubject74 b || b.relatesToGovernmentPolicy) b.writtenConsentOfCE =
+          memberMayIntroduce74 b := by
+  rintro ⟨screen, h⟩
+  let policyWithConsent : MemberBill74 := ⟨true, false, false, false, true, true⟩
+  let expenditureWithConsent : MemberBill74 := ⟨true, true, false, false, false, true⟩
+  have ok := h policyWithConsent rfl
+  have blocked := h expenditureWithConsent rfl
+  have clash : memberMayIntroduce74 policyWithConsent =
+      memberMayIntroduce74 expenditureWithConsent :=
+    ok.symm.trans blocked
+  exact (by decide : memberMayIntroduce74 policyWithConsent ≠
+    memberMayIntroduce74 expenditureWithConsent) clash
 
 /-! ## Articles 88–90 · distinct judicial procedures -/
 

@@ -77,9 +77,9 @@ For this comparison, **S includes the refusal to sign from Article 50** to isola
 
 本例只比較拒絕簽署的情況，故把**第五十條的拒簽事實也列入 S**。T 檢查經協商仍未能取得一致意見、解散前已徵詢行政會議的意見，以及行政長官在本身該任期內尚未解散過立法會。E 是行政長官可行使的解散權。
 
-With 60 of 90 members in favour and both consultation tests satisfied, an earlier dissolution in the same term makes `.ground` fail. The `.consequence` result merely shows what the test loses by discarding T. Article 50 expressly limits dissolution and Article 56 also addresses Executive Council consultation. The model leaves out the budget or other important bill branch, any subsequent Article 52 duty to resign and the actual exercise of discretion.
+With 60 of 90 members in favour and both consultation tests satisfied, an earlier dissolution in the same term makes `.ground` fail. The `.consequence` result merely shows what the test loses by discarding T. Article 50 expressly limits dissolution and Article 56 also addresses Executive Council consultation. This two-way comparison isolates the returned-bill link; `Constitution.lean` models the budget or other important bill branch and the post-dissolution Article 52 resignation conditions separately, while leaving the actual exercise of discretion outside the predicates.
 
-假設 90 名議員中有 60 名贊成，兩項協商和徵詢要求亦已符合。若同一任期內已解散立法會一次，`.ground` 便不通過。切換為 `.consequence` 只用來顯示略去 T 的影響。第五十條明文限制解散次數，第五十六條亦有關於徵詢行政會議的規定。模型不處理財政預算案或其他重要法案的另一途徑、第五十二條其後可能產生的辭職義務，亦不代為行使酌情權。
+假設 90 名議員中有 60 名贊成，兩項協商和徵詢要求亦已符合。若同一任期內已解散立法會一次，`.ground` 便不通過。切換為 `.consequence` 只用來顯示略去 T 的影響。第五十條明文限制解散次數，第五十六條亦有關於徵詢行政會議的規定。此處的二分比較只針對發回法案路徑；財政預算案或其他重要法案的另一途徑，以及解散後第五十二條下的辭職條件，在 `Constitution.lean` 另行建模，並同樣不代為行使酌情權。
 
 ## 4 · Vacancy and acting order · 缺位與代理次序
 
@@ -131,6 +131,9 @@ open HKLaw HKLaw.Incorporation HKLaw.Constitution
 #eval amount8A1 .consequence ⟨false, false, true⟩ 12345     -- some 12345
 #eval amount8A1 .ground ⟨false, false, true⟩ 12345          -- none
 #eval dissolutionRoute .ground ⟨true, 90, 60, true, true, true, true⟩  -- false
+#eval mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, true, false⟩  -- true
+#eval memberMayIntroduce74 ⟨true, false, false, false, true, false⟩  -- false
+#eval memberMayIntroduce74 ⟨true, false, false, false, true, true⟩   -- true
 #eval actingOffice .vacant false true false == some .finance  -- true
 #eval evaluateRole .procedure true false  -- none
 #eval evaluateRole .ground true false     -- some false
