@@ -36,6 +36,9 @@ CHAPTER_LABEL = re.compile(r"(?:Cap\.?([0-9]+[A-Z]{0,2})|Chapter([0-9]+[A-Z]{0,2
                            r"|第([0-9]+[A-Z]{0,2})章|(?:Instrument|文件)(A[0-9]+[A-Z]{0,2}))", re.I | re.ASCII)
 SECTION = re.compile(r"^s([0-9]+[A-Z]{0,5})$")
 ADDRESS = re.compile(r"s[0-9]+[A-Z]{0,5}(?:_[A-Za-z0-9]{1,12})*")
+SCHEDULE = re.compile(r"^sch[0-9]+[A-Z]{0,5}$")
+SCHEDULE_SECTION = re.compile(r"^sch[0-9]+[A-Z]{0,5}(?:_[A-Za-z0-9]{1,12})*_s[0-9]+[A-Z]{0,5}$")
+SCHEDULE_ADDRESS = re.compile(r"sch[0-9]+[A-Z]{0,5}(?:_[A-Za-z0-9]{1,12})*")
 NUMBER = r"[0-9]+[A-Z]{0,5}"
 SUB = r"\([0-9]+[A-Z]{0,5}\)"
 TAIL = r"(?:\([A-Za-z0-9]{1,10}\)){0,5}"
@@ -46,14 +49,18 @@ SUB_LABEL = re.compile(r"(?:[Ss]ubsections?|[Ss]ubrules?|[Ss]ubregulations?|[Ss]
                        r"(?:sections?|regulations?|rules?))\s*(\(.+)")
 BARE = re.compile(r"(?:[0-9]+[A-Z]{0,5}(?:\([A-Za-z0-9]{1,10}\)){0,5}"
                   r"|(?:\([A-Za-z0-9]{1,10}\)){1,6})")
-# These exclusions define the plain-number pass only. The independent URI
-# audit still sees notes, schedules and legislative histories.
+# These exclusions define the default plain-number pass only. The independent
+# URI audit still sees notes, schedules and legislative histories.
 OMIT = hkel.EXCLUDED_FROM_MAIN | {"sourceNote", "note", "referenceNote", "commencementNote",
                                   "schedule", "annex", "heading", "longTitle", "preamble"}
 LEVELS = {"section", "subsection", "paragraph", "subparagraph", "subsubparagraph"}
 CONTEXT = {"content", "def", "leadIn", "text", "continued", "proviso", "td"}
-CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|Act|Order|Chapter|Code|Convention|Schedule|"
-                   r"Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
+# Keep capitalized "Act" / "ACT" for external enactments without treating the
+# lowercase English verb or common noun "act" as an external-instrument cue.
+CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|(?-i:Act|ACT)|Order|Chapter|Code|Convention|"
+                   r"Schedule|Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
+LEGACY_CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|Act|Order|Chapter|Code|Convention|Schedule|"
+                          r"Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
 CONTEXT_LANG = {"en": {"en"}, "zh-Hant": {"zh-hant", "zh-hant-hk"}}
 
 
@@ -122,13 +129,14 @@ def document_fields(root):
             "main_language": main.get(XML + "lang") if main is not None else None, **defined}
 
 
-def context_external(container):
+def context_external(container, *, legacy_act_veto=False):
     """A conservative veto for cues to another instrument or to a different level."""
+    pattern = LEGACY_CROSS if legacy_act_veto else CROSS
     return (any(hkel.local(el.tag) == "ref" and (el.get("href") or el.get(hkel.XLINK + "href"))
-                for el in container.iter()) or bool(CROSS.search(inner(container))))
+                for el in container.iter()) or bool(pattern.search(inner(container))))
 
 
-def printed_path(tag, node, parent):
+def printed_path(tag, node, parent, schedule_prefix=""):
     """Use printed tokens in order. An XML key ending in _3 can display (iii)."""
     number = node.find("{*}num")
     if number is None:
@@ -136,43 +144,78 @@ def printed_path(tag, node, parent):
     label = inner(number).replace(" ", "")
     if tag == "section":
         head = label.removesuffix(".")
-        return "s" + head if re.fullmatch(NUMBER, head) else ""
+        if not re.fullmatch(NUMBER, head):
+            return ""
+        return f"{schedule_prefix}_s{head}" if schedule_prefix else "s" + head
     mark = re.fullmatch(r"\(([0-9A-Za-z]{1,12})\)", label)
-    return parent + "_" + mark[1] if parent and mark else ""
+    if parent and mark:
+        return parent + "_" + mark[1]
+    if schedule_prefix and parent == schedule_prefix:
+        head = label.removesuffix(".")
+        if re.fullmatch(NUMBER, head):
+            return parent + "_" + head
+    return ""
 
 
-def inspect(raw, row, lang):
+def inspect(raw, row, lang, *, include_schedules=False, legacy_act_veto=False):
     root = hkel.parse_xml(raw, row["filename"])
     fields = document_fields(root)
+    omit = OMIT - {"schedule"} if include_schedules else OMIT
     numbered, elements, sections, refs, hyperlinks = {}, Counter(), {}, [], []
     contexts, mismatches, printed_nodes = {}, [], defaultdict(list)
     # Each tuple carries the nearest structured location. Restore parent scope on return.
-    stack = [(root, False, False, "", "", "", None, "", "")]
+    stack = [(root, False, False, False, "", "", "", "", None, "", "")]
     while stack:
-        n, inside, excluded, source, section, status, context, anchor, printed_parent = stack.pop()
+        (n, inside, excluded, in_schedule, sch_prefix,
+         source, section, status, context, anchor, printed_parent) = stack.pop()
         tag = hkel.local(n.tag)
         inside = inside or tag == "main"
-        excluded = excluded or tag in OMIT
+        excluded = excluded or tag in omit
         temporal = n.get("temporalId") or ""
         anchor = temporal or anchor
         if inside and not excluded:
-            if tag in LEVELS:
+            if include_schedules and tag == "schedule":
+                in_schedule = True
+                sch_prefix = temporal if SCHEDULE.fullmatch(temporal) else ""
+                section = sch_prefix
+                status = n.get("status") or ""
+                printed_parent = sch_prefix
+                context = None
+                source = ""
+            elif include_schedules and in_schedule and tag in {"part", "division", "subdivision"}:
+                status = n.get("status") or status
+                if SCHEDULE_ADDRESS.fullmatch(temporal):
+                    sch_prefix = temporal
+                    section = temporal
+                    printed_parent = temporal
+            elif tag in LEVELS:
                 source = temporal
-                printed_parent = printed_path(tag, n, printed_parent)
+                printed_parent = printed_path(tag, n, printed_parent, sch_prefix if in_schedule else "")
                 if tag == "section":
-                    section = temporal if SECTION.fullmatch(temporal) else ""
-                    status = n.get("status") or ""
-                    if section:
-                        sections[section] = status
+                    if in_schedule:
+                        valid_sec = SECTION.fullmatch(temporal) or SCHEDULE_SECTION.fullmatch(temporal)
+                        section = temporal if valid_sec else ""
+                        status = n.get("status") or status
+                    else:
+                        section = temporal if SECTION.fullmatch(temporal) else ""
+                        status = n.get("status") or ""
+                        if section:
+                            sections[section] = status
                 context = n
                 if printed_parent and printed_parent != source:
                     printed_nodes[printed_parent].append([source, n.get("status") or status])
-                if section and ADDRESS.fullmatch(source) and source.split("_")[0] == section:
+                valid_node = bool(section) and (
+                    (ADDRESS.fullmatch(source) and source.split("_")[0] == section)
+                    or (in_schedule and SCHEDULE_ADDRESS.fullmatch(source)
+                        and (source == section or source.startswith(section + "_")))
+                )
+                if valid_node:
                     elements[source] += 1
                     numbered[source] = (tag, n.get("status") or status)
                     num = n.find("{*}num")
                     if num is not None and (printed := num.get("value")):
-                        end = source[1:] if tag == "section" else source.rsplit("_", 1)[-1]
+                        end = (source.rsplit("_s", 1)[-1] if tag == "section" and "_s" in source else
+                               source[1:] if tag == "section" else source.rsplit("_", 1)[-1])
                         if end != printed:
                             mismatches.append([source, tag, printed, n.get("name")])
             elif tag in CONTEXT:
@@ -191,19 +234,20 @@ def inspect(raw, row, lang):
                 parsed = point(label)
                 if parsed:
                     if context not in contexts:
-                        contexts[context] = context_external(context)
+                        contexts[context] = context_external(context, legacy_act_veto=legacy_act_veto)
                     other = (contexts[context] or
                              bool(re.match(r"^\s*(?:of\b|under\b|in\s+(?:Part|Schedule))",
                                            n.tail or "", re.I)))
                     refs.append([source, parsed[0], parsed[1], target_path(parsed, section), other])
         for child in reversed(n):
-            stack.append((child, inside, excluded, source, section, status, context, anchor, printed_parent))
+            stack.append((child, inside, excluded, in_schedule, sch_prefix,
+                          source, section, status, context, anchor, printed_parent))
     duplicate = sorted(k for k, v in elements.items() if v > 1)
     return dict(fields=fields, nodes=numbered, duplicate=duplicate, labels=mismatches,
                 sections=sections, plain=refs, href=hyperlinks, aliases=dict(printed_nodes))
 
 
-def source_pairs(directory: Path, audit):
+def source_pairs(directory: Path, audit, *, include_schedules=False, legacy_act_veto=False):
     """Use the already-audited file mapping. Validate every ZIP, member and document hash."""
     raw = directory / "raw"
     with contextlib.ExitStack() as stack:
@@ -225,14 +269,19 @@ def source_pairs(directory: Path, audit):
                     data = stream.read(hkel.MAX_XML + 1)
                 if len(data) > hkel.MAX_XML or hashlib.sha256(data).hexdigest() != entry["sha256"]:
                     raise ValueError(f"{number} {lang}: XML digest mismatch")
-                pair[lang] = inspect(data, entry, lang)
+                pair[lang] = inspect(data, entry, lang,
+                                     include_schedules=include_schedules,
+                                     legacy_act_veto=legacy_act_veto)
             yield number, pair
 
 
-def scan(directory, audit, refresh=False):
-    cache = directory / "scan.jsonl.gz"
+def scan(directory, audit, refresh=False, *, include_schedules=False, legacy_act_veto=False):
+    suffix = ("-schedules" if include_schedules else "") + ("-legacy-act" if legacy_act_veto else "")
+    cache = directory / f"scan{suffix}.jsonl.gz"
+    mode_tag = f":schedules={int(bool(include_schedules))}:legacy_act={int(bool(legacy_act_veto))}"
     key = current.text_hash(current.file_hash(directory / "complete/audit.json") +
-                            current.file_hash(Path(__file__)) + current.file_hash(Path(hkel.__file__)))
+                            current.file_hash(Path(__file__)) + current.file_hash(Path(hkel.__file__)) +
+                            mode_tag)
     if not refresh and cache.exists():
         with gzip.open(cache, "rt", encoding="utf-8") as f:
             if f.readline().strip() == key:
@@ -242,9 +291,36 @@ def scan(directory, audit, refresh=False):
         temp = Path(tmp) / "scan.gz"
         with gzip.open(temp, "wt", encoding="utf-8", compresslevel=3) as f:
             f.write(key + "\n")
-            for i, (number, pair) in enumerate(source_pairs(directory, audit), 1):
+            for i, (number, pair) in enumerate(
+                source_pairs(directory, audit,
+                             include_schedules=include_schedules,
+                             legacy_act_veto=legacy_act_veto),
+                1,
+            ):
                 if i % 300 == 0:
                     current.say(f"Inspected {i} pairs")
                 f.write(json.dumps([number, pair], ensure_ascii=False, separators=(",", ":")) + "\n")
                 yield number, pair
         temp.replace(cache)
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("release", type=Path, help="release directory containing raw/ and complete/")
+    parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--include-schedules", action="store_true",
+                        help="also scan numbered provisions and plain references inside schedules")
+    parser.add_argument("--legacy-act-veto", action="store_true",
+                        help="reproduce the historical case-insensitive 'Act' external-cue filter")
+    args = parser.parse_args(argv)
+    audit = json.loads((args.release / "complete/audit.json").read_text(encoding="utf-8"))
+    count = sum(1 for _ in scan(args.release, audit, args.refresh,
+                                include_schedules=args.include_schedules,
+                                legacy_act_veto=args.legacy_act_veto))
+    print(json.dumps({"chapters": count, "include_schedules": args.include_schedules,
+                      "legacy_act_veto": args.legacy_act_veto}, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
