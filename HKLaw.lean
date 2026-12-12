@@ -12,6 +12,7 @@ import HKLaw.Dormancy
 import HKLaw.EditionData
 import HKLaw.Employment
 import HKLaw.FineData
+import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Legislation
 import HKLaw.Links

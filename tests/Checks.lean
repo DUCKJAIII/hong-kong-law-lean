@@ -25,6 +25,10 @@ example : Employment.firstFourPass 960 1020 1020 1080 = false := by decide
 example : Wages.topUpCents 0 1 71 = 1 := by decide
 example : Annex.memberPass ⟨40, 50, 20, 50⟩ = false := by decide
 example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
+example : Inactive.tally .staleCandidate = (2, 2) := by decide
+example : Inactive.tally .partialTarget = (18, 18) := by decide
+example : Inactive.status622_s27 1 true = some .operational := by decide
+example : Inactive.status622_s27 3 true = some .deferred := by decide
 
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
@@ -63,6 +67,12 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Records.unresolved_citation
 #print axioms HKLaw.Stale.captured
 #print axioms HKLaw.Stale.same_words_different_edition
+#print axioms HKLaw.Inactive.checkStatus_partition
+#print axioms HKLaw.Inactive.review_covers_snapshot
+#print axioms HKLaw.Inactive.decision_totals
+#print axioms HKLaw.Inactive.status_tag_cannot_route
+#print axioms HKLaw.Inactive.officeholder_does_not_resolve_105F
+#print axioms HKLaw.Inactive.section_pending_tag_misclassifies_s27
 #print axioms HKLaw.RoleScan.Snapshot.same_inventory
 #print axioms HKLaw.RoleScan.Snapshot.combined_counts
 #print axioms HKLaw.Provisions.holds_iff
