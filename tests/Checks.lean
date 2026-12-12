@@ -72,3 +72,28 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
+example : HistoryTransitions.remainingHistoryHits.length = 5 := by decide +kernel
+example : HistoryTransitions.allHistoryHits.length = 15 := by decide +kernel
+example : HistoryTransitions.screenCap131_29_13 20230815 false .partialPlanUnder8_1_b true false =
+    .complyPreAmended8_1ASubmittedPart := by decide
+example : HistoryTransitions.screen588B 20220915 .section20T true false true false =
+    .section16_2_and_3 .old20T_4_and_5 := by decide
+example : HistoryTransitions.screen588B 20220915 .section20X false false true false =
+    .section17_handleUnderAmendedOrdinance := by decide
+example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange 20070701 =
+    some .future := by decide
+example : HistoryTransitions.cap599WaterRegInForce .wholeSectionOmittedTag 20260101 false =
+    some true := by decide
+
+#print axioms HKLaw.HistoryTransitions.remaining_history_captured
+#print axioms HKLaw.HistoryTransitions.history_corpus_partition
+#print axioms HKLaw.HistoryTransitions.cap131_edition_paths
+#print axioms HKLaw.HistoryTransitions.screenCap131_submitted_part_iff
+#print axioms HKLaw.HistoryTransitions.unsubmitted_part_isolation
+#print axioms HKLaw.HistoryTransitions.cap588_and_588B_edition_paths
+#print axioms HKLaw.HistoryTransitions.screen588B_s16_2_iff
+#print axioms HKLaw.HistoryTransitions.screen588B_s17_iff
+#print axioms HKLaw.HistoryTransitions.ground_date_alone_cannot_split_16_and_17
+#print axioms HKLaw.HistoryTransitions.spent_omission_scope_dichotomy
+#print axioms HKLaw.HistoryTransitions.editorial_omission_invariance
+#print axioms HKLaw.HistoryTransitions.cap591_and_599_boundaries
