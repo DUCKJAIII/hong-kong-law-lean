@@ -202,7 +202,9 @@ button:disabled { opacity:.52; cursor:default; background:transparent; border-co
 .caseSteps { margin-top:22px; padding-top:16px; border-top:1px solid var(--line); font-size:.91rem; font-weight:600 }
 .caseSteps a { text-decoration:none }
 .caseSteps a:hover { text-decoration:underline }
-.catalogueFields { grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr)); align-items:end }
+.catalogueFields { grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr)); align-items:end }
+.titleCell small.layers { margin-top:9px; color:var(--muted); font-variant-numeric:tabular-nums }
+.titleCell small.layers a { color:var(--green) }
 #catalogueResult td.titleCell { width:34%; white-space:normal; overflow-wrap:anywhere }
 .titleCell span,.titleCell small { display:block; line-height:1.4; margin-top:5px }
 .titleCell span { font-weight:550 }
@@ -218,7 +220,6 @@ button:disabled { opacity:.52; cursor:default; background:transparent; border-co
   .caseLink { grid-row:2; display:flex; gap:4px; flex-direction:column; scroll-snap-align:start; padding:10px 14px }
   .caseLink:focus-visible { outline-offset:-3px }
   .catalogueFields { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .catalogueFields .field:first-child { grid-column:1 / -1 }
 }
 @media (max-width:760px) {
   #catalogueResult .tableWrap { margin-top:12px }

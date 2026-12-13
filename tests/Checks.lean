@@ -26,6 +26,23 @@ example : Wages.topUpCents 0 1 71 = 1 := by decide
 example : Annex.memberPass ⟨40, 50, 20, 50⟩ = false := by decide
 example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 
+#print axioms HKLaw.Community.engaged_iff
+#print axioms HKLaw.Community.no_scope_no_engagement
+#print axioms HKLaw.Community.unresolved_exception
+#print axioms HKLaw.Community.Examples.carry_checked
+#print axioms HKLaw.Community.Examples.employerDemand_checked
+#print axioms HKLaw.Community.Examples.officerDemand_checked
+#print axioms HKLaw.Community.Examples.statement_checked
+#print axioms HKLaw.Community.Examples.laterProduction_checked
+#print axioms HKLaw.Community.Examples.applyAgain_checked
+#print axioms HKLaw.Community.Examples.annualMeeting_checked
+#print axioms HKLaw.Community.Examples.attendance_checked
+#print axioms HKLaw.Community.Training.statement_iff
+#print axioms HKLaw.Community.Training.missing_register_evidence
+#print axioms HKLaw.Community.Training.statement_precludes_immediate
+#print axioms HKLaw.Community.Training.later_iff
+#print axioms HKLaw.Community.Training.later_precludes_immediate
+#print axioms HKLaw.Community.Training.equivalent_for_carry
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
@@ -72,3 +89,123 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
+#print axioms HKLaw.Charter.basicLaw_ids
+#print axioms HKLaw.Charter.represented_iff
+#print axioms HKLaw.Charter.Rule.stable
+#print axioms HKLaw.Charter.engaged_iff
+#print axioms HKLaw.Charter.article24_union_without_residual_finding
+#print axioms HKLaw.Charter.EconomyExamples.earlier_reasoning_is_not_the_order
+#print axioms HKLaw.Charter.EconomyExamples.earlier_order_scope
+#print axioms HKLaw.Charter.EconomyExamples.holding_and_assessment
+#print axioms HKLaw.Charter.InterpretationExamples.restoration_overrides_default
+#print axioms HKLaw.Charter.InterpretationExamples.scrutiny_period
+#print axioms HKLaw.Charter.direct_requires_public_respondent
+#print axioms HKLaw.Days.deadlineEndsClear
+#print axioms HKLaw.Days.deadlineBounds
+#print axioms HKLaw.Norms.cannot_treat_power_as_duty
+#print axioms HKLaw.Norms.duty_requires_both_texts
+#print axioms HKLaw.Norms.no_date_on_disagreement
+#print axioms HKLaw.Norms.Group.both_periods
+#print axioms HKLaw.Norms.Snapshot.total
+#print axioms HKLaw.Norms.Snapshot.changeNotice_location
+#print axioms HKLaw.Norms.Snapshot.appealNotice_location
+#print axioms HKLaw.CompanyName.two_day_roll
+#print axioms HKLaw.CompanyName.adult_and_minor
+#print axioms HKLaw.Exchange.Snapshot.totals
+#print axioms HKLaw.Exchange.Snapshot.cap290_s28_1_b
+#print axioms HKLaw.Charter.AnnexChecks.paragraphNumbers
+#print axioms HKLaw.Charter.AnnexChecks.allSubsectorRows
+#print axioms HKLaw.Charter.AnnexChecks.splitAgreement
+#print axioms HKLaw.Charter.AnnexChecks.ceNumericalAgreement
+#print axioms HKLaw.Charter.dateChecks
+#print axioms HKLaw.CorporateBreach.allChecked
+#print axioms HKLaw.CorporateBreach.dailyRequiresContinuance
+#print axioms HKLaw.CompanyName.companyTrigger
+#print axioms HKLaw.CompanyName.routedLate
+#print axioms HKLaw.CompanyName.separateEvidence
+#print axioms HKLaw.Charter.AnnexThree.transcription
+#print axioms HKLaw.Charter.AnnexThree.membershipAlone
+#print axioms HKLaw.Charter.AnnexThree.clockBoundary
+#print axioms HKLaw.Charter.AnnexThree.centralBankOpen
+#print axioms HKLaw.Charter.AnnexThree.listedDuty
+#print axioms HKLaw.Appointments.every_condition_met
+#print axioms HKLaw.Appointments.power_requires_review
+#print axioms HKLaw.Appointments.other_proposal_not_carried
+#print axioms HKLaw.CorporateBreach.personTrigger
+#print axioms HKLaw.Societies.powerToSuspendAB
+#print axioms HKLaw.Societies.revivalRestoresAll
+#print axioms HKLaw.Societies.missingHistory
+#print axioms HKLaw.Renumbering.no_context_free_resolution
+#print axioms HKLaw.Renumbering.consult_iff
+#print axioms HKLaw.Renumbering.paired_addresses
+#print axioms HKLaw.Appeal.Examples.fourteenthAndLater
+#print axioms HKLaw.Appeal.allowanceIff
+#print axioms HKLaw.Authority.Snapshot.totals
+#print axioms HKLaw.Authority.resolves_iff
+#print axioms HKLaw.Authority.section_alone
+#print axioms HKLaw.Authority.key_review
+#print axioms HKLaw.Authority.Examples.two_matching_links
+#print axioms HKLaw.Authority.Examples.change_links_only
+#print axioms HKLaw.Authority.Examples.chater
+#print axioms HKLaw.Authority.Examples.reusedKey
+#print axioms HKLaw.ClauseLists.Snapshot.totals
+#print axioms HKLaw.ClauseLists.Snapshot.affidavit_contents
+#print axioms HKLaw.ClauseLists.Snapshot.refusal_is_conditional
+#print axioms HKLaw.ClauseLists.Snapshot.spectrum_boundaries
+#print axioms HKLaw.CitationScope.Snapshot.every_group
+#print axioms HKLaw.CitationScope.Snapshot.scenario_counts
+#print axioms HKLaw.CitationScope.candidate_requires_checks
+#print axioms HKLaw.Qualifications.reviewed
+#print axioms HKLaw.Qualifications.Saving.dateCandidatesDiffer
+#print axioms HKLaw.Qualifications.Transfer.noNewRight
+#print axioms HKLaw.Qualifications.Estate.differentReadings
+#print axioms HKLaw.LocalScope.Snapshot.totals
+#print axioms HKLaw.LocalScope.Snapshot.every_queued_group
+#print axioms HKLaw.LocalScope.section_limit
+#print axioms HKLaw.LocalScope.reconciliation
+#print axioms HKLaw.LocalScope.Examples.crossing_divisions
+#print axioms HKLaw.LocalScope.Examples.no_enclosing_schedule
+#print axioms HKLaw.LocalScope.Examples.Designs.another_charge
+#print axioms HKLaw.LocalScope.Examples.estate_agreements
+#print axioms HKLaw.AppointedDays.Snapshot.headers_valid
+#print axioms HKLaw.AppointedDays.Snapshot.rules_valid
+#print axioms HKLaw.AppointedDays.Snapshot.noticeAndTarget
+#print axioms HKLaw.DatePairs.Snapshot.totals
+#print axioms HKLaw.DefinitionScope.Snapshot.totals
+#print axioms HKLaw.DefinitionScope.Snapshot.five_holds
+#print axioms HKLaw.DefinitionScope.Snapshot.eleven_exclusions
+
+#print axioms HKLaw.TemporalPeriods.Snapshot.checked
+#print axioms HKLaw.TemporalPeriods.calendarEndValid
+#print axioms HKLaw.TemporalPeriods.countedBounds
+#print axioms HKLaw.TemporalPeriods.withheld
+
+section
+open TemporalPeriods TemporalPeriods.Snapshot
+
+-- Artificial facts for one provision, never a record about a person.
+private def periodFacts (r : Row) : Review :=
+  { chapter := r.chapter, version := r.version, provision := r.printed,
+    applicableAndCommenced := some true, eventAndConditions := some true,
+    exceptionsAndExtensions := some true, noDisplacingRule := some true,
+    eventDayExcluded := some true, venue := some .ordinary, actOrProceeding := some true,
+    correspondingDate := some true, localDefinitionControls := some true,
+    postalCalendarOffset := some true }
+
+private def weekend : List Observation :=
+  [⟨20261212, some { saturday := true }⟩, ⟨20261213, some { holiday := true }⟩,
+   ⟨20261214, some {}⟩]
+
+example : cap652_s30_2.actLimit (periodFacts cap652_s30_2) 20261211 weekend = some 20261214 ∧
+    cap652_s30_2.actLimit (periodFacts cap652_s59_5_e) 20261211 weekend = none ∧
+    cap652_s30_2.actLimit (periodFacts cap652_s30_2) 20261211 weekend.tail = none ∧
+    workingOffset cap652_s59_5_e.profile 1 (consecutive 20261212 weekend) = some 1 ∧
+    consecutive 20261212 [⟨20261212, some {}⟩] = [] := by decide +kernel
+
+example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 20240301 ∧
+    cap159M_s8A_6.actLimit (periodFacts cap159M_s8A_6) 20240228 weekend = none ∧
+    cap20_s8.expiryDate (periodFacts cap20_s8) 20261205 weekend = none ∧
+    cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
+    cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
+      [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+end

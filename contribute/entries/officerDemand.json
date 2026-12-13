@@ -1,0 +1,135 @@
+{
+  "action": "Produce the relevant certificate on the occupational safety officer’s demand, subject to paragraph (d).",
+  "actor": "Relevant person employed at the relevant industrial undertaking",
+  "anchor": "s6BA_7",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "day": "The event is on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (7).",
+    "employed": "This relevant person is employed at this relevant industrial undertaking. Resolve subsection (1), the subsection (2) notice and Schedule 4 separately.",
+    "issued": "A relevant certificate was issued to this person for the course relating to this undertaking.",
+    "officer": "An occupational safety officer demands production of the certificate.",
+    "unable": "The person is unable to comply with this demand when made.",
+    "unexpired": "That certificate has not expired at the relevant time under subsection (6)."
+  },
+  "limit": "Immediate production only. Exclusion sends this scenario for further review under (d). The actor and demand must be independently established.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(7)(b)(ii)",
+  "quote": {
+    "en": "subject to paragraph (d), an occupational safety officer",
+    "zh": "除(d)段另有規定外，職業安全主任"
+  },
+  "reason": "Paragraph (b)(ii) directs inability to the branch under (d), distinct from the statement under (c).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "officerDemand",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "officer": true,
+        "scope": true,
+        "unable": false,
+        "unexpired": true
+      },
+      "note": "All necessary observations supplied.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": false,
+        "employed": true,
+        "issued": true,
+        "officer": true,
+        "scope": true,
+        "unable": false,
+        "unexpired": true
+      },
+      "note": "Before the appointed day.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "officer": true,
+        "scope": true,
+        "unable": false,
+        "unexpired": true
+      },
+      "note": "Issuance has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "officer": true,
+        "unable": false,
+        "unexpired": true
+      },
+      "note": "The operative version still needs checking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "officer": false,
+        "scope": true,
+        "unable": false,
+        "unexpired": true
+      },
+      "note": "Only the proprietor demanded.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "officer": true,
+        "scope": true,
+        "unable": true,
+        "unexpired": true
+      },
+      "note": "Check later production under (d).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "officer": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Whether the person can comply is not known.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "unable",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "day",
+    "employed",
+    "issued",
+    "unexpired",
+    "officer"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "chapters": 585,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "english_units": {
+    "business": 82,
+    "day": 1673,
+    "month": 885,
+    "week": 67,
+    "working": 78
+  },
+  "held": [
+    "20/s8",
+    "272/s10_2_c_ii",
+    "463/s13_3",
+    "480/s69_5",
+    "481/s11_1",
+    "481/s8_3",
+    "484A/s52_2",
+    "484A/s60_5",
+    "484A/s9_2",
+    "486/s42_4",
+    "49/s5_1_f",
+    "603B/s35_4_a",
+    "603B/s37_1"
+  ],
+  "paired_blocks": 2785,
+  "profiles": {
+    "ordinary": 2625,
+    "saturday": 6,
+    "unresolved": 75,
+    "weather": 36,
+    "weatherSaturday": 43
+  },
+  "projection_sha256": "7ae7fa63bc6a929c0e327f0140402b2360ae8541361ba46c5d9c4678f932220d",
+  "release": "a06088fd2679d2bf48262ac6",
+  "routes": {
+    "after": 2397,
+    "ordinal": 5,
+    "review": 13,
+    "startReview": 370
+  },
+  "scope": "Paired period expressions. A time limit or an expiry depends on further evidence.",
+  "sections": 2122,
+  "unconditional_deadlines": 0,
+  "without_day_definition": 75
+}

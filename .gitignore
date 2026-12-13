@@ -1,9 +1,13 @@
 .lake/
 .cache/
+/contribute/work/
+/contribute/outbox/
+/Share/
 .venv/
 __pycache__/
 *.py[cod]
 .DS_Store
+/HKLaw-posts-ZH-EN.md
 data/tmp*/
 hkel_c_*.zip
 hkel_list_c_all_*.xml

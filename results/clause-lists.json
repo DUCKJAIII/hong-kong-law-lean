@@ -1,0 +1,38 @@
+{
+  "by_reading": {
+    "applicability/all": 92,
+    "applicability/any": 29,
+    "checklist/all": 394,
+    "elements/all": 24,
+    "elements/any": 35,
+    "refusal/any": 11
+  },
+  "chapters": 235,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "editions_sha256": "5c86a1037f49969e4906ac8954e652c5998e800e1af3e73c71a20a4f0c6c4fdd",
+  "frames": {
+    "applicability": 121,
+    "checklist": 394,
+    "elements": 59,
+    "refusal": 11
+  },
+  "items_per_list": {
+    "2": 387,
+    "3": 139,
+    "4": 40,
+    "5": 6,
+    "6": 3,
+    "7": 4,
+    "8": 6
+  },
+  "legal_completeness": null,
+  "links": {
+    "all": 510,
+    "any": 75
+  },
+  "paired_items": 1475,
+  "paired_lists": 585,
+  "projection_sha256": "d7589f5af9f827ca6c8deb97186036475b050659728e8e518f89eb53fd272c91",
+  "release": "a06088fd2679d2bf48262ac6",
+  "unit": "One bilingual parent with a flat list. Each paragraph is an opaque fact."
+}

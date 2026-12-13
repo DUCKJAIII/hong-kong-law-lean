@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+  <title>一人一條 · Hong Kong Law in Lean</title>
+  <style>@@STYLE@@</style>
+</head>
+<body>
+<header><div class="wrap bar">
+  <a class="logo" href="#top" aria-label="Hong Kong Law in Lean">
+    <svg viewBox="0 0 52 50" width="46" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7">
+      <path d="M5 8v34m8-34v34m23-34L13 28M24 19l19 23M36 8h10M5 25h7"/>
+      <path stroke="#bc462f" d="M37 15v13h10"/>
+    </svg>
+    <span>Hong Kong Law in Lean<small>香港法例形式化研究</small></span>
+  </a>
+  <div class="right"><span class="indicator" id="offline"></span><button id="lang" type="button" class="quiet">English</button></div>
+</div></header>
+<main class="wrap" id="top" tabindex="-1">
+  <noscript>請啟用 JavaScript，或閱讀 JOIN.md。 Enable JavaScript or open JOIN.md.</noscript>
+  <div id="boot" role="status">正在載入離線索引 · Opening local index…</div>
+  <div id="page" hidden>
+    <section class="intro">
+      <div>
+        <p class="kicker" data-t="kicker"></p>
+        <h1 data-t="title"></h1>
+        <p class="lede" data-t="lede"></p>
+      </div>
+      <aside class="numbers">
+        <div><strong id="chapters"></strong><small data-t="nchapters"></small></div>
+        <div><strong id="gaps"></strong><small data-t="ngaps"></small></div>
+        <details><summary data-t="meaning"></summary><p id="counts"></p></details>
+      </aside>
+    </section>
+    <div class="grid">
+      <article class="card pick">
+        <h2><span>01</span> <b data-t="choose"></b></h2>
+        <div class="switch" id="tabs">
+          <button id="starter" data-t="starter"></button>
+          <button id="browse" data-t="browse"></button>
+          <button id="random" data-t="random"></button>
+        </div>
+        <div id="desk">
+          <label for="card" data-t="cards"></label><select id="card"></select>
+        </div>
+        <div id="catalog" hidden>
+          <label for="query" data-t="find"></label>
+          <input id="query" type="search" autocomplete="off" placeholder="622 · Companies · 公司 · A101">
+          <div class="row"><label for="cap" data-t="chapter"></label><small id="hits"></small></div>
+          <select id="cap"></select>
+          <div class="locate"><input type="search" id="goto" autocomplete="off" placeholder="s107(2) · BL75 · sch4" aria-label="Jump to a coordinate · 跳到指定位置"><button id="go" data-t="go"></button></div>
+          <small id="goNote" role="status"></small>
+          <div class="row">
+            <label for="key" data-t="key"></label>
+            <label class="toggle"><input type="checkbox" id="allkeys"><span data-t="detail"></span></label>
+          </div>
+          <select id="key"></select>
+          <small data-t="manual"></small>
+        </div>
+        <div id="selected" aria-live="polite">
+          <p class="id" id="coordinate"></p>
+          <h3 id="name"></h3><p class="alt" id="othername"></p>
+          <p id="assignment"></p><p class="meta" id="meta"></p>
+          <p id="alert" role="status" hidden></p>
+          <div class="row links"><a id="law" rel="noreferrer noopener" target="_blank" data-t="law"></a>
+            <a href="#passage" id="jump" data-t="jump"></a></div>
+        </div>
+      </article>
+      <article class="card send">
+        <h2><span>02</span> <b data-t="send"></b></h2>
+        <div class="switch" id="routes">
+          <button id="chat" data-t="chat"></button>
+          <button id="agent" data-t="agent"></button>
+          <button id="question" data-t="question"></button>
+        </div>
+        <div id="copies">
+          <p id="how"></p>
+          <div class="prompt">
+            <p id="preview"></p>
+            <div class="row"><span id="size"></span><button id="expand" class="textlink" data-t="expand"></button></div>
+          </div>
+          <textarea id="full" rows="8" readonly hidden aria-label="Prompt · 提示詞"></textarea>
+          <button id="copy" class="primary" data-t="copy"></button>
+          <div class="row links"><button id="save" class="textlink" data-t="save"></button>
+          <button id="draft" class="textlink" data-t="draft"></button></div>
+          <details id="returnbox">
+            <summary data-t="paste"></summary>
+            <p class="meta" data-t="pastehelp"></p>
+            <label for="reply" data-t="replylabel"></label>
+            <textarea id="reply" rows="6" maxlength="52000" spellcheck="false" autocomplete="off"></textarea>
+            <button id="validate" data-t="verify"></button>
+            <button id="matchTask" data-t="matchTask" hidden></button>
+            <p id="review" role="status"></p>
+            <button id="downloadResult" data-t="get" class="primary" hidden></button>
+          </details>
+        </div>
+        <form id="ask" autocomplete="off" hidden>
+          <p data-t="plain"></p>
+          <label for="pin" data-t="pin"></label><input id="pin" required maxlength="180">
+          <label for="issue" data-t="issue"></label><textarea id="issue" rows="2" minlength="6" maxlength="750" required></textarea>
+          <label for="example" data-t="example"></label><textarea id="example" rows="2" minlength="6" maxlength="750" required></textarea>
+          <label for="resolve" data-t="resolve"></label><textarea id="resolve" rows="2" minlength="6" maxlength="750" required></textarea>
+          <button type="submit" class="primary" data-t="export"></button>
+        </form>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div class="step"><strong data-t="after"></strong><p data-t="return"></p></div>
+      </article>
+    </div>
+    <section class="card source" id="passage" tabindex="-1">
+      <div class="row"><h2 data-t="source"></h2><a href="#top" data-t="up"></a></div>
+      <p id="sourcekey" class="meta"></p>
+      <div id="excerpts" class="parallel">
+        <div><div class="row"><label for="en" lang="en">English</label><button id="resetEn" class="textlink reset" data-t="reset"></button></div>
+        <textarea id="en" readonly rows="7" lang="en"></textarea></div>
+        <div><div class="row"><label for="zh" lang="zh-Hant">繁體中文</label><button id="resetZh" class="textlink reset" data-t="reset"></button></div>
+        <textarea id="zh" readonly rows="7" lang="zh-Hant"></textarea></div>
+      </div>
+      <p id="excerpthelp" class="meta"></p>
+      <button id="narrow" data-t="narrow"></button>
+      <div id="context"></div>
+      <details><summary data-t="provenance"></summary><p id="hashes" class="mono"></p></details>
+    </section>
+    <section class="card demo">
+      <div class="row"><h2 data-t="try"></h2><span class="tag">6BA(7)(c)</span></div>
+      <p data-t="case"></p>
+      <div class="parallel">
+        <div><label for="yesterday" data-t="previous"></label><select id="yesterday"></select>
+          <label for="possible" data-t="unable"></label><select id="possible"></select></div>
+        <div class="answer" aria-live="polite"><strong id="verdict"></strong><p id="explain"></p></div>
+      </div>
+      <div class="row links"><button id="inspect" class="textlink" data-t="inspect"></button>
+      <button id="examplefile" class="textlink" data-t="examplefile"></button></div>
+      <p class="meta" data-t="caveat"></p>
+    </section>
+    <section class="faq">
+      <h2 data-t="faq"></h2>
+      <details><summary data-t="q1"></summary><p data-t="a1"></p></details>
+      <details><summary data-t="q2"></summary><p data-t="a2"></p></details>
+      <details><summary data-t="q3"></summary><p data-t="a3"></p></details>
+      <details><summary data-t="q4"></summary><p data-t="a4"></p></details>
+    </section>
+  </div>
+</main>
+<footer><div class="wrap">
+  <p data-t="disclaimer"></p><p id="credit" lang="en"></p>
+  <div class="links"><a href="https://data.gov.hk/en-data/dataset/hk-doj-hkel-legislation-current" rel="noreferrer">DATA.GOV.HK</a>
+  <a href="https://data.gov.hk/en/terms-and-conditions" rel="noreferrer" data-t="terms"></a>
+  <a href="https://www.basiclaw.gov.hk/tc/basiclaw/index.html" rel="noreferrer">基本法</a></div>
+</div></footer>
+<script type="application/json" id="deskData">@@DATA@@</script>
+<script type="application/octet-stream" id="catalogue">@@CATALOGUE@@</script>
+@@BOOKS@@
+<script>@@SCRIPT@@</script>
+</body>
+</html>

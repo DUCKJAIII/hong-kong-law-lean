@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Explore conditional readings of Hong Kong law. Change facts and inspect the trigger, exception and outcome in English or Traditional Chinese.">
+  <title>Rule explorer · Hong Kong Law in Lean</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="rules.css">
+  <script defer src="data.js"></script>
+  <script defer src="rule-data.js"></script>
+  <script defer src="rules.js"></script>
+</head>
+<body>
+  <a id="skip" href="#content" data-tc="跳至條文選擇">Skip to rule selection</a>
+  <header>
+    <div class="wrap mast">
+      <a id="home" class="brand" href="index.html">
+        <svg viewBox="0 0 52 50" width="49" height="47" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.7">
+          <path d="M5 8v34m8-34v34m23-34L13 28M24 19l19 23M36 8h10M5 25h7"/>
+          <path class="seal" d="M37 15v13h10"/>
+        </svg>
+        <span>Hong Kong Law in Lean<small>香港法律研究<span aria-hidden="true"> · </span>Lean 4</small></span>
+      </a>
+      <div class="tools">
+        <a href="../REPORT.md" id="report" data-tc="研究報告">Report</a>
+        <a class="pill" id="language" lang="zh-Hant" href="#tc">繁體中文</a>
+      </div>
+    </div>
+    <nav class="wrap" id="navigation" aria-label="Research tools">
+      <a id="reader" href="index.html#en/findings" data-tc="核查結果">Findings</a>
+      <a id="catalogue" href="index.html#en/catalogue" data-tc="法例一覽表">Catalogue</a>
+      <a id="articles" href="index.html#en/articles" data-tc="基本法引用">Basic Law references</a>
+      <a id="current" href="rules.html" aria-current="page" data-tc="規則試算">Rule explorer</a>
+    </nav>
+  </header>
+  <main class="wrap" id="content" tabindex="-1">
+    <div class="intro">
+      <div>
+        <div class="eyebrow" data-tc="規則試算 · 離線閱讀">Rule explorer · Offline reader</div>
+        <h1 data-tc="哪些事實會改變結果？">Which facts change the result?</h1>
+        <p data-tc="選取條文及規則，逐項改變事實，查看哪些條件成立。亦可載入例子後再調整。">Choose a provision and a reading. Change one fact at a time, or start with a worked example.</p>
+      </div>
+      <div class="stamp" id="count"></div>
+    </div>
+    <noscript>Enable JavaScript to try the rules. 互動試算需要 JavaScript。</noscript>
+    <p id="unavailable" class="callout warn" hidden>Rule data unavailable. Keep the site files together. 無法讀取規則資料，請將網頁及資料檔保存在同一目錄。</p>
+    <div id="explorer" hidden>
+      <div class="examples flex" id="examples">
+        <span class="tiny" data-tc="載入例子">Try an example</span>
+      </div>
+      <div class="rule-picker box">
+        <label class="field"><span data-tc="法律文本">Instrument</span><select id="book"></select></label>
+        <label class="field"><span data-tc="條文">Provision</span><select id="provision"></select></label>
+        <label class="field"><span data-tc="規則">Reading</span><select id="reading"></select></label>
+      </div>
+      <div class="rule-sheet">
+        <article class="card" aria-labelledby="title">
+          <div class="row">
+            <div class="eyebrow" id="citation"></div>
+            <span class="badge" id="mode"></span>
+          </div>
+          <h2 id="title" tabindex="-1"></h2>
+          <p class="effect" lang="en"><strong id="actor"></strong> <span id="action"></span></p>
+          <div class="links">
+            <a id="official" target="_blank" rel="noopener noreferrer"></a>
+            <a id="related"></a>
+            <a id="permalink" data-tc="本規則連結">Link to this reading</a>
+          </div>
+          <hr>
+          <div class="row">
+            <h3 class="field-heading" data-tc="輸入事實">Your facts</h3>
+            <div class="flex">
+              <a class="jump" id="jump-first" href="#result-title" data-tc="查看結果 ↓">See result ↓</a>
+              <button type="button" id="reset" data-tc="清除輸入">Reset facts</button>
+            </div>
+          </div>
+          <p class="hint" id="instructions"></p>
+          <p class="experiment" id="experiment" hidden></p>
+          <div id="fields"></div>
+          <div class="row field-bottom">
+            <small class="fine" id="progress"></small>
+            <a class="jump" id="jump" href="#result-title" data-tc="跳至結果 ↓">Jump to result ↓</a>
+          </div>
+        </article>
+        <aside class="card evaluation" aria-labelledby="result-title">
+          <div id="verdict" role="status" aria-live="polite" aria-atomic="true">
+            <div class="row">
+              <span class="tiny" data-tc="規則結果">Model outcome</span>
+              <code id="outcome"></code>
+            </div>
+            <h2 id="result-title" tabindex="-1"></h2>
+            <p id="explanation"></p>
+          </div>
+          <div id="conditions"></div>
+          <p class="fine" id="caution"></p>
+          <a id="back" class="jump" href="#title" data-tc="返回輸入欄 ↑">Back to facts ↑</a>
+        </aside>
+      </div>
+      <details class="rule-notes">
+        <summary data-tc="如何理解試算結果及資料限制">How to read these results</summary>
+        <p data-tc="事實未明時請保留「未知」。若一項必要條件已確定不成立，即使尚有資料缺漏，仍可判斷規則不適用。比例的分母必須大於零，分子不可大於分母。">Leave uncertain facts as unknown. A failed necessary condition can settle a reading even with missing inputs. For a share, the total must be positive and the count cannot exceed it.</p>
+        <p data-tc="每條規則只表達條文的一種讀法。英文摘要和輸入欄位沿用模型用語。需自行核實日期、事實、例外、相關條文及判例。權力成立不代表已經行使，義務成立亦不代表已經履行。">Each reading captures part of a provision. English summaries and field names follow the model. Check the applicable dates, evidence, exceptions, related provisions and judgments. A power may remain unused and a duty may remain unfulfilled.</p>
+        <p data-tc="試算在本機以 JavaScript 重現 Lean 規則的判斷方法。連結只記錄所選規則，不包括輸入資料。查閱官方文本需要網絡連線。">This page evaluates the exported Lean conditions in JavaScript on your device. Links identify the reading only. No entered facts are saved in links. Official source links require internet access.</p>
+      </details>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p data-tc="獨立研究，並非法律意見。">Independent research. No legal advice.</p>
+    <a href="../HKLaw/Charter.lean" data-tc="Lean 判斷規則">Lean evaluator</a>
+  </footer>
+</body>
+</html>

@@ -1,6 +1,6 @@
 name = "HKLaw"
 version = "0.1.0"
-defaultTargets = ["HKLaw", "hkexport", "hkprovisions"]
+defaultTargets = ["HKLaw", "hkexport", "hkprovisions", "hkrules", "hknorms"]
 
 [[lean_lib]]
 name = "HKLaw"
@@ -12,3 +12,11 @@ root = "Export"
 [[lean_exe]]
 name = "hkprovisions"
 root = "CheckProvisions"
+
+[[lean_exe]]
+name = "hkrules"
+root = "Rules"
+
+[[lean_exe]]
+name = "hknorms"
+root = "CheckNorms"

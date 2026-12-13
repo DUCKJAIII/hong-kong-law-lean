@@ -1,0 +1,62 @@
+{
+  "action": "The election must take place at the annual church meeting of the church concerned.",
+  "actor": "Election of lay representatives to the church council",
+  "anchor": "s3",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "council": "The target body is a church council under regulation 1.",
+    "layElection": "This is the election of lay representatives to that body."
+  },
+  "limit": "This concerns the required occasion, not electoral eligibility or validity. Check regulation 1, the governing Ordinance, and whether the event is that election.",
+  "mode": "procedure",
+  "numbers": {},
+  "pinpoint": "reg. 3, main text",
+  "quote": {
+    "en": "shall take place at the annual church meeting of the church concerned",
+    "zh": "須在有關教堂的教堂周年會議中進行"
+  },
+  "reason": "The subject is an election of lay representatives to the defined council. The appendix also has a numbered rule 3 about notice. Its text is separate.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "council": true,
+        "layElection": true,
+        "scope": true
+      },
+      "note": "Election to the council.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "council": true,
+        "layElection": false,
+        "scope": true
+      },
+      "note": "Appointment of another kind.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "layElection": true,
+        "scope": true
+      },
+      "note": "Status of the body unresolved.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "council",
+    "layElection"
+  ]
+}

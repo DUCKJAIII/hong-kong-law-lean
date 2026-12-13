@@ -1,0 +1,42 @@
+{
+  "cap1_version": "2026-07-31",
+  "chapters": 88,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "editions_sha256": "5c86a1037f49969e4906ac8954e652c5998e800e1af3e73c71a20a4f0c6c4fdd",
+  "objects": {
+    "auditor": 22,
+    "judge": 3,
+    "legalAdviser": 4,
+    "legalPractitioner": 5,
+    "member": 5,
+    "person": 37,
+    "publicOfficer": 38,
+    "secretary": 2
+  },
+  "paired_blocks": 116,
+  "projection_sha256": "09a66608bd7a97d708175b3d78cbff0a634b5e6ff3e807be57be2bb4f4f7a8ab",
+  "release": "a06088fd2679d2bf48262ac6",
+  "sections": [
+    "2(1)",
+    "42(a)",
+    "42(c)",
+    "42 proviso"
+  ],
+  "source_mandates": {
+    "authority": 65,
+    "duty": 51
+  },
+  "unit": "Bilingual printed block, subject to external legal and factual review",
+  "visible_conditions": {
+    "chiefJusticeRecommendation": 3,
+    "councilRecommendation": 2,
+    "fsApproval": 3,
+    "priorCEApproval": 1,
+    "priorFSApproval": 1,
+    "secretaryApproval": 3,
+    "unmarked": 103
+  },
+  "years_ceiling": {
+    "3": 1
+  }
+}

@@ -1,0 +1,146 @@
+{
+  "audit_sha256": "dbb2698ecbfa4bc818ceeb1cf6db49b2d0f067f05a5b00b857cbf521e20b8489",
+  "comparisons": {
+    "body": {
+      "chineseOnly": 2,
+      "different": 4,
+      "englishOnly": 3,
+      "multiplicity": 14,
+      "reordered": 50,
+      "same": 2236,
+      "subset": 1
+    },
+    "note": {
+      "chineseOnly": 4,
+      "different": 3,
+      "englishOnly": 8,
+      "reordered": 2,
+      "same": 1137
+    }
+  },
+  "contextual_review": [
+    {
+      "address": "s55",
+      "channel": "note",
+      "chapter": "282",
+      "control": "doubleDagger",
+      "en_unmatched": [
+        "19970101"
+      ],
+      "question": "editorial",
+      "source": "s55_7",
+      "tc_unmatched": [
+        "19970701"
+      ]
+    },
+    {
+      "address": "s7",
+      "channel": "note",
+      "chapter": "386",
+      "control": "asterisk",
+      "en_unmatched": [
+        "19910101"
+      ],
+      "question": "editorial",
+      "source": "s7_2_a",
+      "tc_unmatched": [
+        "19910901"
+      ]
+    },
+    {
+      "address": "s16_1",
+      "channel": "body",
+      "chapter": "413H",
+      "control": "exclusiveVersusInclusive",
+      "en_unmatched": [
+        "20020701"
+      ],
+      "question": "interval",
+      "source": "s16_1",
+      "tc_unmatched": [
+        "20020630"
+      ]
+    },
+    {
+      "address": "s19B_1",
+      "channel": "body",
+      "chapter": "413H",
+      "control": "exclusiveVersusInclusive",
+      "en_unmatched": [
+        "20020701"
+      ],
+      "question": "interval",
+      "source": "s19B_1",
+      "tc_unmatched": [
+        "20020630"
+      ]
+    },
+    {
+      "address": "s38_4",
+      "channel": "body",
+      "chapter": "50A",
+      "control": "readWith38_3",
+      "en_unmatched": [
+        "20020101"
+      ],
+      "question": "body",
+      "source": "s38_4",
+      "tc_unmatched": [
+        "20010101"
+      ]
+    },
+    {
+      "address": "s2",
+      "channel": "body",
+      "chapter": "558N",
+      "control": "annexXV",
+      "en_unmatched": [
+        "19771004"
+      ],
+      "question": "sharedYear",
+      "source": "s2",
+      "tc_unmatched": [
+        "19770926"
+      ]
+    },
+    {
+      "address": "s6H",
+      "channel": "note",
+      "chapter": "60A",
+      "control": "asterisk",
+      "en_unmatched": [
+        "20030505"
+      ],
+      "question": "editorial",
+      "source": "s6H_2",
+      "tc_unmatched": [
+        "20030530"
+      ]
+    }
+  ],
+  "coverage": {
+    "chapters": 3174,
+    "eligible_chapters": 2277,
+    "en_sections": 48714,
+    "en_sites_without_peer": 1516,
+    "paired_body_sites_considered": 320509,
+    "paired_note_sites_considered": 48550,
+    "paired_sections": 48550,
+    "pinned_section_controls": 7,
+    "tc_sections": 48555,
+    "tc_sites_without_peer": 994
+  },
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "date_bearing_chapters": 939,
+  "date_bearing_sections": 2410,
+  "date_sites": 3464,
+  "distinct_sequence_pairs": 1612,
+  "format": 1,
+  "legal_date_selected": false,
+  "release": "a06088fd2679d2bf48262ac6",
+  "table_sha256": "5c159804bd71494ebe56d3b519645fe46825cbb706f73a01ba14120e3af6cc71",
+  "tokens": {
+    "en": 4447,
+    "zh-Hant": 4447
+  }
+}

@@ -2,13 +2,15 @@
 
 [Project](../README.md) · [Findings](../REPORT.md) · [Ten source files](DOWNLOADS.md) · [Run record](../results/release.json) · [Edition map](../data/editions_20261207.tsv)
 
-The **7 December 2026** XML lists and all eight ZIPs completed the full run on a Mac with Lean 4.36.0. We checked 3,174 identifiers in each language, generated 6,348 Lean source files and reconstructed 521,542,271 XML bytes with Lean. All 6,348 SHA-256 digests matched. The typed [edition index](../HKLaw/EditionData.lean) is the same file checked in that run. The lists, archives and full-text modules stay locally in `.cache`. An independent [synthetic test suite](../tests/test_hkel.py) covers corrupt and unusual inputs.
+Lean 4.36.0 reconstructed **6,348 XML files** from the 7 December 2026 lists and eight archives. All 521,542,271 bytes matched by per-file SHA-256. The repository contains the [edition index](../HKLaw/EditionData.lean) and [tests](../tests/test_hkel.py). Full XML and generated text modules stay in `.cache`.
 
 已用 2026 年 12 月 7 日兩份 XML 一覽表和八個壓縮檔完成全量核對。6,348 份 XML 均已轉成 Lean 資料，再由 Lean 輸出，逐份核對 SHA-256。完整檔案留在本機。專案收錄每份檔案的章號、語文、版本、標題、雜湊值、Lean 檔名及各項統計，方便查證。
 
 ## Reproduce the full run
 
-From the project root, use Python 3.10+ with XML support. The launcher finds an interpreter that loads `pyexpat`. Use Lean 4.36.0 and Node.js 22+ for the full local checks. The [Mac launcher](../Run-HKLaw.command) runs the download, round trip and, when Node is available, the comparison tests. The following are independent alternatives.
+Use Python 3.10+ with `pyexpat`, Lean 4.36.0 and Node.js 22+. If Lean is missing, [scripts/bootstrap-lean.sh](../scripts/bootstrap-lean.sh) checks the release digest and extracts the compiler under `.cache/lean`. It needs `zstd` or compatible `tar`. Use `export PATH="$PWD/.cache/lean/bin:$PATH"` before running `lake` directly. The [macOS launcher](../Run-HKLaw.command) also runs the comparison tests when Node is available.
+
+Choose one command from the project root.
 
 ```sh
 scripts/current.sh --roundtrip                       # refresh the two lists and reuse matching archives
@@ -49,6 +51,20 @@ python3 scripts/release.py --check
 ```
 
 [Definition checks](DEFINITION-SCAN.md), [bilingual comparison](PAIRED.md) and [enacted corrections](CORRECTIONS.md) give their own reproduction steps. `scripts/release.py --check` rebuilds the published Lean index and summaries offline using the [edition projection](../data/editions_20261207.tsv). It cannot rerun the original byte comparison without the XML. `--from "$D" --check` compares the local release with the recorded edition, XML, index and archive digests. A fresh run can have a different platform, library cache key or number of reused modules. Those run-specific fields are checked for format and excluded from the comparison. Inspect them separately in the rerun’s `complete/verification.json`.
+
+### Work locally without a model service · 在本機重跑
+
+All the commands here use the installed tools and local files. The full archive replay also rebuilds the paired operands, scope tests, dates and other projections from the pinned XML. Use the [coverage table](COVERAGE.md) to select a chapter, then inspect just the relevant evidence.
+
+```sh
+D=.cache/hkel/all/a06088fd2679d2bf48262ac6
+python3 scripts/coverage_index.py --chapter 622 --gaps
+python3 scripts/norms.py --from "$D" --lookup 622 s107_2
+python3 scripts/local_scope.py --from "$D" --lookup 622 s625
+scripts/check.sh
+```
+
+安裝工具並備妥原始壓縮檔後，本機驗證毋須模型或 API 金鑰。`scripts/check.sh` 會檢查儲存的證據、編譯 Lean 並對照互動讀法。上文的 `replay.py` 另會從原始 XML 重新抽取資料。
 
 ### Retry after an interrupted run
 

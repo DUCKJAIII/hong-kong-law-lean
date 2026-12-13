@@ -7,8 +7,8 @@
     ({"&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"})[ch]);
   const pages = {
     findings: ["Findings", "核查結果", "Where does this citation lead?", "這個條號指向哪裏？",
-      "Compare eight references from the Hong Kong statute book. A missing letter, an XML link and a change of law call for different checks.",
-      "比較香港法例中的八項提述。漏了一個字母、連結指錯章號、條文已被取代，三種情況各有不同的核對方法。", "REVIEW"],
+      "Compare the two texts, follow a link or trace a section that moved. Each case includes a proposed check and the underlying evidence.",
+      "對讀中英文、追查連結，或找出條文重編後的位置。每個例子都附有覆核建議及證據。", "REVIEW"],
     history: ["Old citations", "舊條號", "Does the old section still apply?", "舊條文仍然適用嗎？",
       "Follow a Hong Kong citation through a change of law. Choose a case and vary the date or facts. A single old section may lead to different answers.",
       "沿着香港法例的修訂追查舊條號。選擇個案，再改動日期或事實。同一舊條號可以有不同結果。", "CONTINUITY"],
@@ -280,7 +280,8 @@
     return panel(side, `<section class="card">
       <div class="eyebrow">${t("Basic Law · Chapter ","《基本法》第 ")}${row.chapter}${t(""," 章")}　/　${articleLabel(n)}</div>
       <h2 class="separate">${esc(row[lang])}</h2><p class="fine">${esc(row[t("tc","en")])} · ${t("Editorial topic","編者主題")}</p>
-      <div class="links">${external(chapter(row.chapter,"en"),"English text")}${external(chapter(row.chapter,"tc"),"中文原文")}</div>
+      <div class="links">${external(chapter(row.chapter,"en"),"English text")}${external(chapter(row.chapter,"tc"),"中文原文")}
+        <a href="rules.html#${lang}/BL/${n}">${t("Try this article’s rules →","試算本條規則 →")}</a></div>
       <h3 class="separate">${t("References from this article","本條引用")} · ${outgoing.length}</h3>
       ${outgoing.map(c=>edge(c)).join("") || `<p class="fine">${t("No target in the selected citation patterns. Other connections may exist.","按所選引用格式未找到目標，仍可能有其他關連。")}</p>`}
       <h3 class="separate">${t("Direct citations from other articles","其他條文直接引用本條")} · ${incoming.length}</h3>
@@ -505,6 +506,35 @@
 
 
   const catalogue = window.HK_CATALOGUE;
+  const layers = window.HK_COVERAGE;
+  const evidence = (id, field) => layers.rows[id][layers.columns.indexOf(field)];
+  function studyLinks(id) {
+    const values = [];
+    const readers = {
+      A101:["BL/1","AnnexIII/1"], A102:["AnnexIII/3"], A103:["AnnexIII/12"], A109:["AnnexIII/13"],
+      A116:["AnnexIII/14"], A117:["AnnexIII/15"], A118A:["AnnexI/1"], A118B:["AnnexII/1"],
+      "1":["Cap1/1"], "383":["Cap383/1","BOR/1"], "622":["Cap622/107"]
+    };
+    if (evidence(id,"reader") && Object.hasOwn(readers,id)) {
+      const links = readers[id].map((key, i)=>`<a href="rules.html#${lang}/${key}">${i === 0 ?
+        t("Explore readings", "試算規則") : id === "383" ? t("Bill of Rights", "人權法案") : t("Annex III", "附件三")}</a>`);
+      values.push(links.join(" · "));
+    }
+    const add = (field, title, url) => {
+      const n = evidence(id,field);
+      if (!n) return;
+      const label = n.toLocaleString("en-US") + " " + title;
+      values.push(url ? `<a href="${url}">${label}</a>` : label);
+    };
+    add("paired_main",t("paired sections","條正文配對"));
+    add("patterns",t("pattern locations","處文字線索"));
+    add("caution_sections",t("sections flagged by notes","條有附註待核"),"../results/section-cautions.tsv");
+    add("fine_mentions",t("fine levels cited","次罰款級數提述"),"../docs/FINES.md");
+    add("appointments",t("appointment provisions","處委任條文"),"../docs/APPOINTMENTS.md");
+    add("company_clauses",t("company clauses","處公司條款"),"../docs/CORPORATE.md");
+    values.push(`<a href="contribute.html#${lang}/${encodeURIComponent(id)}">${t("Contribute a reading","補充一項讀法")}</a>`);
+    return values.length ? `<small class="layers">${values.join(" · ")}</small>` : "";
+  }
   const titles = window.HK_TITLES;
   const displayTitle = id => t(...titles[id]);
   const chapterName = id => t("Cap. " + id, "第 " + id + " 章");
@@ -544,6 +574,61 @@
       related:"240"
     },
     {
+      id:"511", group:"wording", location:["s. 48(3) · executed agreement", "第 48(3) 條 · 已簽立的協議"],
+      label:["Estate agency agreements", "地產代理協議"], left:"this section", right:"本條例",
+      note:["The two texts point to different sets of requirements for proper execution under section 45. The adjacent section 47(3) uses “this section” and “本條”.",
+        "第 45 條所指的妥善簽立，要符合哪些規定？兩種文本所指的範圍有別。相鄰的第 47(3) 條則寫作「this section」和「本條」。"],
+      action:["Consider a case where the agent complied with section 48 but breached another requirement. Check partial commencement for the property, the context and both authentic texts.",
+        "試想代理遵守第 48 條，卻違反另一條規定。須查明條文的部分生效範圍是否涵蓋該物業，並對照兩種真確文本及上下文。"],
+      method:"LOCAL-SCOPE", evidence:"local-scope"
+    },
+    {
+      id:"622-625", chapter:"622", group:"wording", location:["s. 625 · prescribed","第 625 條 · 訂明"],
+      label:["Reach of a definition","定義的範圍"], left:"this Division", right:"本部",
+      note:["Section 625 is in Part 12, Division 2. Both readings reach section 628. Only the Part reading also reaches Division 4. The 2012 Gazette texts already differ.",
+        "第 625 條位於第 12 部第 2 分部。兩種讀法均涵蓋第 628 條，只有「本部」的讀法會伸延至第 4 分部。2012 年刊憲文本已見這個差異。"],
+      action:["Check the regulation-making powers in sections 657 and 659. Section 619(6) has its own definition. A change in scope may leave the answer there unchanged.",
+        "對照第 657 及 659 條訂立規例的權力。第 619(6) 條另訂相同定義，範圍不同也未必改變該處的結果。"],
+      method:"LOCAL-SCOPE", evidence:"local-scope"
+    },
+    {
+      id:"514", group:"wording", location:["s. 159(1) · Part 19","第 159(1) 條 · 第 19 部"],
+      label:["Part or Schedule","部還是附表"], left:"this Part", right:"本附表",
+      note:["Neither version sits inside a Schedule. Both headings place the section in Part 19. Both versions of subsection (2) use the Part.",
+        "兩種文本都沒有置於附表內，標題均指第 19 部，第 (2) 款也同樣提到本部。"],
+      action:["Compare the opening words with subsection (2) and the amendment history. Check whether 本部 was intended.",
+        "對照第 (2) 款和修訂紀錄，覆核開首的「本附表」是否原意指「本部」。"],
+      method:"LOCAL-SCOPE", evidence:"local-scope"
+    },
+    {
+      id:"522", group:"wording", location:["s. 86(3) · due diligence","第 86(3) 條 · 應盡的努力"],
+      label:["Scope of a defence","免責辯護範圍"], left:"this section", right:"本條例",
+      note:["Assume due diligence has been proved. A charge under section 86(1) is within both readings. For a hypothetical charge under section 87 the literal answers differ.",
+        "假設已證明盡了應盡的努力，兩種讀法都涵蓋第 86(1) 條。若改以第 87 條作假設控罪，兩種字面讀法才有差別。"],
+      action:["Review both authentic texts, the statutory purpose and the neighbouring offences. This comparison cannot decide a prosecution.",
+        "對照兩種真確文本、立法目的及相鄰條文所訂罪行。這項比較不能判斷實際檢控結果。"],
+      method:"LOCAL-SCOPE", evidence:"local-scope"
+    },
+    {
+      id:"50A", group:"wording", location:["By-law 38(4) · examinations","附例第 38(4) 條 · 考試"],
+      label:["A one-year difference","相差一年的界線"], left:"1 January 2002", right:"2001年1月1日",
+      note:["Take an examination in May 2001. The two dates put it on opposite sides of the threshold in paragraph (4). Paragraph (3) can independently restrict the same examination.",
+        "假設考試在 2001 年 5 月舉行，按第 (4) 款的兩個日期計算會得出不同結果。但第 (3) 款亦可能獨立限制參加同一考試。"],
+      action:["Check whether the examination is the one named in paragraph (3). Read the applicable version and registration conditions before drawing conclusions.",
+        "先查該項考試是否屬第 (3) 款指明的考試，再核對適用版本及註冊條件。"],
+      method:"DATE-PAIRS", table:"data/date_pairs_20261207"
+    },
+    {
+      id:"282", group:"wording", location:["Editorial note to s. 55(7)","第 55(7) 條的編輯附註"],
+      label:["Transition date","過渡日期"], left:"1 January 1997", right:"1997年7月1日",
+      captions:[["English note","英文附註"],["Chinese note","中文附註"]],
+      note:["The difference is in the commencement notes. A hypothetical accident between January and July makes the choice of date material to the saving analysis.",
+        "日期差異出現在生效附註。假設意外發生在一月與七月之間，選取哪一天可影響保留條文的分析。"],
+      action:["Check the relevant provisions of Ordinance 67 of 1996 and L.N. 548 of 1996. Leave the date open until the commencement evidence is resolved.",
+        "查閱 1996 年第 67 號條例的相關條文及 1996 年第 548 號法律公告。未核實生效資料前暫不選定日期。"],
+      method:"DATE-PAIRS", table:"data/date_pairs_20261207"
+    },
+    {
       id:"112", group:"xml", location:["s. 14A(4) · wholly owned subsidiary", "第 14A(4) 條 · 全資附屬公司"],
       label:["Inland revenue", "稅務"], left:"Cap. 622", right:"/hk/cap32", target:"/hk/cap622",
       note:["The English chapter label and the Chinese link both indicate Cap. 622. The English XML destination still names Cap. 32.",
@@ -570,6 +655,28 @@
         "對照 2021 年第 20 號條例第 76 條，核對中文連結的章號字母，保留第 4D 條的條號。"]
     },
     {
+      id:"171B", group:"xml", location:["Enabling provision above the notice", "公告的授權條文"],
+      label:["Fisheries notice", "漁業保護公告"], left:["Cap. 171 sub. leg. A, regulation 4A", "第171章，附屬法例A，第4A條"],
+      right:"/hk/cap171/s4A", target:"/hk/cap171A/s4A", related:"171A",
+      captions:[["Printed authority", "列出的授權依據"], ["Both XML links", "中英文 XML 連結"]],
+      note:["Both links lead to an existing section. Both captions name a different instrument. Regulation 4A(2) concerns the Director’s power to specify apparatus by notice.",
+        "兩個連結均指向確實存在的條文，但中英文所列的授權依據都是另一份法例。第 171A 章第 4A(2) 條涉及署長藉公告指明器具的權力。"],
+      action:["Check the chapter suffix in both links. The proposed changes leave all displayed words intact.",
+        "核對中英文連結的章號末尾是否漏了 A。試改兩個連結後，所有顯示文字保持原樣。"],
+      method:"AUTHORITY", table:"data/authority_20261207"
+    },
+    {
+      id:"1117", group:"history", location:["s. 2 · definition of Board", "第 2 條 · 管理局的定義"],
+      label:["Section number reused", "同一條號再次使用"], left:["Former s. 5 → s. 18","舊第 5 條 → 第 18 條"],
+      right:["New s. 5(1)","新第 5(1) 條"],
+      captions:[["Renumbered in 2008","2008 年重編"], ["Current reference","現行提述"]],
+      note:["Section 2 points to the new Board provision. The old section 5 now appears at section 18. That provision has no subsection (1).",
+        "第 2 條提述設立管理局的新條文。原來的第 5 條移至第 18 條，該條並無第 (1) 款。"],
+      action:["Keep this reference to section 5(1). Check both the renumbering and the fresh insertion before following any older reference.",
+        "保留此處對第 5(1) 條的提述。追查舊提述時，須同時查閱重編及增補新條文的修訂。"],
+      method:"RENUMBERING", table:"data/renumbering_20261207"
+    },
+    {
       id:"372", group:"history", location:["s. 24", "第 24 條"],
       label:["Railway scheme", "鐵路計劃"], left:["s. 10(1)(c)", "第 10(1)(c) 條"], right:["s. 10", "第 10 條"],
       captions:[["1986 edition", "1986 年版本"], ["After replacement in 1998", "1998 年取代後"]],
@@ -592,7 +699,7 @@
 
   function findingsPage() {
     const record = findings.find(r => r.id === sub);
-    const {id,group} = record, [kind,kindTC,method,evidence] = groups[group];
+    const id = record.chapter || record.id, {group} = record, [kind,kindTC,method,evidence] = groups[group];
     const current = findings.indexOf(record), number = i => String(i+1).padStart(2,"0");
     const metadata = catalogue.rows.find(r => r[0] === id);
     const published = catalogue.date.slice(0,10), edition = metadata[3].slice(0,10);
@@ -600,7 +707,7 @@
       '<div class="caseGroup"><h3>' + t(en,tc) + '</h3>' +
       findings.filter(r=>r.group===key).map(r =>
         '<a class="caseLink" href="' + href("findings",r.id) + '"' + selected(r.id) + '>' +
-        '<span>' + chapterName(r.id) + '</span><strong>' + esc(t(...r.label)) + '</strong></a>').join("") +
+        '<span>' + chapterName(r.chapter || r.id) + '</span><strong>' + esc(t(...r.label)) + '</strong></a>').join("") +
       '</div>').join("");
     const captions = record.captions || (group === "xml" ?
       [id === "112" ? ["English label","英文標示"] : ["Chinese label","中文標示"], ["XML destination","XML 目的地"]] :
@@ -619,7 +726,7 @@
     <div class="findingsLayout" id="comparisonArea">
       <aside class="caseRail" aria-label="${t("Select a finding","選擇核查項目")}">${rail}</aside>
       <article class="card exhibit" aria-labelledby="caseTitle">
-        <div class="row"><span class="eyebrow">${t(kind,kindTC)}　/　${number(current)} · 08</span>
+        <div class="row"><span class="eyebrow">${t(kind,kindTC)}　/　${number(current)} · ${number(findings.length-1)}</span>
           <span class="tiny">${t("Version","版本")}　<time datetime="${edition}">${edition}</time></span></div>
         <h2 id="caseTitle" tabindex="-1">${esc(displayTitle(id))}</h2>
         <p class="caseAddress">${chapterName(id)} · ${esc(t(...record.location))}</p>
@@ -636,7 +743,7 @@
         </div>
         <div class="source">
           <a href="../docs/${record.method || method}.md">${t("Review notes","覆核筆記")}</a>
-          <a href="../results/${record.evidence || evidence}.tsv">${t("Evidence","核查資料")} · TSV</a>
+          <a href="../${record.table || 'results/' + (record.evidence || evidence)}.tsv">${t("Evidence","核查資料")} · TSV</a>
           <a href="../REPORT.md">${t("Full report","完整報告")}</a>
         </div>
         <p class="hint">${t("Evidence from the HKeL lists dated ","資料來自電子版香港法例一覽表，日期為 ")}${published}${t(". Live links can change. Check the verified texts for the relevant date before relying on a provision.",
@@ -682,8 +789,9 @@
       const byId = /^(?:A|A?\d+[A-Z]{0,2})$/.test(q);
       const matches = id => !raw || (byId ? id.startsWith(q) :
         !!q && tokens.every(token=>token===id || searchIndex.get(id).some(name=>name.includes(token))));
-      const s = values.catalogueStatus, k = values.catalogueKind;
+      const s = values.catalogueStatus, k = values.catalogueKind, level = values.catalogueEvidence;
       const selected = rows.filter(r=>matches(r[0]) && (!k || r[1]===k) &&
+        (!level || evidence(r[0],level)>0) &&
         (!s || r[5]===s || (s==="pencil" && r[6]) || (s==="stamp" && r[7]) || r[4]===s));
       if (q) {
         const rank = ([id]) => {
@@ -703,7 +811,7 @@
         const other = t("tc","en"), alt = titles[id][t(1,0)];
         return `<tr><td class="titleCell"><strong>${external(hkel(id),type==="I" ? id : chapterName(id))}</strong>
           <span>${esc(displayTitle(id))}</span>
-          <small lang="${t("zh-Hant","en")}">${external(hkel(id,other),alt)}</small></td>
+          <small lang="${t("zh-Hant","en")}">${external(hkel(id,other),alt)}</small>${studyLinks(id)}</td>
           <td data-label="${t("Type","類別")}">${kind[type]}${parent===id?"":' · '+esc(parent)}</td>
           <td data-label="${t("Version","版本")}">${esc(time)}</td>
           <td data-label="${t("Category","大類")}">${category[broad]}</td>
@@ -732,13 +840,21 @@
       ${select("catalogueStatus",t("Status or flag","狀況或標記"),[["",t("All statuses","全部狀況")],
         ...Object.entries(category).map(([id,label])=>[id,t("Category · ","大類 · ")+label]),
         ...Object.keys(C.codes).map(code=>[code,code+" · "+detail(code)]),
-        ["pencil",t("Pencil marks","鉛筆標記")],["stamp",t("Filename without timestamp","檔名無時間標記")]])}</div>
+        ["pencil",t("Pencil marks","鉛筆標記")],["stamp",t("Filename without timestamp","檔名無時間標記")]])}
+      ${select("catalogueEvidence",t("Research coverage","研究範圍"),[["",t("All records","全部紀錄")],
+        ["reader",t("Interactive readings","互動規則")],["patterns",t("Text patterns","文字線索")],
+        ["caution_sections",t("Review editorial notes","核對編輯附註")],["appointments",t("Appointments","委任")],
+        ["fine_mentions",t("Fine levels","罰款級數")],["company_clauses",t("Company clauses","公司條款")],
+        ["paired_without_reader",t("Has section outside reader","有條文未加入試算")]])}</div>
+      <p class="hint">${t("Counts refer to different, overlapping studies. Pairing a section or matching wording does not confirm its legal meaning.",
+        "各項數字來自不同研究，範圍可重疊。配對條號或找到相同字眼仍須核實法律含義。")}</p>
       ${actions([["cat5",detail("5")],["cat29",detail("29")],["cat19",detail("19")],["cat6",detail("6")],["catReset",t("Reset","重設")]])}
       </section><section class="card"><div id="catalogueResult" aria-live="polite"></div>
       <p class="hint">${t("Open a chapter in English or follow the second title to Chinese. Some entries only have English text. These titles and status records reflect the saved lists. Live HKeL links can change.",
       "按章號開啟中文頁面，按第二行的英文名稱開啟英文本。部分法例只有英文本。這裏顯示已儲存的名稱及狀況，電子版香港法例連結的內容可能會更新。")}</p>
       <div class="source">${external(t(C.source,C.source.replace("_en.json","_zh-Hant.json")),t("Publisher’s list","官方一覽表"))}
       <a href="../results/catalogue-review.tsv">${t("Review table","覆核表")} · TSV</a>
+      <a href="../results/coverage.tsv">${t("Research coverage","逐章研究範圍")} · TSV</a>
       <a href="../docs/DOWNLOADS.md">${t("Download instructions","下載說明")}</a></div>
       ${tools("CATALOGUE","RegistryData")}
       <p class="hint">${esc(C.credit)}</p></section>`;
@@ -759,6 +875,10 @@
     document.title = name + " · " + t("Hong Kong Law in Lean","香港法律研究");
     el("skip").textContent = t("Skip to work area","跳至主要內容");
     el("report").textContent = t("Report","研究報告");
+    el("participate").href = "contribute.html#" + lang;
+    el("participate").textContent = t("Contribute","一起參與");
+    el("rulebook").href = "rules.html#" + lang;
+    el("rulebook").textContent = t("Try a rule","試算規則");
     el("home").href = href("findings");
     el("language").href = href(page, sub, other);
     el("language").textContent = t("繁體中文","English");
@@ -815,7 +935,7 @@
     if (/^within[0-9]+$/.test(act)) fill("within",act.slice(6));
     if (act === "catPrev" || act === "catNext") values.catPage += act === "catPrev" ? -1 : 1;
     if (/^cat(?:5|6|19|29|Reset)$/.test(act)) {
-      fill("catalogueQuery",""); fill("catalogueKind","");
+      fill("catalogueQuery",""); fill("catalogueKind",""); fill("catalogueEvidence","");
       fill("catalogueStatus",act === "catReset" ? "" : act.slice(3));
       values.catPage = 0;
     }

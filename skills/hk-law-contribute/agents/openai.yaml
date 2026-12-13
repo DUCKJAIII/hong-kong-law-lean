@@ -1,0 +1,4 @@
+interface:
+  display_name: "Hong Kong Law in Lean"
+  short_description: "Model one bilingual Hong Kong provision in Lean"
+  default_prompt: "Use $hk-law-contribute to complete one local Hong Kong law task and return the validated contribution file."

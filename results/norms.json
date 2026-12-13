@@ -1,0 +1,73 @@
+{
+  "chapter_pairs": 3174,
+  "chapters_with_match": {
+    "ages": 52,
+    "ban": 736,
+    "court_short": 83,
+    "definitions": 1486,
+    "duty": 1408,
+    "excludes": 91,
+    "fiction": 357,
+    "forms": 1865,
+    "ge": 23,
+    "includes": 619,
+    "lt": 32,
+    "means": 1455,
+    "offence": 120,
+    "ordinary_short": 23,
+    "paired": 2139,
+    "periods": 280,
+    "power": 1564,
+    "right": 66,
+    "unions": 1866
+  },
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "editions": 6348,
+  "individually_reviewed_legal_rules": null,
+  "matched": {
+    "ages": 94,
+    "ban": 3071,
+    "court_short": 149,
+    "definitions": 16211,
+    "duty": 16083,
+    "excludes": 115,
+    "fiction": 775,
+    "forms": 50445,
+    "ge": 49,
+    "includes": 1761,
+    "lt": 45,
+    "means": 14335,
+    "offence": 543,
+    "ordinary_short": 33,
+    "paired": 106345,
+    "periods": 786,
+    "power": 13644,
+    "right": 118,
+    "unions": 50764
+  },
+  "note_screen": {
+    "both_languages": 119,
+    "cues_by_edition": {
+      "cessation": 7,
+      "commencement": 30,
+      "partial": 58,
+      "scope": 10,
+      "transition": 143
+    },
+    "distinct_sections": 127,
+    "sha256": "be01cfd504ed04fed1694a14f8333070b52dc57120010cff4f26edfd7f973adb"
+  },
+  "positions": 1134167,
+  "release": "a06088fd2679d2bf48262ac6",
+  "routes": {
+    "caution": 246,
+    "container": 73385,
+    "context": 281664,
+    "duplicate": 51,
+    "fragment": 437900,
+    "held": 125661,
+    "ready": 215260
+  },
+  "scope": "Conditional operations on paired textual patterns. Families overlap. Review individually.",
+  "uncompressed_sha256": "700433d6f93cb2b1f1b459bc734a4ca3b83143c9d58319b2698fbb623b0acc4f"
+}

@@ -1,0 +1,105 @@
+{
+  "addresses_sha256": "b94e011859b1b4abd5bc65f7b6378003dda5c48bd41ac58ecafc88c9c74b2c26",
+  "both_operational_by_flag": {
+    "amendment": 68,
+    "caution": 226,
+    "context": 235,
+    "frame": 3558,
+    "note": 35,
+    "path": 187,
+    "source": 1065,
+    "status": 860,
+    "time": 252
+  },
+  "by_direction": {
+    "amendment": 168,
+    "amendsCapOne": 1,
+    "ehealth": 2,
+    "ordinary": 22369,
+    "outsideInstrument": 66,
+    "pastText": 21,
+    "roadTraffic": 4,
+    "schedule": 7,
+    "university": 1
+  },
+  "by_flag": {
+    "amendment": 169,
+    "caution": 283,
+    "context": 298,
+    "frame": 3634,
+    "note": 35,
+    "path": 222,
+    "source": 1112,
+    "status": 935,
+    "time": 309
+  },
+  "by_form": {
+    "provision": 22608,
+    "subdivision": 31
+  },
+  "by_path": {
+    "exact": 20293,
+    "printedAlternative": 153,
+    "statusHold": 936,
+    "unverified": 1257
+  },
+  "by_relation": {
+    "differentProvision": 22580,
+    "identicalKey": 2,
+    "sameProvision": 57
+  },
+  "by_source": {
+    "listedOrdinance": 164,
+    "ordinance": 16186,
+    "subsidiary": 6289
+  },
+  "chapters": 1122,
+  "date": "2026-12-07",
+  "different_multiplicity": 182,
+  "groups": 22639,
+  "hypothetical_candidates": {
+    "allChecks": {
+      "by_basis": {
+        "s17_2": 14565,
+        "s17_3": 3,
+        "s31_2": 5790,
+        "s31_3": 20
+      },
+      "by_path": {
+        "exact": 20225,
+        "printedAlternative": 153
+      },
+      "groups": 20378
+    },
+    "basicChecks": {
+      "by_basis": {
+        "s17_2": 11437,
+        "s17_3": 3,
+        "s31_2": 4621,
+        "s31_3": 16
+      },
+      "by_path": {
+        "exact": 16077
+      },
+      "groups": 16077
+    }
+  },
+  "matched_occurrences": 23200,
+  "more_than_one_reference_either_side": 580,
+  "potential_basis_by_form": {
+    "s17_2": 16342,
+    "s17_3": 8,
+    "s31_2": 6266,
+    "s31_3": 23
+  },
+  "projection_sha256": "1a3b1bd12d61c5f771b9bf585ca22bc5fdc78b08ecbc5cbdb754bd8ecfbb3bae",
+  "release": "a06088fd2679d2bf48262ac6",
+  "reused_target_number": 8,
+  "review_sha256": {
+    "alignment": "0bde4d7a872437e7948fda575d27432c279f88058b55e9187f007dc8e0f5043d",
+    "inactive": "12ce658818b4346ccdbda9780466a97601491111f4080efaf666d33922bc63c7",
+    "missing": "9afa5468536262daa20adc3ac7b7e84e0eda2debd9c85f0f9cda22c50be5eef5"
+  },
+  "source": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "unconditional_resolutions": 0
+}

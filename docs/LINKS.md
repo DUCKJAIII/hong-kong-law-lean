@@ -1,5 +1,9 @@
 # Three XML links under review · 三個 XML 連結的核對結果
 
+These three checks have a useful link in the parallel edition. A [fourth location in Cap. 171B](AUTHORITY.md) calls for a different test. Both editions point to the same different provision. Across the four locations, five attributes were tested in memory.
+
+這三例均可借助另一語文版本的連結核對。[第 171B 章的第四例](AUTHORITY.md)則在兩種文本出現相同的連結偏差。四個位置共試改了五個屬性。
+
 **The displayed words can be right while their link goes elsewhere.** In this HKeL release, two links disagree with the chapter visible to the reader. A third names a chapter absent from both lists. We tried changing one `href` at a time on temporary copies in memory. Each trial preserved all parsed text and every unrelated attribute. No downloaded XML, ZIP or published law was changed.
 
 **文字顯示的章號和連結目的地可以不同。** 兩處連結與可見章號不符，另一處指向兩份一覽表均沒有的章號。核對時只在記憶體副本中試改一個 `href` 屬性。三次試驗均保留全部文字及其餘屬性，沒有改動下載檔案或法例。

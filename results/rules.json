@@ -1,0 +1,121 @@
+{
+  "books": {
+    "AnnexI": {
+      "addresses": 12,
+      "modes": {
+        "duty": 13,
+        "power": 3,
+        "principle": 1,
+        "procedure": 12,
+        "prohibition": 4,
+        "status": 18
+      },
+      "readings": 51,
+      "with_inputs": 42,
+      "without_inputs": 9
+    },
+    "AnnexII": {
+      "addresses": 9,
+      "modes": {
+        "definition": 1,
+        "duty": 7,
+        "power": 2,
+        "procedure": 10,
+        "prohibition": 5,
+        "status": 14
+      },
+      "readings": 39,
+      "with_inputs": 32,
+      "without_inputs": 7
+    },
+    "AnnexIII": {
+      "addresses": 15,
+      "modes": {
+        "procedure": 14,
+        "status": 29
+      },
+      "readings": 43,
+      "with_inputs": 43,
+      "without_inputs": 0
+    },
+    "BL": {
+      "addresses": 160,
+      "modes": {
+        "definition": 4,
+        "duty": 178,
+        "objective": 5,
+        "power": 116,
+        "principle": 18,
+        "procedure": 29,
+        "prohibition": 39,
+        "right": 79,
+        "status": 44
+      },
+      "readings": 512,
+      "with_inputs": 375,
+      "without_inputs": 137
+    },
+    "BOR": {
+      "addresses": 23,
+      "modes": {
+        "duty": 5,
+        "objective": 1,
+        "power": 2,
+        "principle": 3,
+        "prohibition": 34,
+        "right": 65
+      },
+      "readings": 110,
+      "with_inputs": 110,
+      "without_inputs": 0
+    },
+    "Cap1": {
+      "addresses": 95,
+      "modes": {
+        "definition": 26,
+        "duty": 31,
+        "power": 101,
+        "principle": 42,
+        "procedure": 17,
+        "prohibition": 4,
+        "right": 4,
+        "status": 45
+      },
+      "readings": 270,
+      "with_inputs": 268,
+      "without_inputs": 2
+    },
+    "Cap383": {
+      "addresses": 14,
+      "modes": {
+        "definition": 9,
+        "power": 5,
+        "principle": 9,
+        "prohibition": 6,
+        "status": 8
+      },
+      "readings": 37,
+      "with_inputs": 28,
+      "without_inputs": 9
+    },
+    "Cap622": {
+      "addresses": 4,
+      "modes": {
+        "definition": 2,
+        "duty": 3,
+        "power": 3,
+        "prohibition": 2,
+        "status": 6
+      },
+      "readings": 16,
+      "with_inputs": 16,
+      "without_inputs": 0
+    }
+  },
+  "legal_completeness": null,
+  "note": "A reading is a conditional interpretation or declaration. One address may have several.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "sha256": "832e77d4aa4bfeda1b155e74c97c4f834440ea093b8ebac0928d1b6fb569d1f5",
+  "synthetic_cases": 12896,
+  "total_readings": 1078
+}

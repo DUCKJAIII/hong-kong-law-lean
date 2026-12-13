@@ -1,0 +1,127 @@
+{
+  "action": "Carry the relevant certificate or an equivalent document while at work at this undertaking.",
+  "actor": "Relevant person employed at the relevant industrial undertaking",
+  "anchor": "s6BA_7",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "atWork": "The person is at work at this undertaking.",
+    "day": "The event is on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (7).",
+    "employed": "This relevant person is employed at this relevant industrial undertaking. Resolve subsection (1), the subsection (2) notice and Schedule 4 separately.",
+    "issued": "A relevant certificate was issued to this person for the course relating to this undertaking.",
+    "unexpired": "That certificate has not expired at the relevant time under subsection (6)."
+  },
+  "limit": "Assume the applicable post-amendment text. This triggers a duty. It does not decide compliance, production on demand, or which documents the Commissioner recognises.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(7)(a)",
+  "quote": {
+    "en": "carry with the person the certificate or an equivalent document while at work at the undertaking",
+    "zh": "在自己於該工業經營工作時，攜帶該證明書，或攜帶同等文件"
+  },
+  "reason": "The opening words supply the employment and certificate conditions. Subsection (1) limits the equivalence definition to (7)(a).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "carry",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "atWork": true,
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "All necessary observations supplied.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "atWork": true,
+        "day": false,
+        "employed": true,
+        "issued": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Before the appointed day.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "atWork": true,
+        "day": true,
+        "employed": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Issuance has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "atWork": true,
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "unexpired": true
+      },
+      "note": "The operative version still needs checking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "atWork": false,
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Off duty at the undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "atWork": true,
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "scope": true,
+        "unexpired": false
+      },
+      "note": "The certificate expired.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "atWork": true,
+        "day": true,
+        "employed": true,
+        "issued": true,
+        "scope": true
+      },
+      "note": "Expiry status unknown.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "day",
+    "employed",
+    "issued",
+    "unexpired",
+    "atWork"
+  ]
+}

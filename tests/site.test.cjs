@@ -8,7 +8,7 @@ const vm = require("node:vm");
 
 const base = path.resolve(__dirname, "../site");
 const read = name => fs.readFileSync(path.join(base, name), "utf8");
-const scripts = ["data.js", "catalogue-data.js", "titles.js", "model.js", "app.js"].map(name => new vm.Script(read(name), {filename:name}));
+const scripts = ["data.js", "catalogue-data.js", "coverage-data.js", "titles.js", "model.js", "app.js"].map(name => new vm.Script(read(name), {filename:name}));
 
 function reader(hash, beforeMount = () => {}) {
   const elements = new Map(), listeners = {};
@@ -64,7 +64,7 @@ function checkPage(reader, language) {
   assert.match(reader.get("language").href,language === "tc" ? /^#en\// : /^#tc\//);
   for (const [_,url] of (html+reader.html("foot")).matchAll(/href="([^"]+)"/g)) {
     if (url.startsWith("https://") || url.startsWith("#")) continue;
-    assert.ok(fs.existsSync(path.resolve(base,url)),url);
+    assert.ok(fs.existsSync(path.resolve(base,url.split("#")[0])),url);
   }
 }
 
@@ -76,7 +76,7 @@ test("Every bilingual route has a heading, language switch and usable references
     ...data.definitions.terms.map(row=>"terms/"+row.id),
     ...["vacancy","bill","alternative","amount"].map(id=>"roles/"+id),
     "work","votes","catalogue","archive","dates","constructor","history/__proto__","articles/999",
-    "findings", "findings/__proto__", ...["290","622","375","112","117","594B","372","347"].map(id=>"findings/"+id)
+    "findings", "findings/__proto__", ...["290","622","375","511","622-625","514","522","50A","282","112","117","594B","171B","1117","372","347"].map(id=>"findings/"+id)
   ];
   for (const lang of ["en","tc"]) for (const route of routes) {
     r.visit("#"+lang+"/"+route);
@@ -235,7 +235,7 @@ test("The catalogue distinguishes broad status, detail, timestamps and suffixes"
   assert.match(r.html("catalogueResult"),/67 項紀錄/);
 });
 
-test("Findings open by default with eight review cases and stable bilingual deep links", () => {
+test("Findings open by default with stable bilingual deep links and an evidence table for every case", () => {
   const r = reader("");
   assert.equal(r.get("home").href, "#en/findings");
   assert.match(r.html("navigation"), /href="#en\/findings" aria-current="page"/);
@@ -247,6 +247,14 @@ test("Findings open by default with eight review cases and stable bilingual deep
     "290":["s. 27A(3)", "第 27(3) 條", "paired-review"],
     "622":["s. 481(1)", "第 483(1) 條", "paired-review"],
     "375":["s. 3(3) or (4)", "第 3(3) 或 4 條", "paired-review"],
+    "511":["this section", "本條例", "local-scope"],
+    "622-625":["this Division", "本部", "local-scope"],
+    "514":["this Part","本附表","local-scope"],
+    "522":["this section","本條例","local-scope"],
+    "50A":["1 January 2002","2001年1月1日","data/date_pairs_20261207"],
+    "282":["1 January 1997","1997年7月1日","data/date_pairs_20261207"],
+    "171B":["4A", "/hk/cap171/s4A", "data/authority_20261207", "/hk/cap171A/s4A"],
+    "1117":["5(1)", "18", "data/renumbering_20261207"],
     "112":["Cap. 622", "/hk/cap32", "findings", "/hk/cap622"],
     "117":["第177章", "/hk/cap77", "findings", "/hk/cap177"],
     "594B":["第4D條", "/hk/cap594D/s4D", "findings", "/hk/cap594B/s4D"],
@@ -262,12 +270,15 @@ test("Findings open by default with eight review cases and stable bilingual deep
       const active=html.match(/<a class="caseLink" href="[^"]+" aria-current="page">/g);
       assert.equal(active.length,1);
       assert.ok(active[0].includes("#"+lang+"/findings/"+id));
-      assert.equal((html.match(/class="caseLink"/g)||[]).length,8);
+      assert.equal((html.match(/class="caseLink"/g)||[]).length,Object.keys(cases).length);
       assert.ok(html.includes(left) && html.includes(right), id+" "+lang);
-      assert.ok(html.includes('datetime="'+versions.get(id)+'"'), id);
+      const chapter=id.split("-")[0];
+      assert.ok(html.includes('datetime="'+versions.get(chapter)+'"'), id);
       assert.ok(html.includes("2026-12-07"));
-      assert.ok(html.includes("cap"+id+"!en") && html.includes("cap"+id+"!zh-Hant-HK"));
-      assert.ok(html.includes("../results/"+table+".tsv"));
+      assert.ok(html.includes("cap"+chapter+"!en") && html.includes("cap"+chapter+"!zh-Hant-HK"));
+      const filename = (table.includes("/") ? table : "results/"+table) + ".tsv";
+      assert.ok(html.includes("../"+filename));
+      assert.ok(fs.existsSync(path.join(base,"..",filename)),filename);
       assert.match(html,lang==="en" ? /What to check/ : /覆核建議/);
       assert.match(html,lang==="en" ? /Live links can change/ : /網上連結可能更新/);
       if (target) {
@@ -331,4 +342,27 @@ test("The title dataset loads offline, covers all entries and remains escaped", 
   r.set("catalogueQuery","290");
   assert.doesNotMatch(r.html("catalogueResult"),/<img/);
   assert.match(r.html("catalogueResult"),/&lt;img/);
+});
+
+test("Coverage filters separate text observations, interactive models and caveats", () => {
+  const page = reader("#en/catalogue");
+  const html = () => page.html("catalogueResult");
+  page.set("catalogueEvidence","reader");
+  assert.match(html(),/11 records/);
+  assert.match(html(),/rules\.html#en\/Cap622\/107/);
+  assert.match(html(),/rules\.html#en\/AnnexIII\/13/);
+  page.set("catalogueEvidence","patterns");
+  assert.match(html(),/1,866 records/);
+  page.set("catalogueEvidence","appointments");
+  assert.match(html(),/88 records/);
+  page.set("catalogueEvidence","paired_without_reader");
+  assert.match(html(),/2,201 records/);
+  page.set("catalogueEvidence","caution_sections");
+  assert.match(html(),/68 records/);
+  page.set("catalogueQuery","151");
+  assert.match(html(),/3 sections flagged by notes/);
+  page.visit("#tc/catalogue");
+  assert.match(html(),/3 條有附註待核/);
+  page.action("catReset");
+  assert.match(html(),/3,174 項紀錄/);
 });

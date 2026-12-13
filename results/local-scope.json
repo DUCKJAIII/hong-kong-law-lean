@@ -1,0 +1,30 @@
+{
+  "chapter_count": 1847,
+  "contrasts_with_caution": 1,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "legal_differences": null,
+  "matched_cues_with_caution": 166,
+  "ordinance": {
+    "collectiveOrSingle": 1,
+    "contrast": 31,
+    "distributed": 1,
+    "numbered": 1,
+    "same": 23618
+  },
+  "pairs": 33508,
+  "queue": 41,
+  "queue_sha256": "06a4498b60ecd8751e379f2f3037a55853bd226ce271ed8a0168f0a12fc0beb7",
+  "queued_chapters": 36,
+  "queued_with_caution": 2,
+  "release": "a06088fd2679d2bf48262ac6",
+  "scope": "Individual scope words at the same printed block. Compare both complete texts in context.",
+  "subsidiary": {
+    "collectiveOrSingle": 1590,
+    "contrast": 5,
+    "layout": 102,
+    "localNumber": 1816,
+    "otherOrdinance": 3,
+    "same": 6340
+  },
+  "uncompressed_sha256": "2e8f75d8e53e52488303d9b1ca906a5b1290149986b980b42540b9e19b95ab9e"
+}

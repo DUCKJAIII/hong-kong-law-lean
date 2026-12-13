@@ -1,0 +1,51 @@
+{
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "identifiers": 3174,
+  "identifiers_with_evidence": {
+    "appointments": 88,
+    "caution_sections": 68,
+    "company_clauses": 1,
+    "fine_mentions": 778,
+    "main_en": 2208,
+    "main_tc": 2203,
+    "paired_main": 2203,
+    "paired_with_reader": 3,
+    "paired_without_reader": 2201,
+    "patterns": 1866,
+    "reader": 11,
+    "reference_cues": 936
+  },
+  "legal_completeness": null,
+  "note": "Only the named data sets are counted. A section can have models in several columns. All legal completeness claims remain open.",
+  "paired_main_sections_with_evidence": {
+    "appointments": 113,
+    "company_clauses": 48,
+    "fine_mentions": 4289,
+    "patterns": 24187,
+    "reader": 112,
+    "reference_cues": 3016
+  },
+  "release": "a06088fd2679d2bf48262ac6",
+  "sections_uncompressed_sha256": "48578eb534549be7b86dc8b6426588e554fbe29434ac517f5b17f23bb1102683",
+  "table_sha256": "98b5d2305fa64c771b94a962bd5ead5f61e128809923e905670caf2febf48df7",
+  "totals": {
+    "appointments": 116,
+    "caution_sections": 127,
+    "company_clauses": 52,
+    "fine_mentions": 5812,
+    "main_en": 48714,
+    "main_tc": 48555,
+    "paired_main": 48550,
+    "paired_with_reader": 112,
+    "paired_without_reader": 48438,
+    "patterns": 50764,
+    "reader": 1078,
+    "reference_cues": 6125
+  },
+  "unpaired": {
+    "check_status": 28,
+    "reused_xml_label": 2,
+    "title_indicates_english_only": 139
+  },
+  "unpaired_sha256": "4a10ef443d2fa713bc4fa3759bee98d910be44d06e504303f861937d1a545ba3"
+}

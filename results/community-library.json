@@ -1,0 +1,53 @@
+{
+  "article_fingerprints_to_compare": {
+    "en": [
+      24,
+      48,
+      52,
+      62,
+      72,
+      73,
+      76,
+      79,
+      89,
+      107,
+      133,
+      134
+    ],
+    "zh": [
+      24,
+      31,
+      35,
+      48,
+      52,
+      62,
+      72,
+      73,
+      79,
+      100,
+      121,
+      133,
+      134
+    ]
+  },
+  "by_anchor": {
+    "A": 36299,
+    "B": 160,
+    "C": 127,
+    "E": 765,
+    "H": 25054,
+    "N": 24170,
+    "P": 24141,
+    "R": 112,
+    "T": 354
+  },
+  "catalogue_sha256": "6b15760f887126e6f194b7f3e75dce493c5d52b44db97cd9898a3096c588bb93",
+  "chapters": 3174,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "en_only_titles": 105,
+  "meaning_complete": null,
+  "paired_main": 48550,
+  "reader_absent": 48438,
+  "release": "a06088fd2679d2bf48262ac6",
+  "scope": "Browsing coordinates overlap and do not count independent legal rules. No status is inferred."
+}

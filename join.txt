@@ -1,0 +1,3 @@
+Read JOIN.md and contribute/AGENTS.md in the extracted Hong Kong Law in Lean folder. Take my chosen provision or run python3 contribute/work.py start --any. Check both texts, dates, exceptions and one counterexample. Cite the court, case, paragraph and holding for any judgment relied on. Keep unsupported assessments unknown. Return one tested rule or a specific question. Run check and pack with --lean for a rule if available. Give me one local JSON file and the checks run. No installation, upload, commit or posting.
+
+請讀取香港法例 Lean 資料夾內的 JOIN.md 和 contribute/AGENTS.md。用我指定的條文，或執行 python3 contribute/work.py start --any 選一項。核對中英文本、日期、例外及一個反例。如引用判例，寫明法院、引註、段落和判案理由。缺乏依據的判斷保留未知。寫一項附測試的規則或提出一個具體問題。執行 check 和 pack，如有 Lean 就為規則加 --lean。交回一個本機 JSON 檔和實際檢查結果。不要安裝、上傳、提交或發文。

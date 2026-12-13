@@ -1,0 +1,75 @@
+{
+  "catalogue_sha256": "6b15760f887126e6f194b7f3e75dce493c5d52b44db97cd9898a3096c588bb93",
+  "compact_sources": [
+    "1",
+    "59",
+    "59AH",
+    "103",
+    "139B",
+    "228",
+    "1014A",
+    "A101"
+  ],
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "examples": {
+    "annualMeeting": {
+      "anchor": "s3",
+      "chapter": "1014A",
+      "file_sha256": "d7df089e2ae1bba069bcfdc6c63f68b55a62a0f2ca8a53fc142175ac8ae7ee4b",
+      "tests": 3
+    },
+    "applyAgain": {
+      "anchor": "s6BA_9",
+      "chapter": "59",
+      "file_sha256": "10d1c478f2960fa9e0043d6a28d504664d82e8b514c1d1e9403ef016b8d53a19",
+      "tests": 7
+    },
+    "attendance": {
+      "anchor": "BL75",
+      "chapter": "A101",
+      "file_sha256": "22a6298de791ef8cd4a3bfda813deecb73b4f4fa4604f228ae36b1a51c070152",
+      "tests": 6
+    },
+    "carry": {
+      "anchor": "s6BA_7",
+      "chapter": "59",
+      "file_sha256": "f0b97210c0b8eaeea062d7e7e23528c1839e42b5f95dd94297f325e76dbeafd3",
+      "tests": 7
+    },
+    "employerDemand": {
+      "anchor": "s6BA_7",
+      "chapter": "59",
+      "file_sha256": "ec039357b41ad08ed008a61475231e65eb5a54718c272605cde565d87a32efcc",
+      "tests": 8
+    },
+    "laterProduction": {
+      "anchor": "s6BA_7",
+      "chapter": "59",
+      "file_sha256": "a7a4f8bacfc0f99d919bbb1dcd5afa5aca34ace6a157e73e98841f004aa37d83",
+      "tests": 8
+    },
+    "officerDemand": {
+      "anchor": "s6BA_7",
+      "chapter": "59",
+      "file_sha256": "97843531aa6587778a25bf58ee8426308756973a01939ddb975f058f42bbc700",
+      "tests": 7
+    },
+    "statement": {
+      "anchor": "s6BA_7",
+      "chapter": "59",
+      "file_sha256": "7793057a2119dbec3e9cea8d4ee2c2511622052a43d35219ec6e098ecc72ad5e",
+      "tests": 9
+    }
+  },
+  "identifiers": 3174,
+  "lean_source_sha256": "26b7a1c10b55c4ca1552f894580ecd5bb47ac039c942732527079d9b3a7e63a6",
+  "legal_review": "pending",
+  "meaning_complete": null,
+  "open_starters": 15,
+  "paired_main": 48550,
+  "release": "a06088fd2679d2bf48262ac6",
+  "scenarios": 55,
+  "scope": "Proposals and examples are separate from the general reader. Re-run Lean for proof results.",
+  "without_general_reader": 48438,
+  "worked_readings": 8
+}

@@ -1,0 +1,60 @@
+{
+  "aligned_basis_checks": {
+    "byBoth": 793,
+    "sectionOnly": 1
+  },
+  "authority_sha256": "3a657ca33ff5b01e7c5e0a00274ca94224abd8464df6b18e689c790cd8384ecf",
+  "chapters_with_mentions": 450,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "generic_mentions": 1368,
+  "legal_error_count": null,
+  "mentions_sha256": "2130244c832573ad43f26c9e67f813411f97bfaa362a43e4bf9d6f7cec6da4ad",
+  "offered": 810,
+  "offered_chapters": 245,
+  "offered_path_checks": {
+    "byBoth": 791,
+    "byPrint": 19
+  },
+  "offered_with_child_path": 425,
+  "proposed_notice_links": {
+    "before": "/hk/cap171/s4A",
+    "chapter": "171B",
+    "corroboration": "171A/s4A_2",
+    "languages": [
+      "en",
+      "zh-Hant"
+    ],
+    "original_target_exists": true,
+    "proposed": "/hk/cap171A/s4A",
+    "role": "empoweringSection",
+    "text_sha256": {
+      "en": "eaff23338d956a253f476fb04edc185376281999931bbacef10b1aa13e7f5a45",
+      "zh-Hant": "3e8f41a3588e5822a482137682a432dac5a3b851c23a8e54c8847ae512082c2e"
+    },
+    "version": "2013-04-25"
+  },
+  "release": "a06088fd2679d2bf48262ac6",
+  "routes": {
+    "aligned": 794,
+    "linkConflict": 1,
+    "noCaption": 469,
+    "reviewAuthority": 1,
+    "reviewCaption": 146,
+    "reviewLink": 3,
+    "reviewSource": 706,
+    "reviewTarget": 152
+  },
+  "scope": "A candidate selects a chapter and preserves the printed child path. Verify legal power and target independently.",
+  "starred_control": {
+    "appointed_day": "2001-05-01",
+    "appointed_for": [
+      "s6BA_5",
+      "s6BA_7",
+      "s6BA_8"
+    ],
+    "chapter": "59AH",
+    "power": "59/s6BA_17",
+    "printed": "*(17)"
+  },
+  "subsidiary_entries": 2272
+}

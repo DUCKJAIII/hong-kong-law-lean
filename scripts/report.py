@@ -16,6 +16,58 @@ else:
     import generate
 
 
+def model_summary(evidence, release_id):
+    """Do not add overlapping samples or conflate a source file with a legal rule."""
+    def recorded(name):
+        report = evidence(name)
+        if report.get("release") != release_id:
+            raise ValueError(f"{name} uses a different release")
+        return report
+
+    def select(name, fields):
+        report = recorded(name)
+        return {k:report[k] for k in fields.split()}
+
+    rules, coverage = recorded("rules"), recorded("coverage")
+    dates, appointed = recorded("date-pairs"), recorded("appointed-days")
+    local, authority = recorded("local-scope"), recorded("authority")
+    totals, books = coverage["totals"], rules["books"]
+    if (totals["reader"] != rules["total_readings"] or
+            totals["paired_main"] != totals["paired_with_reader"] + totals["paired_without_reader"] or
+            totals["patterns"] != recorded("norms")["matched"]["unions"] or
+            books["BL"]["addresses"] != 160):
+        raise ValueError("Rule and section inventories disagree")
+    if any(r.get("legal_completeness") is not None for r in (coverage, rules)):
+        raise ValueError("The evidence has no legal completeness measure")
+    index = {name: {k: item[k] for k in ("addresses","readings","with_inputs","without_inputs")}
+             for name,item in books.items()}
+    return {
+        "reader": {"total":rules["total_readings"], "inventories":index,
+                   "basic_law_with_annexes":sum(index[b]["readings"] for b in ("BL","AnnexI","AnnexII","AnnexIII")),
+                   "synthetic_trials":rules["synthetic_cases"]},
+        "paired_main_sections":{f:totals[f] for f in ("paired_main","paired_with_reader",
+                                                       "paired_without_reader","caution_sections")},
+        "textual_patterns":select("norms","positions routes matched"),
+        "local_scope":{"pairs":local["pairs"], "review_rows":local["queue"],
+                       "contrast":sum(local[k]["contrast"] for k in ("ordinance","subsidiary"))},
+        "enabling_provisions":select("authority","subsidiary_entries routes generic_mentions offered offered_path_checks"),
+        "authority_link_trial":authority["proposed_notice_links"],
+        "numbered_reference_scope":select("citation-scope","groups by_relation by_path unconditional_resolutions"),
+        "movements":select("renumbering","paired_section_notes distinct_moves former_status"),
+        "list_models":select("clause-lists","paired_lists paired_items frames links"),
+        "definition_scope":select("definition-scope","pairs chapters candidates unconditional_membership_decisions"),
+        "appointments":select("appointments","chapters paired_blocks source_mandates"),
+        "time_periods":select("temporal-periods","paired_blocks chapters sections routes profiles unconditional_deadlines"),
+        "corporate_breach":select("corporate","clauses sections links daily_limb withheld_keys"),
+        "day_rules":{"heading_pairs":appointed["paired_heading_dates"],
+                     "scopes":{k:v["rows"] for k,v in appointed["groups"].items()}},
+        "date_comparison":{"sites":dates["date_sites"], "tokens":dates["tokens"],
+                           "reciprocal_changes":len(dates["contextual_review"]),
+                           "selected_legal_date":dates["legal_date_selected"]},
+        "legal_completeness":None,
+    }
+
+
 def summarize(data):
     refs = data["citations"]
     source_count = len({r["article"] for r in refs})
@@ -68,6 +120,7 @@ def summarize(data):
             "release", "credit", "identifiers", "editions", "archives", "archive_bytes", "ref_elements",
             "member_match", "semantic_coverage")},
         "lean_validation": release["verification"],
+        "substantive_models": model_summary(evidence, release["release"]),
         "hierarchy": {k: evidence("provisions")[k] for k in ("nodes", "scope", "uncompressed_sha256")},
         "bilingual_addresses": evidence("addresses"),
         "fine_level_model": {k: evidence("fines")[k] for k in ("basis", "chapters", "paired_mentions", "distinct_locations")},

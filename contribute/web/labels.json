@@ -1,0 +1,262 @@
+{
+  "matchTask": [
+    "Open the matching task",
+    "開啟回覆所屬的題目"
+  ],
+  "kicker": [
+    "COMMUNITY · 07 DEC 2026",
+    "共同研究 · 2026 年 12 月 7 日資料"
+  ],
+  "title": [
+    "Give one rule a test.",
+    "一人一條，一起驗證。"
+  ],
+  "lede": [
+    "Pick one small question about Hong Kong law. Ask your AI to model it, or share a counterexample in your own words.",
+    "挑一個香港法例問題，請 AI 寫成可驗證的規則。也可以自己提出反例。"
+  ],
+  "nchapters": [
+    "Chapters and instruments",
+    "章號及文書編號"
+  ],
+  "ngaps": [
+    "Without a general reading",
+    "尚無通用讀法的條號"
+  ],
+  "meaning": [
+    "What do these counts mean?",
+    "這些數字怎樣算？"
+  ],
+  "choose": [
+    "Choose a task",
+    "選一項工作"
+  ],
+  "starter": [
+    "Starters",
+    "入門題"
+  ],
+  "browse": [
+    "Browse all",
+    "全部法例"
+  ],
+  "random": [
+    "Pick for me",
+    "隨機選題"
+  ],
+  "cards": [
+    "Choose a question from Cap. 59",
+    "選擇第 59 章的一個問題"
+  ],
+  "find": [
+    "Search by chapter, instrument or title",
+    "搜尋章號、文書編號或中英文名稱"
+  ],
+  "chapter": [
+    "Legislation",
+    "法例或文書"
+  ],
+  "key": [
+    "Passage",
+    "選取範圍"
+  ],
+  "detail": [
+    "Include smaller units",
+    "包括細項"
+  ],
+  "manual": [
+    "For a missing label, use doc and supply the printed pinpoint. IDs are navigation aids.",
+    "沒有合適編號可選 doc，再寫明印本位置。索引編號只供定位。"
+  ],
+  "law": [
+    "Official text ↗",
+    "官方文本 ↗"
+  ],
+  "jump": [
+    "Read both texts ↓",
+    "閱讀中英文本 ↓"
+  ],
+  "send": [
+    "Make a contribution",
+    "選擇參與方式"
+  ],
+  "chat": [
+    "Chat AI",
+    "一般 AI"
+  ],
+  "agent": [
+    "File agent",
+    "檔案代理"
+  ],
+  "question": [
+    "No AI",
+    "自行填寫"
+  ],
+  "copy": [
+    "Copy the prompt",
+    "複製提示詞"
+  ],
+  "expand": [
+    "View prompt",
+    "展開提示詞"
+  ],
+  "collapse": [
+    "Hide prompt",
+    "收起提示詞"
+  ],
+  "save": [
+    "Save prompt (.txt)",
+    "下載提示詞 (.txt)"
+  ],
+  "draft": [
+    "Blank draft (.json)",
+    "空白草稿 (.json)"
+  ],
+  "after": [
+    "What to send back",
+    "如何交回成果"
+  ],
+  "return": [
+    "Return one JSON to the organiser or place it in contribute/submissions/ in a pull request. Download before closing or reloading. Nothing uploads automatically.",
+    "把一個 JSON 檔交給召集人，或放入 contribute/submissions/ 提出 pull request。關頁或重新載入前請先下載。此頁不會自動提交。"
+  ],
+  "plain": [
+    "Describe one doubt or counterexample. Use at least six characters per answer. No personal information.",
+    "寫下一個疑問或反例，每項至少六個字。請勿提供個人資料。"
+  ],
+  "pin": [
+    "Printed section or precise location",
+    "印本條號或確切位置"
+  ],
+  "issue": [
+    "What could be missing or wrong?",
+    "哪個條件可能遺漏或有誤？"
+  ],
+  "example": [
+    "What example would change the answer?",
+    "甚麼例子會令答案不同？"
+  ],
+  "resolve": [
+    "What evidence or judgment should the reviewer check?",
+    "覆核者應查哪些證據或判例？"
+  ],
+  "export": [
+    "Save my question (.json)",
+    "下載疑問 (.json)"
+  ],
+  "source": [
+    "Read the source",
+    "核對法例原文"
+  ],
+  "up": [
+    "Back to task ↑",
+    "返回選題 ↑"
+  ],
+  "reset": [
+    "Reset",
+    "還原"
+  ],
+  "narrow": [
+    "Use selected passages in the prompt",
+    "把選取的原文放入提示詞"
+  ],
+  "provenance": [
+    "Edition, text hashes and limitations",
+    "版本、文字雜湊值及限制"
+  ],
+  "try": [
+    "Try a worked example",
+    "試試已建模的例子"
+  ],
+  "case": [
+    "A proprietor asks to see a certificate. Assume the relevant person is employed at the undertaking, their certificate is unexpired, and the day, version and other conditions are met. Does this reading trigger a duty to make a register statement?",
+    "東主要求出示證明書。假設有關人士受僱於該工業經營，已獲發有效期未屆滿的有關證明書，日期、適用版本等前提均成立。按這份讀法，有否觸發在紀錄冊作出聲明的責任？"
+  ],
+  "previous": [
+    "Like statement in the same register the day before?",
+    "緊接前一天有否在同一本紀錄冊內作同樣聲明？"
+  ],
+  "unable": [
+    "Unable to comply with the proprietor’s demand?",
+    "是否未能遵從東主的出示要求？"
+  ],
+  "inspect": [
+    "Read the underlying provision",
+    "查看所依據的條文"
+  ],
+  "examplefile": [
+    "Download this worked example",
+    "下載這份示例"
+  ],
+  "caveat": [
+    "Changing a fact runs the local model. Lean checked the saved examples separately. Legal interpretation and findings of fact require human review.",
+    "改動事實會在本機試算。已儲存的示例另由 Lean 核對。法律解讀及事實認定仍須人工覆核。"
+  ],
+  "faq": [
+    "Before you share",
+    "交回前須知"
+  ],
+  "q1": [
+    "Does a suggestion reserve the task?",
+    "隨機選題會鎖定任務嗎？"
+  ],
+  "a1": [
+    "No central queue runs here. Suggestions draw from the paired main sections without a general reader. Check existing examples, specialist studies and any open contributions for overlap. A new interpretation, exception or counterexample may still be useful.",
+    "這裏沒有中央派題系統。系統從未有通用讀法的中英配對主體條文抽選。請先查閱已有示例、專題研究及待處理的建議。即使已有模型，新解讀、例外和反例仍有價值。"
+  ],
+  "q2": [
+    "Why compare both languages?",
+    "為甚麼要對照兩種語文？"
+  ],
+  "a2": [
+    "Check the applicable Hong Kong texts and date. Cap. 1 s. 10B addresses bilingual local ordinances. The Basic Law has its own text decision. Check its Chinese text where meanings differ. Check the authority and language of other instruments individually. Never invent a missing text.",
+    "請按個案日期核對適用文本。本地雙語條例須注意第 1 章第 10B 條。《基本法》有其文本決定，兩種文本的含義有出入時以中文本為準。其他文書須個別查核效力和語文。切勿自行補譯缺少的文本。"
+  ],
+  "q3": [
+    "What makes a good submission?",
+    "怎樣才是有用的提交？"
+  ],
+  "a3": [
+    "Give one rule and its effect. Check both texts, dates, exceptions and related provisions. For a judgment, identify the court, citation, paragraph and holding. Test an alternative reading. Leave assessments such as reasonableness unknown until supported. If you cannot verify a source, submit a question.",
+    "交代規則和效果，核對中英文本、日期、例外及相關條文。引用判例時寫明法院、引註、段落及判案理由。比較另一讀法。合理性等判斷缺乏依據時保留未知。未能核對法源時，先交一個問題。"
+  ],
+  "q4": [
+    "Can I work on more complex law?",
+    "可以處理更複雜的條文嗎？"
+  ],
+  "a4": [
+    "Yes. Choose a parent passage or doc and identify the exact paragraph, table or instrument. Use the JSON format for small readings. For quantifiers, timelines or interacting rules, propose a separate Lean module with source evidence, limits and boundary tests. JOIN.md explains the handoff.",
+    "可以。選上層條文或 doc，再指明段落、表格或文書。小命題可用 JSON 格式。涉及量詞、時間線或多項規則相互作用時，可另寫 Lean 模組，附上法源、限制及邊界測試。交回方式見 JOIN.md。"
+  ],
+  "disclaimer": [
+    "Independent research using a dated snapshot. Not legal advice. Normalised reading copies may lose layout, table relations and images. Check verified copies and applicable changes.",
+    "獨立研究，資料有截點，不構成法律意見。整理後的文字可能遺失排版、表格關係及圖像。請核對經核證文本及適用修訂。"
+  ],
+  "terms": [
+    "Terms of use",
+    "使用條款"
+  ],
+  "go": [
+    "Go",
+    "跳至"
+  ],
+  "paste": [
+    "Paste your AI’s reply to check it",
+    "貼上 AI 回覆，核對並下載"
+  ],
+  "pastehelp": [
+    "This local check covers the selected ID, quotes and test outcomes. Lean and legal review are separate. Paste only a JSON answer for this task.",
+    "此頁會核對所選位置、引文及測試。Lean 與法律覆核須另行處理。請只貼上本題的 JSON 回覆。"
+  ],
+  "replylabel": [
+    "AI reply (.json)",
+    "AI 回覆 (.json)"
+  ],
+  "verify": [
+    "Check this reply",
+    "核對回覆"
+  ],
+  "get": [
+    "Download proposal (.json)",
+    "下載建議 (.json)"
+  ]
+}

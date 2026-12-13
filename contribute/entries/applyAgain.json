@@ -1,0 +1,131 @@
+{
+  "action": "Apply to the Commissioner as soon as reasonably practicable for a replacement relevant certificate in the same terms.",
+  "actor": "Relevant person to whom the relevant certificate was issued",
+  "anchor": "s6BA_9",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "ceased": "The person has ceased to be employed at a relevant industrial undertaking.",
+    "defaced": "The certificate has been defaced.",
+    "destroyed": "The certificate has been destroyed.",
+    "lost": "The certificate has been lost.",
+    "unexpired": "That certificate has not expired at the relevant time under subsection (6)."
+  },
+  "limit": "Assume the identity of the holder and certificate. Timing, statutory declaration requirements and the separate issue decision in (10) remain open.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(9)",
+  "quote": {
+    "en": "unless he has ceased to be employed at a relevant industrial undertaking",
+    "zh": "除非已不再受僱於有關工業經營"
+  },
+  "reason": "Loss, defacement or destruction are alternatives. An unexpired certificate is required and cessation of employment is an express exception.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "applyAgain",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "ceased": false,
+        "defaced": false,
+        "destroyed": false,
+        "lost": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Lost and unexpired.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "ceased": false,
+        "defaced": true,
+        "destroyed": false,
+        "lost": false,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Defaced but not lost.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "ceased": false,
+        "defaced": false,
+        "destroyed": true,
+        "lost": false,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Destroyed but not lost.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "ceased": false,
+        "defaced": false,
+        "destroyed": false,
+        "lost": true,
+        "scope": true,
+        "unexpired": false
+      },
+      "note": "The certificate has expired.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "ceased": false,
+        "defaced": false,
+        "destroyed": false,
+        "lost": false,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "None of the three events.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "ceased": true,
+        "defaced": false,
+        "destroyed": false,
+        "lost": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Employment exception established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "defaced": false,
+        "destroyed": false,
+        "lost": true,
+        "scope": true,
+        "unexpired": true
+      },
+      "note": "Do not assume continued employment.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "ceased",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "unexpired",
+    [
+      "any",
+      "lost",
+      "defaced",
+      "destroyed"
+    ]
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "body_scopes_with_bilingual_date": 62,
+  "body_source_chapters": 56,
+  "body_source_locations": 78,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "groups": {
+    "clause": {
+      "chapters": 47,
+      "routes": {
+        "deemed": 5,
+        "dependency": 9,
+        "earlier": 3,
+        "expiry": 1,
+        "expiry18": 1,
+        "extended": 1,
+        "following": 1,
+        "fromDay": 3,
+        "gazette": 24,
+        "portEnd": 1,
+        "portMidnight": 1,
+        "postponable": 1,
+        "proclamation": 6,
+        "publication": 6,
+        "saving": 3,
+        "specified": 17
+      },
+      "rows": 83
+    },
+    "comparison": {
+      "chapters": 155,
+      "routes": {
+        "after": 55,
+        "before": 218,
+        "fromDay": 75,
+        "through": 2
+      },
+      "rows": 350
+    },
+    "heading": {
+      "chapters": 2277,
+      "routes": {
+        "absent": 50,
+        "bare": 1464,
+        "citation": 756,
+        "mixed": 1,
+        "star": 1,
+        "unpaired": 5
+      },
+      "rows": 2277
+    },
+    "notice": {
+      "chapters": 9,
+      "routes": {
+        "application": 22,
+        "purpose": 3
+      },
+      "rows": 25
+    }
+  },
+  "paired_heading_dates": 2222,
+  "projection_sha256": "df2211561b9f2cf7746f979a4e195925108ecdfbb55540c05a98f24cafcc0b70",
+  "release": "a06088fd2679d2bf48262ac6",
+  "rows": 2735,
+  "scope": "Heading observations, selected source-specific date limbs and local marked comparisons. No assertion of present force or historical applicability."
+}

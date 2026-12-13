@@ -1,0 +1,131 @@
+{
+  "by_route": {
+    "candidate": 17437,
+    "differentForm": 109,
+    "differentList": 121,
+    "differentScope": 21,
+    "reviewAnchor": 13,
+    "reviewForm": 5516,
+    "reviewList": 876,
+    "reviewScope": 2625
+  },
+  "candidates": {
+    "additional_to_norms_operator": 2713,
+    "by_list": {
+      "anyOne": 1440,
+      "every": 846,
+      "single": 15151
+    },
+    "by_operator": {
+      "excludes": 69,
+      "includes": 1565,
+      "includesExcept": 25,
+      "includesOnly": 1,
+      "means": 15345,
+      "meansExcept": 153,
+      "meansPlus": 279
+    },
+    "by_qualifier": {
+      "context": 9591,
+      "plain": 7603,
+      "subjectContext": 243
+    },
+    "by_scope": {
+      "division": 291,
+      "general": 93,
+      "instrument": 12627,
+      "part": 1618,
+      "section": 2555,
+      "subdivision": 52,
+      "subsection": 201
+    },
+    "by_source_type": {
+      "O": 9570,
+      "S": 7867
+    },
+    "chapters": 1445,
+    "hosts": 3621,
+    "listed": 2286,
+    "listed_limbs": 6301,
+    "pairs": 17437
+  },
+  "chapters": 1547,
+  "date": "2026-12-07",
+  "different_scope_hosts": [
+    {
+      "chapter": "123I",
+      "en": "section",
+      "path": "s47A_6",
+      "tc": "instrument"
+    },
+    {
+      "chapter": "32C",
+      "en": "paragraph",
+      "path": "s10_7",
+      "tc": "section"
+    },
+    {
+      "chapter": "369BD",
+      "en": "section",
+      "path": "s4_5",
+      "tc": "ordinanceWord"
+    },
+    {
+      "chapter": "371B",
+      "en": "paragraph",
+      "path": "s10_3",
+      "tc": "section"
+    },
+    {
+      "chapter": "374E",
+      "en": "section",
+      "path": "s62B_1",
+      "tc": "ordinanceWord"
+    },
+    {
+      "chapter": "480",
+      "en": "section",
+      "path": "s56A_2",
+      "tc": "instrument"
+    },
+    {
+      "chapter": "514",
+      "en": "part",
+      "path": "s159_1",
+      "tc": "schedule"
+    },
+    {
+      "chapter": "622",
+      "en": "division",
+      "path": "s625",
+      "tc": "part"
+    },
+    {
+      "chapter": "653",
+      "en": "section",
+      "path": "s53_2",
+      "tc": "instrument"
+    },
+    {
+      "chapter": "6C",
+      "en": "paragraph",
+      "path": "s4_5",
+      "tc": "section"
+    },
+    {
+      "chapter": "84C",
+      "en": "paragraph",
+      "path": "s10_2",
+      "tc": "section"
+    }
+  ],
+  "hosts": 6051,
+  "norms_matched_operator": 16211,
+  "norms_ready_pairs": 21537,
+  "norms_sha256": "9ac2718dc5c55d5718c548c6d4c1fe60319e737c3e9e92bb644007f14d5d17a3",
+  "pairs": 26718,
+  "projection_sha256": "3d0e512bec937ca75f583073998986f224231c6f067648d14f824b8418a687c1",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "unconditional_membership_decisions": 0
+}

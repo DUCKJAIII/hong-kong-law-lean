@@ -1,0 +1,52 @@
+{
+  "across_chapters": 17,
+  "by_amendment": {
+    "1993/89/27": 18,
+    "2004/28/31": 1,
+    "2008/5/3": 7
+  },
+  "by_kind": {
+    "reenacted": 18,
+    "renumbered": 8
+  },
+  "controls_outside_move_count": {
+    "1/s81": "1993 committee text includes 221/s101B, now marked repealed by 1996/49/4",
+    "1/s92": "Repealed by 1993/89/26, 221/s101J added by 1993/89/33",
+    "1117/s2": "Board definition cites s5_1. No subsection (1) at s18",
+    "290/s20J_2_a": "Convention Article 25",
+    "599/s17": "Extra TC cue covers Cap. 141A and Cap. 599B, not a section move"
+  },
+  "cue_hits": {
+    "en": 34,
+    "zh-Hant": 35
+  },
+  "date": "2026-12-07",
+  "distinct_moves": 26,
+  "former_operational_addition": {
+    "1995/88/2": 9,
+    "2004/28/32": 1,
+    "2008/5/8": 7
+  },
+  "former_status": {
+    "absent": 1,
+    "operational": 17,
+    "repealed": 8
+  },
+  "hosts_by_chapter": {
+    "1": 1,
+    "1117": 14,
+    "2": 6,
+    "221": 9,
+    "23": 1,
+    "290": 2,
+    "8": 1
+  },
+  "operational_editorial_notes_screened": {
+    "en": 1470,
+    "zh-Hant": 1702
+  },
+  "paired_section_notes": 34,
+  "projection_sha256": "eff63f2726edea8d37203558719339c61b5a2451ccbca2370476e463bdc0a0f2",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data."
+}

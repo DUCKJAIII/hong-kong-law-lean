@@ -1,0 +1,331 @@
+[
+  {
+    "id": "carry",
+    "chapter": "59",
+    "anchor": "s6BA_7",
+    "pin": "6BA(7)(a)",
+    "title": "Carrying at work",
+    "tc": "工作時攜帶證明書",
+    "refs": [
+      "s6BA_1",
+      "s6BA_17",
+      "notice"
+    ],
+    "focus": "Carry the certificate or an equivalent document. Check which purpose the definition covers.",
+    "focusTC": "區分攜帶證明書與同等文件，查明認可的用途。",
+    "worked": true
+  },
+  {
+    "id": "employerDemand",
+    "chapter": "59",
+    "anchor": "s6BA_7",
+    "pin": "6BA(7)(b)(i)",
+    "title": "Demand by a proprietor or agent",
+    "tc": "東主或代理人要求出示",
+    "refs": [
+      "s6BA_1",
+      "notice"
+    ],
+    "focus": "Test authority for this purpose and the paragraph (c) route.",
+    "focusTC": "核對代理人的授權範圍及第 (c) 段的安排。",
+    "worked": true
+  },
+  {
+    "id": "officerDemand",
+    "chapter": "59",
+    "anchor": "s6BA_7",
+    "pin": "6BA(7)(b)(ii)",
+    "title": "Demand by an occupational safety officer",
+    "tc": "職業安全主任要求出示",
+    "refs": [
+      "s6BA_1",
+      "notice"
+    ],
+    "focus": "Keep paragraph (d) separate from the proprietor route.",
+    "focusTC": "分開處理第 (d) 段及東主提出的要求。",
+    "worked": true
+  },
+  {
+    "id": "statement",
+    "chapter": "59",
+    "anchor": "s6BA_7",
+    "pin": "6BA(7)(c)",
+    "title": "A statement in the same register",
+    "tc": "在同一紀錄冊內作聲明",
+    "refs": [
+      "s6BA_1",
+      "s6BA_8",
+      "notice"
+    ],
+    "focus": "Vary the register, day and ability to produce.",
+    "focusTC": "改變紀錄冊、日期及能否即時出示的事實。",
+    "worked": true
+  },
+  {
+    "id": "laterProduction",
+    "chapter": "59",
+    "anchor": "s6BA_7",
+    "pin": "6BA(7)(d)",
+    "title": "Where and when to produce later",
+    "tc": "其後出示的地點及限期",
+    "refs": [
+      "s6BA_1",
+      "s6BA_15",
+      "notice"
+    ],
+    "focus": "Test who specified both terms and whether both are reasonable.",
+    "focusTC": "核對指明地點及限期的人，並分別考慮兩者是否合理。",
+    "worked": true
+  },
+  {
+    "id": "applyAgain",
+    "chapter": "59",
+    "anchor": "s6BA_9",
+    "pin": "6BA(9)",
+    "title": "Apply for a replacement",
+    "tc": "申請補發證明書",
+    "refs": [
+      "s6BA_1",
+      "s6BA_10",
+      "s6BA_11"
+    ],
+    "focus": "Test the exception for cessation of employment.",
+    "focusTC": "測試已不再受僱的例外情況。",
+    "worked": true
+  },
+  {
+    "id": "recognition",
+    "chapter": "59",
+    "anchor": "s6BA_2",
+    "pin": "6BA(2)",
+    "title": "Who can recognise a course?",
+    "tc": "誰可承認課程？",
+    "refs": [
+      "s6BA_1",
+      "sch4"
+    ],
+    "focus": "Match both columns and the attendance certificate. Distinguish power from its exercise.",
+    "focusTC": "對照附表兩欄及修讀證明，區分權力和行使權力。",
+    "worked": false
+  },
+  {
+    "id": "earlier",
+    "chapter": "59",
+    "anchor": "s6BA_3",
+    "pin": "6BA(3)",
+    "title": "Earlier attendance",
+    "tc": "較早修讀的課程",
+    "refs": [
+      "s6BA_1",
+      "s6BA_2"
+    ],
+    "focus": "Test later recognition, an overriding notice and a notice with unknown terms.",
+    "focusTC": "測試其後獲承認、公告另有訂定及公告內容不明。",
+    "worked": false
+  },
+  {
+    "id": "equivalent",
+    "chapter": "59",
+    "anchor": "s6BA_4",
+    "pin": "6BA(4)(i)",
+    "title": "Equivalent training",
+    "tc": "相等訓練",
+    "refs": [
+      "s6BA_1",
+      "s6BA_2"
+    ],
+    "focus": "Separate satisfaction about equivalence and standard. May the certificate be issued?",
+    "focusTC": "分開處理處長對訓練相等及所達標準的信納。可否發證？",
+    "worked": false
+  },
+  {
+    "id": "effect",
+    "chapter": "59",
+    "anchor": "s6BA_4",
+    "pin": "6BA(4)(ii)",
+    "title": "Effect after issue",
+    "tc": "發證後的效力",
+    "refs": [
+      "s6BA_1",
+      "s6BA_2"
+    ],
+    "focus": "Test actual issue under (i). Eligibility alone is a useful counterexample.",
+    "focusTC": "測試是否實際按第 (i) 節發證。只符合資格可作為反例。",
+    "worked": false
+  },
+  {
+    "id": "hiring",
+    "chapter": "59",
+    "anchor": "s6BA_5",
+    "pin": "6BA(5)(a)",
+    "title": "New employment",
+    "tc": "新聘用",
+    "refs": [
+      "s6BA_1",
+      "s6BA_6",
+      "s6BA_17",
+      "notice",
+      "s6BA_19"
+    ],
+    "focus": "Limit this to new hiring. Consider missing, expired and unknown certificates.",
+    "focusTC": "限於新聘用，分開未發證、已屆滿及狀況不明。",
+    "worked": false
+  },
+  {
+    "id": "transition",
+    "chapter": "59",
+    "anchor": "s6BA_5",
+    "pin": "6BA(5)(b)(i)",
+    "title": "Immediately before the appointed day",
+    "tc": "緊接指定日期前的情況",
+    "refs": [
+      "s6BA_1",
+      "s6BA_17",
+      "notice",
+      "s6BA_19"
+    ],
+    "focus": "Test the time origin and issue before expiry. Record the calendar convention separately.",
+    "focusTC": "核對起算點及屆滿前有否發證，另列曆法假設。",
+    "worked": false
+  },
+  {
+    "id": "expiry",
+    "chapter": "59",
+    "anchor": "s6BA_6",
+    "pin": "6BA(6)(b)",
+    "title": "No expiry day specified",
+    "tc": "沒有指明屆滿日期",
+    "refs": [
+      "s6BA_1"
+    ],
+    "focus": "Distinguish an absent day from a day the reviewer has not checked.",
+    "focusTC": "分清證明書沒有指明日期和核對者尚未查明。",
+    "worked": false
+  },
+  {
+    "id": "register",
+    "chapter": "59",
+    "anchor": "s6BA_8",
+    "pin": "6BA(8)(a)",
+    "title": "Establish and maintain a register",
+    "tc": "設立及備存紀錄冊",
+    "refs": [
+      "s6BA_1",
+      "s6BA_7",
+      "s6BA_17",
+      "notice"
+    ],
+    "focus": "Identify the proprietor, start day, prescribed form and purpose. Vary the day.",
+    "focusTC": "核對東主、起算日、指明形式和用途，改變日期作測試。",
+    "worked": false
+  },
+  {
+    "id": "removal",
+    "chapter": "59",
+    "anchor": "s6BA_8",
+    "pin": "6BA(8)(b)",
+    "title": "Before eighteen months expire",
+    "tc": "十八個月屆滿前",
+    "refs": [
+      "s6BA_1",
+      "s6BA_7",
+      "s6BA_17",
+      "notice"
+    ],
+    "focus": "Test causing or permitting removal. Avoid converting months to a fixed count of days.",
+    "focusTC": "分開安排及准許刪除，不要把月份換算為固定日數。",
+    "worked": false
+  },
+  {
+    "id": "replace",
+    "chapter": "59",
+    "anchor": "s6BA_10",
+    "pin": "6BA(10)",
+    "title": "A duty to replace",
+    "tc": "補發證明書的責任",
+    "refs": [
+      "s6BA_1",
+      "s6BA_9",
+      "s6BA_11"
+    ],
+    "focus": "Test an application with no finding yet and one with the Commissioner's satisfaction.",
+    "focusTC": "比較已提出申請但處長尚未信納及已信納的情況。",
+    "worked": false
+  },
+  {
+    "id": "sameEffect",
+    "chapter": "59",
+    "anchor": "s6BA_11",
+    "pin": "6BA(11)",
+    "title": "Effect of the replacement",
+    "tc": "補發證明書的效力",
+    "refs": [
+      "s6BA_1",
+      "s6BA_9",
+      "s6BA_10"
+    ],
+    "focus": "Does the replacement follow a subsection (9) application? Do not infer a new expiry date.",
+    "focusTC": "核對是否應第 (9) 款的申請補發，不推斷新屆滿日期。",
+    "worked": false
+  },
+  {
+    "id": "defence",
+    "chapter": "59",
+    "anchor": "s6BA_13",
+    "pin": "6BA(13)",
+    "title": "Belief and reasonableness",
+    "tc": "相信及合理性",
+    "refs": [
+      "s6BA_5",
+      "s6BA_12"
+    ],
+    "focus": "Compare what the proprietor believed with whether that belief was reasonable. Leave findings of fact open.",
+    "focusTC": "分開東主實際相信及有否合理理由，保留事實認定。",
+    "worked": false
+  },
+  {
+    "id": "excuse",
+    "chapter": "59",
+    "anchor": "s6BA_15",
+    "pin": "6BA(15)",
+    "title": "Reasonable excuse",
+    "tc": "合理辯解",
+    "refs": [
+      "s6BA_7",
+      "notice"
+    ],
+    "focus": "Model a precondition only. Treat breach and reasonable excuse as separate inputs.",
+    "focusTC": "只處理一個前提，把違反規定和合理辯解列為不同輸入。",
+    "worked": false
+  },
+  {
+    "id": "noticeType",
+    "chapter": "59",
+    "anchor": "s6BA_18",
+    "pin": "6BA(18)",
+    "title": "Which notice?",
+    "tc": "哪份公告？",
+    "refs": [
+      "s6BA_2",
+      "s6BA_17",
+      "notice"
+    ],
+    "focus": "Compare a notice under (17) with a notice under (2). Limit the conclusion to this subsection.",
+    "focusTC": "對照第 (17) 及 (2) 款的公告，結論只限本款。",
+    "worked": false
+  },
+  {
+    "id": "termination",
+    "chapter": "59",
+    "anchor": "s6BA_19",
+    "pin": "6BA(19)",
+    "title": "A limit on termination",
+    "tc": "終止合約的限制",
+    "refs": [
+      "s6BA_5"
+    ],
+    "focus": "Preserve the reference to Cap. 57 s. 2(1). State exactly what (5)(b) alone can establish.",
+    "focusTC": "保留第57章第2(1)條的引用，說明僅憑第 (5)(b) 款可推論甚麼。",
+    "worked": false
+  }
+]

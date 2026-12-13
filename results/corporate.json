@@ -1,0 +1,53 @@
+{
+  "alternative_lists": 16,
+  "by_level": {
+    "3": 24,
+    "4": 16,
+    "5": 9,
+    "6": 3
+  },
+  "by_voice": {
+    "active": 42,
+    "passive": 10
+  },
+  "candidate_keys": 200,
+  "candidate_subsections": {
+    "en": 199,
+    "zh-Hant": 199
+  },
+  "chapter": "622",
+  "clauses": 52,
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "daily_limb": 31,
+  "daily_rates_hkd": {
+    "1000": 8,
+    "2000": 2,
+    "300": 9,
+    "700": 12
+  },
+  "distinct_anchors_per_language_including_s3": 174,
+  "limits": "No assessment of the underlying breach, exceptions outside the screen, guilt or sentence.",
+  "links": 69,
+  "release": "a06088fd2679d2bf48262ac6",
+  "scope": "Cap. 622 only. Direct main-section subsections with a responsible-person mention.",
+  "screen_results_en_tc": {
+    "absent/structure": 1,
+    "match/match": 52,
+    "match/qualification": 5,
+    "qualification/absent": 1,
+    "qualification/match": 9,
+    "qualification/qualification": 37,
+    "structure/qualification": 1,
+    "structure/structure": 39,
+    "wording/wording": 55
+  },
+  "sections": 48,
+  "tsv_sha256": "1904fd83d899ac4f495d836815d579337a8dfb9a6c5aeda22a2f5699177e3d1c",
+  "unit": "Paired consequence clauses. Evaluate each alternative and each party separately.",
+  "version": "2026-11-16",
+  "withheld_keys": 148,
+  "xml_sha256": {
+    "en": "2790cf666796a6a58068462526fd529aae75572dbee4161b72a2d3878b9e06cd",
+    "zh-Hant": "aed2825d53dbb3e869da520c8ae692a9b0b29e2c890bbe57962c1c00d4adabc5"
+  }
+}

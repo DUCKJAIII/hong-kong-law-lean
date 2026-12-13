@@ -37,6 +37,19 @@ Assume an already qualified private company, valid passage of a special resoluti
 
 This models an initial date for Parts 9, 10 and 12. Treat the transitional cases in ss.5(3)–(4), cessation in s.5(5) and qualification under ss.5(6)–(7) separately. The day numbers are hypothetical ordered dates.
 
+## Case law
+
+Hong Kong retains common law alongside legislation under [Basic Law Article 8](https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html). Check authority for the specific proposition.
+
+| Question | Evidence to record |
+| --- | --- |
+| Which reading applies? | For local ordinances check [Cap. 1 ss. 10B and 19](https://www.elegislation.gov.hk/hk/cap1), context, purpose and both authentic texts where applicable. Use [Article 158](https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html) separately for the Basic Law. |
+| Does a judgment control? | Court, citation, date, paragraph, majority reasoning necessary for the result, material facts and later treatment. The applicable ratio of a superior court binds lower courts. Incidental remarks may persuade. [DoJ on precedent](https://www.doj.gov.hk/en/publications/pdf/basiclaw/basic5-5.pdf#page=2) |
+| Can an interpretation address a defect? | Identify the legal basis. Ordinary construction must stay within what the words can bear in context. A constitutional remedy needs separate justification. See [*HKSAR v Lam Kwong Wai*, [63], [71]–[78]](https://www.doj.gov.hk/en/publications/pdf/basiclaw/basic13_2.pdf#page=3). |
+| Does an earlier order cover this person? | Check the parties, order and finality. Try the [Article 158 model](CHARTER-ECONOMY.md#article-158). Similar facts alone do not confer the benefit of another person's order. |
+
+If a judgment call is unresolved, keep it unknown or compare readings. For example, [Cap. 59 s. 6BA(7)(d)](COMMUNITY.md) takes the reasonableness of a specified place and period as separate inputs. A successful run cannot supply either assessment.
+
 ## Suggested issue record
 
 ```text
@@ -47,14 +60,13 @@ Literal target as printed, with any date qualification
 How the parser segmented the sentence
 What the other language says
 Enactment history, savings and corresponding provision candidates
-Relevant interpretation or judgment, date and exact passage
+Court, citation, date, paragraph and proposition relied on
+Material facts, applicable version, later treatment and unresolved authority
 Legal proposition in dispute and the proposed reading
 Fact that would change the result
 Facts still unknown
 Minimal reproduction and expected output
 ```
-
-For a judgment, distinguish a holding needed for the decision, a party’s submission, background facts and other reasoning. A case referring to a previous judgment can explain a rule’s authority without proving the rule’s moral or constitutional justification. The project does not infer legitimacy, validity or invalidity from patterns in a citation graph.
 
 ## 中文覆核要點
 
@@ -62,5 +74,5 @@ For a judgment, distinguish a holding needed for the decision, a party’s submi
 2. **分開法律事件和查閱日期。** 舊例可能因申請已提出、通知已發出，或申請在生效前仍待決而繼續適用。須核對各項保留或過渡安排的實際條件。
 3. **分開引用功能。** 條文可以引入條件、法律效果、例外、程序、釋義或適用範圍。先閱讀兩種文本，再以香港適用的權威支持所選讀法。
 4. **分開事實與假設。** 「未查明」與「已證實不成立」有別。僱傭關係、帳目、決議、通知及交付日期均須有相應事實基礎。
-5. **分開互引與推理。** 兩款互相提述，不等於循環論證。判詞中引用先例，也要查明是支持哪一個命題。這個專案沒有分析所有判詞的論證，更不會從引用結構推斷憲制正當性。
+5. **核對判例。** 記下法院、案號、日期、段落、裁決所需的判案理由、關鍵事實及其後發展。分清判令、附帶意見和當事人陳詞。參閱[先例原則](https://www.doj.gov.hk/tc/legal_dispute/litigation.html)及[釋法與違憲補救的界限](https://www.doj.gov.hk/tc/publications/pdf/basiclaw/cbasic13_2.pdf#page=3)。
 6. **列明反例。** 提供一組只改變一個關鍵事實就會改變結果的例子。若結論取決於尚未確立的法律解釋，應把該前提寫明。

@@ -1,0 +1,100 @@
+{
+  "action": "The attendance count meets the constitutional lower bound for quorum.",
+  "actor": "Legislative Council meeting",
+  "anchor": "BL75",
+  "chapter": "A101",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {},
+  "limit": "A repeatable test of an existing reading. It does not resolve who counts, committee rules, a higher procedural requirement or validity of an act.",
+  "mode": "status",
+  "numbers": {
+    "members": "All members for the same meeting.",
+    "present": "Members present at that meeting."
+  },
+  "pinpoint": "Article 75, first sentence",
+  "quote": {
+    "en": "not less than one half of all its members",
+    "zh": "不少於全體議員的二分之一"
+  },
+  "reason": "The inclusive language uses all members as the denominator. Count attendance at the same meeting and time.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "60346cfb03e86c9887dcdc182e6f6d8050b5b4935298bacf53d8e72f97bd81be",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "scope": true
+      },
+      "note": "Inclusive lower bound.",
+      "numbers": {
+        "members": 90,
+        "present": 45
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true
+      },
+      "note": "One below.",
+      "numbers": {
+        "members": 90,
+        "present": 44
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "Denominator missing.",
+      "numbers": {
+        "present": 45
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "scope": true
+      },
+      "note": "Odd total rounded by integer comparison.",
+      "numbers": {
+        "members": 91,
+        "present": 46
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "Inconsistent counts.",
+      "numbers": {
+        "members": 90,
+        "present": 91
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "No positive denominator.",
+      "numbers": {
+        "members": 0,
+        "present": 0
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "1997-07-01",
+  "when": [
+    "share",
+    "present",
+    "members",
+    1,
+    2
+  ]
+}

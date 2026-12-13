@@ -1,0 +1,309 @@
+{
+  "cases": [
+    {
+      "address": "s68_5",
+      "chapter": "10",
+      "evidence": {
+        "en": {
+          "body_sha256": "9c101638000d6a221a014b6f8e15f9e5ab6456756474f55bd11976abc2f153f6",
+          "context_sha256": {},
+          "edition": 3,
+          "position": 615,
+          "raw": [
+            "duty",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "pursuant to this section",
+            "shall bind",
+            "consent is not hereby made requisite"
+          ],
+          "xml_sha256": "1afbcb28ce3168bf56f4a130d4af4d019a07e8d56a15c0f57510a599566994a7"
+        },
+        "zh-Hant": {
+          "body_sha256": "59644810b25d34e8c8ae1ddd0ef069f7772a729c2910c01b53aeb048511b28b2",
+          "context_sha256": {},
+          "edition": 4,
+          "position": 617,
+          "raw": [
+            "duty",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "依據本條例",
+            "本條無規定須",
+            "同意",
+            "具約束力"
+          ],
+          "xml_sha256": "29021e2fda0bd784bc4e48f2ff34bf1a4fe6912f50492e760c842b15898959da"
+        }
+      },
+      "issue": "different_predicates",
+      "paired": [
+        "-",
+        "0",
+        "-"
+      ],
+      "version": "2025-12-18"
+    },
+    {
+      "address": "s13K_7",
+      "chapter": "106",
+      "evidence": {
+        "en": {
+          "body_sha256": "a074637b7ffef86b7d8e2360c877ffc5b8ea5c90b445d221fd56ab41ecfdc5f3",
+          "context_sha256": {},
+          "edition": 171,
+          "position": 508,
+          "raw": [
+            "ban",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "resolution",
+            "shall not be invalid",
+            "by reason only"
+          ],
+          "xml_sha256": "977a8a782d84cc334cfb6036b657237a37fe1127c8354141774ad02b903b8cf3"
+        },
+        "zh-Hant": {
+          "body_sha256": "e923b35765238ca36f24b87083141124246e20870ab378946dd91677cc02fc2e",
+          "context_sha256": {},
+          "edition": 172,
+          "position": 509,
+          "raw": [
+            "ban",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "決議",
+            "不得僅因",
+            "無效"
+          ],
+          "xml_sha256": "9af1f7f997c520a813da8d8fd5131aa1dca7a1035cdc06f12fd9e1021cb0eb76"
+        }
+      },
+      "issue": "validity_saving",
+      "paired": [
+        "-",
+        "0",
+        "-"
+      ],
+      "version": "2024-10-01"
+    },
+    {
+      "address": "s24_6",
+      "chapter": "109B",
+      "evidence": {
+        "en": {
+          "body_sha256": "47dd4af63b2469b9fbbaa6895ecd05636479627aaa777450d47f633ce575e5f9",
+          "context_sha256": {
+            "s24_2": "4cf89a70d3a15ca712b9f1c2fbe9f6342a1c660748315f2dfa7996f14973b1ff",
+            "s24_3": "0a52903dc21beba9a9af00bf431c06f6da8915f1fa4a26cea2c8c6e740d74bd6",
+            "s24_4": "be8ba71455644cab8cb97c36b4efb7eb8d69dc43357d192c8e831e92371255b4"
+          },
+          "edition": 347,
+          "position": 107,
+          "raw": [
+            "power",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "days that may be authorized",
+            "a fraction of a day",
+            "a full day"
+          ],
+          "xml_sha256": "4defd65ee462a1e2853810ed7ef250f65709daf5a7dc4b642c159d965100183f"
+        },
+        "zh-Hant": {
+          "body_sha256": "f89619222874bfd44f4faf39a5fe47442ffa1b15c507abca46677e1d3efe7cb2",
+          "context_sha256": {
+            "s24_2": "1b1bafe999d6f91d961dad968e4ce996ced9393d729a6a3b024dda56117811dd",
+            "s24_3": "d9b6719df8ce1f9fcbacedd1fd6f966470b8d0a4c66df2d5c11b4d823d7ab54c",
+            "s24_4": "fa6c3cd7b2c76d9083cfe9c06343f6adbf98176d1b5475263f640adb55f6bc60"
+          },
+          "edition": 348,
+          "position": 107,
+          "raw": [
+            "power",
+            "0",
+            "-"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "可獲授權",
+            "不足1日",
+            "作1日計算"
+          ],
+          "xml_sha256": "3d37c4d748b4e456f129b951e6f7e36948a2b74056dd4c26fdb7aed9d41b57fa"
+        }
+      },
+      "issue": "incidental_authorization",
+      "paired": [
+        "-",
+        "0",
+        "-"
+      ],
+      "version": "2022-07-01"
+    },
+    {
+      "address": "s37",
+      "chapter": "225",
+      "evidence": {
+        "en": {
+          "body_sha256": "dcfd11eb0b367fe47ae1230b7e0b3adcee8b38b36ad5204d40ab7859e89a77da",
+          "context_sha256": {},
+          "edition": 1923,
+          "position": 126,
+          "raw": [
+            "-",
+            "0",
+            "lt16"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "above the age of 10",
+            "under the age of 16",
+            "16 years or upwards"
+          ],
+          "xml_sha256": "11ee9869c219574f6817603470d0ddc018f7741ffb3f972085ce2c33e9694866"
+        },
+        "zh-Hant": {
+          "body_sha256": "49a5d2a8e6daea417d0a28c3cf8d7585f10638ea2a76f8c133578cc93a95045e",
+          "context_sha256": {},
+          "edition": 1924,
+          "position": 126,
+          "raw": [
+            "-",
+            "0",
+            "lt16"
+          ],
+          "screened": [
+            "-",
+            "0",
+            "-"
+          ],
+          "signals": [
+            "10歲以上",
+            "未滿16歲",
+            "16歲或以上"
+          ],
+          "xml_sha256": "7b0b0b53b2c984824ef8c0f683106de3358bcda43da68f5b4d43ee3524a0f3e4"
+        }
+      },
+      "issue": "multiple_age_branches",
+      "paired": [
+        "-",
+        "0",
+        "-"
+      ],
+      "version": "2021-08-26"
+    },
+    {
+      "address": "s37ZS_1",
+      "chapter": "115",
+      "evidence": {
+        "en": {
+          "body_sha256": "43432d065f91b0dc2b5fb0dc56ce74e31df5d86c7ead31f301018231ca5b315e",
+          "context_sha256": {
+            "s37ZT_1": "cdc7b589afe4c4fa62bd93b1296602341cfa4a26979424abef751b1bd26b152c",
+            "s37ZT_3": "ba53c18907c9f56bb22a87580cd5a9ebd2d96d81e270f1ee7b09c277166b9732"
+          },
+          "edition": 777,
+          "position": 1273,
+          "raw": [
+            "duty",
+            "14",
+            "-"
+          ],
+          "screened": [
+            "duty",
+            "14",
+            "-"
+          ],
+          "signals": [
+            "must file",
+            "within 14 days after",
+            "unless late filing",
+            "37ZT(3)"
+          ],
+          "xml_sha256": "6190ff28d99913d55c371164437bec2b7ad776bfb999a57d6d452433fa57eb5f"
+        },
+        "zh-Hant": {
+          "body_sha256": "89f193afac6ab5e27136ccaeaf577c32977828efdf0c622d6b4842eb834e19e2",
+          "context_sha256": {
+            "s37ZT_1": "616a060a564a8d80396b847247ba90614b357ff0b2d04396e78c3d4277c5b843",
+            "s37ZT_3": "83e0c8a4bb1b6cfde32fa0e40fad2582b40485890fa1b3fd87d6326b8d763a5f"
+          },
+          "edition": 778,
+          "position": 1278,
+          "raw": [
+            "duty",
+            "14",
+            "-"
+          ],
+          "screened": [
+            "duty",
+            "14",
+            "-"
+          ],
+          "signals": [
+            "須在",
+            "後的14日內",
+            "但如",
+            "第37ZT(3)條",
+            "則屬例外"
+          ],
+          "xml_sha256": "a89421ab3758c1b8f4b962cb11def3f1744ca27967782a63e48bbf7d5ed596a5"
+        }
+      },
+      "issue": "exception_outside_operator",
+      "paired": [
+        "duty",
+        "14",
+        "-"
+      ],
+      "version": "2025-08-24"
+    }
+  ],
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "release": "a06088fd2679d2bf48262ac6"
+}

@@ -731,6 +731,279 @@
     "xml_bytes": 521542271,
     "xml_verified": 6348
   },
+  "substantive_models": {
+    "reader": {
+      "total": 1078,
+      "inventories": {
+        "AnnexI": {
+          "addresses": 12,
+          "readings": 51,
+          "with_inputs": 42,
+          "without_inputs": 9
+        },
+        "AnnexII": {
+          "addresses": 9,
+          "readings": 39,
+          "with_inputs": 32,
+          "without_inputs": 7
+        },
+        "AnnexIII": {
+          "addresses": 15,
+          "readings": 43,
+          "with_inputs": 43,
+          "without_inputs": 0
+        },
+        "BL": {
+          "addresses": 160,
+          "readings": 512,
+          "with_inputs": 375,
+          "without_inputs": 137
+        },
+        "BOR": {
+          "addresses": 23,
+          "readings": 110,
+          "with_inputs": 110,
+          "without_inputs": 0
+        },
+        "Cap1": {
+          "addresses": 95,
+          "readings": 270,
+          "with_inputs": 268,
+          "without_inputs": 2
+        },
+        "Cap383": {
+          "addresses": 14,
+          "readings": 37,
+          "with_inputs": 28,
+          "without_inputs": 9
+        },
+        "Cap622": {
+          "addresses": 4,
+          "readings": 16,
+          "with_inputs": 16,
+          "without_inputs": 0
+        }
+      },
+      "basic_law_with_annexes": 645,
+      "synthetic_trials": 12896
+    },
+    "paired_main_sections": {
+      "paired_main": 48550,
+      "paired_with_reader": 112,
+      "paired_without_reader": 48438,
+      "caution_sections": 127
+    },
+    "textual_patterns": {
+      "positions": 1134167,
+      "routes": {
+        "caution": 246,
+        "container": 73385,
+        "context": 281664,
+        "duplicate": 51,
+        "fragment": 437900,
+        "held": 125661,
+        "ready": 215260
+      },
+      "matched": {
+        "ages": 94,
+        "ban": 3071,
+        "court_short": 149,
+        "definitions": 16211,
+        "duty": 16083,
+        "excludes": 115,
+        "fiction": 775,
+        "forms": 50445,
+        "ge": 49,
+        "includes": 1761,
+        "lt": 45,
+        "means": 14335,
+        "offence": 543,
+        "ordinary_short": 33,
+        "paired": 106345,
+        "periods": 786,
+        "power": 13644,
+        "right": 118,
+        "unions": 50764
+      }
+    },
+    "local_scope": {
+      "pairs": 33508,
+      "review_rows": 41,
+      "contrast": 36
+    },
+    "enabling_provisions": {
+      "subsidiary_entries": 2272,
+      "routes": {
+        "aligned": 794,
+        "linkConflict": 1,
+        "noCaption": 469,
+        "reviewAuthority": 1,
+        "reviewCaption": 146,
+        "reviewLink": 3,
+        "reviewSource": 706,
+        "reviewTarget": 152
+      },
+      "generic_mentions": 1368,
+      "offered": 810,
+      "offered_path_checks": {
+        "byBoth": 791,
+        "byPrint": 19
+      }
+    },
+    "authority_link_trial": {
+      "before": "/hk/cap171/s4A",
+      "chapter": "171B",
+      "corroboration": "171A/s4A_2",
+      "languages": [
+        "en",
+        "zh-Hant"
+      ],
+      "original_target_exists": true,
+      "proposed": "/hk/cap171A/s4A",
+      "role": "empoweringSection",
+      "text_sha256": {
+        "en": "eaff23338d956a253f476fb04edc185376281999931bbacef10b1aa13e7f5a45",
+        "zh-Hant": "3e8f41a3588e5822a482137682a432dac5a3b851c23a8e54c8847ae512082c2e"
+      },
+      "version": "2013-04-25"
+    },
+    "numbered_reference_scope": {
+      "groups": 22639,
+      "by_relation": {
+        "differentProvision": 22580,
+        "identicalKey": 2,
+        "sameProvision": 57
+      },
+      "by_path": {
+        "exact": 20293,
+        "printedAlternative": 153,
+        "statusHold": 936,
+        "unverified": 1257
+      },
+      "unconditional_resolutions": 0
+    },
+    "movements": {
+      "paired_section_notes": 34,
+      "distinct_moves": 26,
+      "former_status": {
+        "absent": 1,
+        "operational": 17,
+        "repealed": 8
+      }
+    },
+    "list_models": {
+      "paired_lists": 585,
+      "paired_items": 1475,
+      "frames": {
+        "applicability": 121,
+        "checklist": 394,
+        "elements": 59,
+        "refusal": 11
+      },
+      "links": {
+        "all": 510,
+        "any": 75
+      }
+    },
+    "definition_scope": {
+      "pairs": 26718,
+      "chapters": 1547,
+      "candidates": {
+        "additional_to_norms_operator": 2713,
+        "by_list": {
+          "anyOne": 1440,
+          "every": 846,
+          "single": 15151
+        },
+        "by_operator": {
+          "excludes": 69,
+          "includes": 1565,
+          "includesExcept": 25,
+          "includesOnly": 1,
+          "means": 15345,
+          "meansExcept": 153,
+          "meansPlus": 279
+        },
+        "by_qualifier": {
+          "context": 9591,
+          "plain": 7603,
+          "subjectContext": 243
+        },
+        "by_scope": {
+          "division": 291,
+          "general": 93,
+          "instrument": 12627,
+          "part": 1618,
+          "section": 2555,
+          "subdivision": 52,
+          "subsection": 201
+        },
+        "by_source_type": {
+          "O": 9570,
+          "S": 7867
+        },
+        "chapters": 1445,
+        "hosts": 3621,
+        "listed": 2286,
+        "listed_limbs": 6301,
+        "pairs": 17437
+      },
+      "unconditional_membership_decisions": 0
+    },
+    "appointments": {
+      "chapters": 88,
+      "paired_blocks": 116,
+      "source_mandates": {
+        "authority": 65,
+        "duty": 51
+      }
+    },
+    "time_periods": {
+      "paired_blocks": 2785,
+      "chapters": 585,
+      "sections": 2122,
+      "routes": {
+        "after": 2397,
+        "ordinal": 5,
+        "review": 13,
+        "startReview": 370
+      },
+      "profiles": {
+        "ordinary": 2625,
+        "saturday": 6,
+        "unresolved": 75,
+        "weather": 36,
+        "weatherSaturday": 43
+      },
+      "unconditional_deadlines": 0
+    },
+    "corporate_breach": {
+      "clauses": 52,
+      "sections": 48,
+      "links": 69,
+      "daily_limb": 31,
+      "withheld_keys": 148
+    },
+    "day_rules": {
+      "heading_pairs": 2222,
+      "scopes": {
+        "clause": 83,
+        "comparison": 350,
+        "heading": 2277,
+        "notice": 25
+      }
+    },
+    "date_comparison": {
+      "sites": 3464,
+      "tokens": {
+        "en": 4447,
+        "zh-Hant": 4447
+      },
+      "reciprocal_changes": 7,
+      "selected_legal_date": false
+    },
+    "legal_completeness": null
+  },
   "hierarchy": {
     "nodes": 1134167,
     "scope": {

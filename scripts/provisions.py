@@ -50,7 +50,8 @@ def initial(row):
             row["status_code"] == "1" and row["pencil_marked"] == "false" else "checkEdition")
 
 
-def project(root, row, serial):
+def walk(root, row, serial):
+    """Yield each retained XML element and its row using one shared traversal."""
     mains = root.findall("{*}main")
     if len(mains) != 1:
         raise ValueError(f"Expected one main body in edition {serial}")
@@ -67,10 +68,15 @@ def project(root, row, serial):
                 raise ValueError(f"Unexpected status or kind {kind} {status} in {serial}")
             number += 1
             scope = step(scope, status)
-            yield (str(serial), str(number), str(parent), kind,
-                   urllib.parse.quote(key, safe="._-"), status, scope)
+            yield node, (str(serial), str(number), str(parent), kind,
+                         urllib.parse.quote(key, safe="._-"), status, scope)
             parent = number
         todo.extend((c, parent, scope) for c in reversed(node))
+
+
+def project(root, row, serial):
+    for _, item in walk(root, row, serial):
+        yield item
 
 
 def extract(directory, output):

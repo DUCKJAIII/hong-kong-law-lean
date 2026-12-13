@@ -23,6 +23,29 @@ fi
 "$python_bin" scripts/addresses.py --check
 "$python_bin" scripts/release.py --check
 "$python_bin" scripts/provisions.py --check
+"$python_bin" scripts/norms.py --check
+"$python_bin" scripts/norm_evidence.py --check
+"$python_bin" scripts/norm_controls.py --check
+"$python_bin" scripts/rulebook.py --check
+"$python_bin" scripts/exchange.py --check
+"$python_bin" scripts/corporate.py --check
+"$python_bin" scripts/appointments.py --check
+"$python_bin" scripts/societies.py --check
+"$python_bin" scripts/renumbering.py --check
+"$python_bin" scripts/coverage_index.py --check
+"$python_bin" scripts/contributor_sources.py --check
+"$python_bin" scripts/volunteer_library.py --check
+"$python_bin" scripts/community.py --check
+"$python_bin" scripts/review_inbox.py
+"$python_bin" scripts/authority.py --check
+"$python_bin" scripts/clause_lists.py --check
+"$python_bin" scripts/citation_scope.py --check
+"$python_bin" scripts/qualifications.py --check
+"$python_bin" scripts/local_scope.py --check
+"$python_bin" scripts/appointed_days.py --check
+"$python_bin" scripts/date_pairs.py --check
+"$python_bin" scripts/definition_scope.py --check
+"$python_bin" scripts/temporal_periods.py --check
 "$python_bin" scripts/fines.py --check
 "$python_bin" scripts/link_fixes.py --check
 "$python_bin" scripts/report.py --check
@@ -50,6 +73,7 @@ case "$actual" in
   "Lean (version 4.36.0,"* | "Lean (version 4.36.0)"*) ;;
   *) echo "Expected Lean 4.36.0. Check lean-toolchain." >&2; exit 1 ;;
 esac
+"$python_bin" scripts/review_inbox.py --lean
 if [[ "$mode" == "--proofs" ]]; then
   # Build only the elaborated library, avoiding the native executable and linker.
   lake build HKLaw:elabArts
@@ -69,4 +93,8 @@ fi
 .lake/build/bin/hkexport > .cache/results.json
 node scripts/compare.cjs .cache/results.json
 "$python_bin" scripts/provisions.py --stream | .lake/build/bin/hkprovisions
+"$python_bin" scripts/norms.py --stream | .lake/build/bin/hknorms > .cache/norm-lean.json
+"$python_bin" scripts/norms.py --lean .cache/norm-lean.json
+"$python_bin" tests/check_patterns.py
+"$python_bin" scripts/rulebook.py --verify
 echo "Lean build, example checks, and cross-language results all passed."
