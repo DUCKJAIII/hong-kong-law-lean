@@ -16,8 +16,8 @@ import HKLaw.Incorporation
 import HKLaw.Legislation
 import HKLaw.Links
 import HKLaw.Paired
-import HKLaw.Provisions
 import HKLaw.PublicOffice
+import HKLaw.Provisions
 import HKLaw.Records
 import HKLaw.Registry
 import HKLaw.RegistryData
