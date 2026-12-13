@@ -29,6 +29,11 @@ example : Inactive.tally .staleCandidate = (2, 2) := by decide
 example : Inactive.tally .partialTarget = (18, 18) := by decide
 example : Inactive.status622_s27 1 true = some .operational := by decide
 example : Inactive.status622_s27 3 true = some .deferred := by decide
+example : Inactive.staleCandidates.length = 2 := by decide +kernel
+example : Inactive.screen552_8_2_j .primaryEnactment 19991231 (some true) (some "s105B") = .needsReview := by decide
+example : Inactive.screen552_8_2_j .documentFormOrInstrument 19991231 (some true) (some "s105B") = .redirectTo "s105B" := by decide
+example : Inactive.constructiveKnowledge31_7 .section31 false ⟨false, true, true, true⟩ = some false := by decide
+example : Inactive.constructiveKnowledge31_7 .section33 false ⟨true, false, false, false⟩ = none := by decide
 
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
@@ -73,6 +78,13 @@ example : Inactive.status622_s27 3 true = some .deferred := by decide
 #print axioms HKLaw.Inactive.status_tag_cannot_route
 #print axioms HKLaw.Inactive.officeholder_does_not_resolve_105F
 #print axioms HKLaw.Inactive.section_pending_tag_misclassifies_s27
+#print axioms HKLaw.Inactive.staleCandidates_exact
+#print axioms HKLaw.Inactive.repealed_decision_counts
+#print axioms HKLaw.Inactive.s8_2_j_redirects_iff
+#print axioms HKLaw.Inactive.primary_enactment_blocks_8_2_j
+#print axioms HKLaw.Inactive.section38AReach_true_iff
+#print axioms HKLaw.Inactive.expert_proviso_protects
+#print axioms HKLaw.Inactive.section31_invariant_under_deleted_s33
 #print axioms HKLaw.RoleScan.Snapshot.same_inventory
 #print axioms HKLaw.RoleScan.Snapshot.combined_counts
 #print axioms HKLaw.Provisions.holds_iff
@@ -82,16 +94,3 @@ example : Inactive.status622_s27 3 true = some .deferred := by decide
 #print axioms HKLaw.Fines.separateScales
 #print axioms HKLaw.Links.only_destination
 #print axioms HKLaw.Links.no_repeat
-example : Inactive.staleCandidates.length = 2 := by decide +kernel
-example : Inactive.screen552_8_2_j .primaryEnactment 19991231 (some true) (some "s105B") = .needsReview := by decide
-example : Inactive.screen552_8_2_j .documentFormOrInstrument 19991231 (some true) (some "s105B") = .redirectTo "s105B" := by decide
-example : Inactive.constructiveKnowledge31_7 .section31 false ⟨false, true, true, true⟩ = some false := by decide
-example : Inactive.constructiveKnowledge31_7 .section33 false ⟨true, false, false, false⟩ = none := by decide
-
-#print axioms HKLaw.Inactive.staleCandidates_exact
-#print axioms HKLaw.Inactive.repealed_decision_counts
-#print axioms HKLaw.Inactive.s8_2_j_redirects_iff
-#print axioms HKLaw.Inactive.primary_enactment_blocks_8_2_j
-#print axioms HKLaw.Inactive.section38AReach_true_iff
-#print axioms HKLaw.Inactive.expert_proviso_protects
-#print axioms HKLaw.Inactive.section31_invariant_under_deleted_s33
