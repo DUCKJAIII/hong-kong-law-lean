@@ -15,7 +15,25 @@ and https://www.basiclaw.gov.hk/tc/basiclaw/chapter4.html
 namespace HKLaw.PublicOffice
 open Constitution
 
-/-! ## Article 55 · Executive Council pool, personal status and term cap -/
+/-! ## Article 55 · Executive Council pool, personal status and term cap · 行政會議成員委任、資格與任期上限
+
+Paired statutory text (`Cap. A101`, `BL55`, 1 July 1997 edition):
+- EN: "Members of the Executive Council of the Hong Kong Special Administrative
+  Region shall be appointed by the Chief Executive from among the principal
+  officials of the executive authorities, members of the Legislative Council and
+  public figures. Their appointment or removal shall be decided by the Chief
+  Executive. The term of office of members of the Executive Council shall not
+  extend beyond the expiry of the term of office of the Chief Executive who
+  appoints them. Members of the Executive Council of the Hong Kong Special
+  Administrative Region shall be Chinese citizens who are permanent residents of
+  the Region with no right of abode in any foreign country. The Chief Executive
+  may, as he or she deems necessary, invite other persons concerned to sit in on
+  meetings of the Council."
+- ZH: 「香港特別行政區行政會議的成員由行政長官從行政機關的主要官員、立法會議員和社會人士中委任，
+  其任免由行政長官決定。行政會議成員的任期應不超過委任他的行政長官的任期。香港特別行政區行政會議
+  成員由在外國無居留權的香港特別行政區永久性居民中的中國公民擔任。行政長官認為必要時可邀請有關
+  人士列席會議。」
+-/
 
 inductive ExCoSource55 where
   | principalOfficial
@@ -71,7 +89,21 @@ theorem sitIn55_needs_no_sharedStatus (p : Facts) :
     maySitIn55_3 true true = true := by
   simp [excoPersonal55, sharedStatus, maySitIn55_3]
 
-/-! ## Article 56 · mandatory consultation, three carve-outs and record duty -/
+/-! ## Article 56 · mandatory consultation, three carve-outs and record duty · 徵詢行政會議意見、三項例外及記錄理由
+
+Paired statutory text (`Cap. A101`, `BL56`, 1 July 1997 edition):
+- EN: "The Executive Council of the Hong Kong Special Administrative Region
+  shall be presided over by the Chief Executive. Except for the appointment,
+  removal and disciplining of officials and the adoption of measures in
+  emergencies, the Chief Executive shall consult the Executive Council before
+  making important policy decisions, introducing bills to the Legislative
+  Council, making subordinate legislation, or dissolving the Legislative
+  Council. If the Chief Executive does not accept a majority opinion of the
+  Executive Council, he or she shall put the specific reasons on record."
+- ZH: 「香港特別行政區行政會議由行政長官主持。行政長官在作出重要決策、向立法會提交法案、制定附屬
+  法規和解散立法會前，須徵詢行政會議的意見，但人事任免、紀律制裁和緊急情況下採取的措施除外。行政
+  長官如不採納行政會議多數成員的意見，應將具體理由記錄在案。」
+-/
 
 inductive Action56 where
   | importantPolicy
@@ -131,7 +163,45 @@ theorem dissolution50_ground_consults_exco {f : BillFacts}
     f.executiveCouncilConsulted = true :=
   (ground_needs_both_consultations h).2
 
-/-! ## Articles 90(1)–(2) and 92 · four distinct judicial regimes -/
+/-! ## Articles 89, 90(1)–(2) and 92 · four distinct judicial regimes · 四類司法職位的任免與資格區分
+
+Paired statutory text (`Cap. A101`, `BL89`, `BL90` and `BL92`, 1 July 1997 edition):
+- EN (`Article 89`): "A judge of a court of the Hong Kong Special Administrative
+  Region may only be removed for inability to discharge his or her duties, or
+  for misbehaviour, by the Chief Executive on the recommendation of a tribunal
+  appointed by the Chief Justice of the Court of Final Appeal and consisting of
+  not fewer than three local judges. The Chief Justice of the Court of Final
+  Appeal of the Hong Kong Special Administrative Region may be investigated only
+  for inability to discharge his or her duties, or for misbehaviour, by a
+  tribunal appointed by the Chief Executive and consisting of not fewer than
+  five local judges and may be removed by the Chief Executive on the
+  recommendation of the tribunal and in accordance with the procedures
+  prescribed in this Law."
+- ZH (`第八十九條`): 「香港特別行政區法院的法官只有在無力履行職責或行為不檢的情況下，行政長官才可
+  根據終審法院首席法官任命的不少於三名當地法官組成的審議庭的建議，予以免職。香港特別行政區終審
+  法院的首席法官只有在無力履行職責或行為不檢的情況下，行政長官才可任命不少於五名當地法官組成的
+  審議庭進行審議，並可根據其建議，依照本法規定的程序，予以免職。」
+- EN (`Article 90`): "The Chief Justice of the Court of Final Appeal and the
+  Chief Judge of the High Court of the Hong Kong Special Administrative Region
+  shall be Chinese citizens who are permanent residents of the Region with no
+  right of abode in any foreign country. In the case of the appointment or
+  removal of judges of the Court of Final Appeal and the Chief Judge of the High
+  Court of the Hong Kong Special Administrative Region, the Chief Executive
+  shall, in addition to following the procedures prescribed in Articles 88 and
+  89 of this Law, obtain the endorsement of the Legislative Council and report
+  such appointment or removal to the Standing Committee of the National People’s
+  Congress for the record."
+- ZH (`第九十條`): 「香港特別行政區終審法院和高等法院的首席法官，應由在外國無居留權的香港特別
+  行政區永久性居民中的中國公民擔任。除本法第八十八條和第八十九條規定的程序外，香港特別行政區終審
+  法院的法官和高等法院首席法官的任命或免職，還須由行政長官徵得立法會同意，並報全國人民代表大會
+  常務委員會備案。」
+- EN (`Article 92`): "Judges and other members of the judiciary of the Hong Kong
+  Special Administrative Region shall be chosen on the basis of their judicial
+  and professional qualities and may be recruited from other common law
+  jurisdictions."
+- ZH (`第九十二條`): 「香港特別行政區的法官和其他司法人員，應根據其本人的司法和專業才能選用，並可
+  從其他普通法適用地區聘用。」
+-/
 
 /-- Article 90(1) imposes the Chinese-citizen / permanent-resident /
 no-foreign-abode requirement on the two Chief Judges only. -/
@@ -173,7 +243,41 @@ theorem otherCFA_common_law_split :
     needsEndorsement90 .otherCFA = true ∧
     needsEndorsement90 .otherJudge = false := by decide
 
-/-! ## Articles 99 → 101 · permanent-residence rule and foreign-national carve-outs -/
+/-! ## Articles 99 → 101 · permanent-residence rule and foreign-national carve-outs · 公務人員永久性居民原則與外籍例外
+
+Paired statutory text (`Cap. A101`, `BL99` and `BL101`, 1 July 1997 edition):
+- EN (`Article 99`): "Public servants serving in all government departments of
+  the Hong Kong Special Administrative Region must be permanent residents of the
+  Region, except where otherwise provided for in Article 101 of this Law
+  regarding public servants of foreign nationalities and except for those below
+  a certain rank as prescribed by law. Public servants must be dedicated to
+  their duties and be responsible to the Government of the Hong Kong Special
+  Administrative Region."
+- ZH (`第九十九條`): 「在香港特別行政區政府各部門任職的公務人員必須是香港特別行政區永久性居民。
+  本法第一百零一條對外籍公務人員另有規定者或法律規定某一職級以下者不在此限。公務人員必須盡忠
+  職守，對香港特別行政區政府負責。」
+- EN (`Article 101`): "The Government of the Hong Kong Special Administrative
+  Region may employ British and other foreign nationals previously serving in
+  the public service in Hong Kong, or those holding permanent identity cards of
+  the Region, to serve as public servants in government departments at all
+  levels, but only Chinese citizens among permanent residents of the Region with
+  no right of abode in any foreign country may fill the following posts: the
+  Secretaries and Deputy Secretaries of Departments, Directors of Bureaux,
+  Commissioner Against Corruption, Director of Audit, Commissioner of Police,
+  Director of Immigration and Commissioner of Customs and Excise. The Government
+  of the Hong Kong Special Administrative Region may also employ British and
+  other foreign nationals as advisers to government departments and, when
+  required, may recruit qualified candidates from outside the Region to fill
+  professional and technical posts in government departments. These foreign
+  nationals shall be employed only in their individual capacities and shall be
+  responsible to the government of the Region."
+- ZH (`第一百零一條`): 「香港特別行政區政府可任用原香港公務人員中的或持有香港特別行政區永久性居民
+  身份證的英籍和其他外籍人士擔任政府部門的各級公務人員，但下列各職級的官員必須由在外國無居留權
+  的香港特別行政區永久性居民中的中國公民擔任：各司司長、副司長，各局局長，廉政專員，審計署署長，
+  警務處處長，入境事務處處長，海關關長。香港特別行政區政府還可聘請英籍和其他外籍人士擔任政府
+  部門的顧問，必要時並可從香港特別行政區以外聘請合格人員擔任政府部門的專門和技術職務。上述外籍
+  人士只能以個人身份受聘，對香港特別行政區政府負責。」
+-/
 
 /-- The eight post categories expressly reserved in Article 101(1). -/
 inductive ReservedPost101 where
@@ -285,7 +389,19 @@ theorem foreign_adviser_requires_individual_capacity (c : PublicServiceCandidate
     eligible99_101 .departmentAdviser c = false := by
   simp [eligible99_101, individualAccountability101_2, foreign, notIndividual]
 
-/-! ## Article 104 · assumption-of-office oath scope and dual pledge gate -/
+/-! ## Article 104 · assumption-of-office oath scope and dual pledge gate · 就職宣誓範圍與雙重誓言要求
+
+Paired statutory text (`Cap. A101`, `BL104`, 1 July 1997 edition):
+- EN: "When assuming office, the Chief Executive, principal officials, members
+  of the Executive Council and of the Legislative Council, judges of the courts
+  at all levels and other members of the judiciary in the Hong Kong Special
+  Administrative Region must, in accordance with law, swear to uphold the Basic
+  Law of the Hong Kong Special Administrative Region of the People’s Republic of
+  China and swear allegiance to the Hong Kong Special Administrative Region of
+  the People’s Republic of China."
+- ZH: 「香港特別行政區行政長官、主要官員、行政會議成員、立法會議員、各級法院法官和其他司法人員在
+  就職時必須依法宣誓擁護中華人民共和國香港特別行政區基本法，效忠中華人民共和國香港特別行政區。」
+-/
 
 inductive Office104 where
   | chiefExecutive
