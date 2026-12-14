@@ -6,14 +6,39 @@ import HKLaw.References
 The predicates test only the stated facts. They do not confer office,
 establish nationality or residence from raw evidence, pass a bill, or
 determine whether an exercise of discretion was lawful.
-Text and pinpoints: https://www.basiclaw.gov.hk/en/basiclaw/chapter3.html,
-https://www.basiclaw.gov.hk/en/basiclaw/chapter4.html
-and https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html
+Text and pinpoints (Cap. A101, 1 July 1997 edition in the 7 December 2026 release):
+https://www.basiclaw.gov.hk/en/basiclaw/chapter3.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter3.html
+https://www.basiclaw.gov.hk/en/basiclaw/chapter4.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter4.html
+and https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter8.html
 -/
 
 namespace HKLaw.Constitution
 
-/-! ## Article 24(2)(1)–(6) · six permanent-residence categories
+/-! ## Article 24(2)(1)–(6) · six permanent-residence categories · 永久性居民的六類資格
+
+Paired statutory text (`Cap. A101`, `BL24`, 1 July 1997 edition):
+- EN: "The permanent residents of the Hong Kong Special Administrative Region
+  shall be: (1) Chinese citizens born in Hong Kong before or after the
+  establishment of the Hong Kong Special Administrative Region; (2) Chinese
+  citizens who have ordinarily resided in Hong Kong for a continuous period of
+  not less than seven years before or after the establishment of the Hong Kong
+  Special Administrative Region; (3) Persons of Chinese nationality born outside
+  Hong Kong of those residents listed in categories (1) and (2); (4) Persons not
+  of Chinese nationality who have entered Hong Kong with valid travel documents,
+  have ordinarily resided in Hong Kong for a continuous period of not less than
+  seven years and have taken Hong Kong as their place of permanent residence
+  before or after the establishment of the Hong Kong Special Administrative
+  Region; (5) Persons under 21 years of age born in Hong Kong of those residents
+  listed in category (4) before or after the establishment of the Hong Kong
+  Special Administrative Region; and (6) Persons other than those residents
+  listed in categories (1) to (5), who, before the establishment of the Hong
+  Kong Special Administrative Region, had the right of abode in Hong Kong only."
+- ZH: 「香港特別行政區永久性居民為：(一) 在香港特別行政區成立以前或以後在香港出生的中國公民；
+  (二) 在香港特別行政區成立以前或以後在香港通常居住連續七年以上的中國公民；(三) 第(一)、(二)
+  兩項所列居民在香港以外所生的中國籍子女；(四) 在香港特別行政區成立以前或以後持有效旅行證件
+  進入香港、在香港通常居住連續七年以上並以香港為永久居住地的非中國籍的人；(五) 在香港特別行政區
+  成立以前或以後第(四)項所列居民在香港所生的未滿二十一周歲的子女；(六) 第(一)至(五)項所列居民
+  以外在香港特別行政區成立以前只在香港有居留權的人。」
 
 Each factual or interpretive premise is supplied explicitly by the caller.
 In particular, whether a parent had the required status at the legally
@@ -253,7 +278,34 @@ theorem dissolution_counterfactual :
     let f : BillFacts := ⟨true, 90, 60, true, true, true, true⟩
     dissolutionRoute .ground f = false ∧ dissolutionRoute .consequence f = true := by decide
 
-/-! ## Articles 50 and 52 · both dissolution triggers and post-dissolution resignation
+/-! ## Articles 50 and 52 · dissolution triggers and post-dissolution resignation · 解散立法會與辭職條件
+
+Paired statutory text (`Cap. A101`, `BL50` and `BL52`, 1 July 1997 edition):
+- EN (`Article 50`): "If the Chief Executive of the Hong Kong Special
+  Administrative Region refuses to sign a bill passed the second time by the
+  Legislative Council, or the Legislative Council refuses to pass a budget or
+  any other important bill introduced by the government, and if consensus still
+  cannot be reached after consultations, the Chief Executive may dissolve the
+  Legislative Council. The Chief Executive must consult the Executive Council
+  before dissolving the Legislative Council. The Chief Executive may dissolve
+  the Legislative Council only once in each term of his or her office."
+- ZH (`第五十條`): 「香港特別行政區行政長官如拒絕簽署立法會再次通過的法案或立法會拒絕通過政府
+  提出的財政預算案或其他重要法案，經協商仍不能取得一致意見，行政長官可解散立法會。行政長官在
+  解散立法會前，須徵詢行政會議的意見。行政長官在其一任任期內只能解散立法會一次。」
+- EN (`Article 52`): "The Chief Executive of the Hong Kong Special
+  Administrative Region must resign under any of the following circumstances:
+  (1) When he or she loses the ability to discharge his or her duties as a
+  result of serious illness or other reasons; (2) When, after the Legislative
+  Council is dissolved because he or she twice refuses to sign a bill passed by
+  it, the new Legislative Council again passes by a two-thirds majority of all
+  the members the original bill in dispute, but he or she still refuses to sign
+  it; and (3) When, after the Legislative Council is dissolved because it
+  refuses to pass a budget or any other important bill, the new Legislative
+  Council still refuses to pass the original bill in dispute."
+- ZH (`第五十二條`): 「香港特別行政區行政長官如有下列情況之一者必須辭職：(一) 因嚴重疾病或其他
+  原因無力履行職務；(二) 因兩次拒絕簽署立法會通過的法案而解散立法會，重選的立法會仍以全體議員
+  三分之二多數通過所爭議的原案，而行政長官仍拒絕簽署；(三) 因立法會拒絕通過財政預算案或其他重要
+  法案而解散立法會，重選的立法會繼續拒絕通過所爭議的原案。」
 
 Article 50 covers two triggers: refusal to sign a returned bill passed a
 second time under Article 49, and legislative refusal to pass a budget or
@@ -380,7 +432,19 @@ theorem listed_order_exhausted (s : Situation) :
     actingOffice s false false false = none := by
   cases s <;> decide
 
-/-! ## Article 74 · two-tier gate on bills introduced by members
+/-! ## Article 74 · two-tier gate on bills introduced by members · 議員提出法律草案的雙重門檻
+
+Paired statutory text (`Cap. A101`, `BL74`, 1 July 1997 edition):
+- EN: "Members of the Legislative Council of the Hong Kong Special
+  Administrative Region may introduce bills in accordance with the provisions of
+  this Law and legal procedures. Bills which do not relate to public expenditure
+  or political structure or the operation of the government may be introduced
+  individually or jointly by members of the Council. The written consent of the
+  Chief Executive shall be required before bills relating to government policies
+  are introduced."
+- ZH: 「香港特別行政區立法會議員根據本法規定並依照法定程序提出法律草案，凡不涉及公共開支或
+  政治體制或政府運作者，可由立法會議員個別或聯名提出。凡涉及政府政策者，在提出前必須得到
+  行政長官的書面同意。」
 
 Article 74 separates three excluded subjects (public expenditure, political
 structure and operation of the government) from a fourth subject (government
