@@ -2,11 +2,21 @@ import HKLaw.AddressData
 import HKLaw.Timeline
 
 /-!
-# Sixty references to non-operational or untagged provisions
+# Sixty references to non-operational or untagged provisions · 六十組非現行或無狀態標記條文提述
 
-See docs/INACTIVE.md and results/inactive-review.tsv for the bilingual sources,
-commencement notices and scope limits. Snapshot checks verify that the sixty
+See docs/INACTIVE.md and results/inactive-review.tsv for the 7 December 2026
+HKeL snapshot (`a06088fd2679d2bf48262ac6`), edition dates, commencement notices
+and scope limits. Snapshot checks verify via kernel reduction that the sixty
 reviewed entries cover every `.checkStatus` lookup in HKLaw.AddressData.
+
+Contrast quotation used in `status_tag_cannot_route` (`Cap. 514 s. 9B(6)`,
+24 August 2025 edition, `express_saving` vs `Cap. 132 s. 105B(1)`):
+- EN: "(6) For the purpose of any validity proceedings commenced before the
+  commencement date in relation to a pre-existing patent, section 94 as in force
+  immediately before that date continues to apply to the invention, which is the
+  subject of the patent, as if that section had not been repealed."
+- ZH: 「(6) 如在生效日期前，就某項既有專利展開有效性法律程序，則就該有效性法律程序而言，在緊接
+  該日期前有效的第94條，繼續適用於屬該項專利標的之發明，猶如該條並未廢除一樣。」
 -/
 
 namespace HKLaw.Inactive
@@ -144,13 +154,32 @@ theorem status_tag_cannot_route :
   have clash : Decision.staleCandidate = Decision.expressSaving := h1.symm.trans h2
   exact (by decide : Decision.staleCandidate ≠ Decision.expressSaving) clash
 
-/-! ## Cap. 132 s. 105B(1) → repealed s. 105F and Cap. 552 s. 8(2)(j)
+/-! ## Cap. 132 s. 105B(1) → repealed s. 105F and Cap. 552 s. 8(2)(j) · 體育場管理權與廢除條文提述
 
-Section 105B(1) opens with "Subject to section 105F", while s. 105F records
-repeal by 78 of 1999 s. 7. Identifying the Director of Leisure and Cultural
-Services as Authority under Cap. 132 s. 3 and the Third Schedule is separate
-from whether Cap. 552 s. 8(2)(j) applies and whether any corresponding
-enactment exists.
+Paired statutory text (`Cap. 132`, 10 July 2026 edition; `Cap. 552`, 17 February 2022 edition):
+- EN (`Cap. 132 s. 105B(1)` and `s. 105F`): "(1) Subject to section 105F, the
+  management and control of any stadium and the right to provide therein
+  facilities of any kind shall be vested in the Authority." /
+  "105F. (Repealed 78 of 1999 s. 7)"
+- ZH (`第 132 章第 105B(1) 及 105F 條`): 「(1) 除第105F條另有規定外，任何體育場均歸主管當局
+  管理和管轄，而主管當局亦獲賦予在體育場提供任何種類設施的權利。」 /
+  「105F. (由1999年第78號第7條廢除)」
+- EN (`Cap. 552 s. 8(2)(j)`): "(j) any reference made before the commencement
+  date to an enactment repealed or renamed under section 7 or to a former
+  authority or person authorized by the former authority, in any document, form
+  or instrument, including any process or other document issued, prepared or
+  employed for the purpose of any proceeding before a court, tribunal or similar
+  body, is to be construed as a reference to the corresponding enactment (if
+  any) or new authority or authorized person, as the case may require;"
+- ZH (`第 552 章第 8(2)(j) 條`): 「(j) 在生效日期前在任何文件、表格、格式或文書中作出的對被
+  第7條廢除或重新命名的成文法則或對前主管當局或任何獲前主管當局授權的人的提述，包括在為在法院、
+  審裁處或相類機關席前進行的法律程序而發出、擬備或使用的法律程序文件或其他文件中作出的對該等
+  成文法則或對前主管當局或該等人士的提述，均須解釋為是對相應的成文法則(如有的話)或對新主管當局
+  或獲授權的人(視情況所需而定)的提述；」
+
+Identifying the Director of Leisure and Cultural Services as Authority under
+Cap. 132 s. 3 and the Third Schedule is separate from whether Cap. 552 s. 8(2)(j)
+applies to statutory wording and whether any corresponding enactment exists.
 -/
 
 inductive Authority132 where
@@ -192,12 +221,36 @@ theorem officeholder_does_not_resolve_105F :
   exact (by decide : Qualification105F.applyCorresponding ≠ .unresolvedQualification)
     (h1.symm.trans h2)
 
-/-! ## Cap. 347 s. 31(7) → repealed s. 33 and s. 38A(2)–(3)
+/-! ## Cap. 347 s. 31(7) → repealed s. 33 and s. 38A(2)–(3) · 疏忽訴訟知悉條文與過渡限制
+
+Paired statutory text (`Cap. 347`, 9 July 2020 edition):
+- EN (`s. 31(7)` and `s. 33`): "(7) For the purposes of this section or section
+  33 a person’s knowledge includes knowledge which he might reasonably have been
+  expected to acquire— (a) from facts observable or ascertainable by him; or
+  (b) from facts ascertainable by him with the help of appropriate expert advice
+  which it is reasonable for him to seek, but a person shall not be taken by
+  virtue of this subsection or section 33 to have knowledge of a fact
+  ascertainable only with the help of expert advice so long as he has taken all
+  reasonable steps to obtain (and, where appropriate, to act on) that advice." /
+  "33. (Repealed 67 of 1976 s. 5)"
+- ZH (`第 347 章第 31(7) 及 33 條`): 「(7) 就本條或第33條而言，某人所知悉者包括可合理地預期
+  該人從以下事實所獲知者 —— (a) 該人可觀察或確定的事實；或 (b) 該人透過其合理地應尋求的適當專家
+  意見的協助而可確定的事實，但任何人如已採取一切合理步驟以取得專家意見(及如屬適當時依循該意見
+  行事)，則不得憑藉本款或第33條而被視為已知悉只有在專家意見的協助下始可確定的事實。」 /
+  「33. (由1976年第67號第5條廢除)」
+- EN (`s. 38A(2)–(3)`): "(2) Nothing in section 22A, 31 or 32 shall— (a) enable
+  any action to be brought which was barred by this Ordinance before 1 July
+  1991; or (b) affect any action commenced before 1 July 1991. (3) Subject to
+  subsection (2), sections 22A, 31 and 32 shall have effect in relation to
+  causes of action accruing before, as well as in relation to causes of action
+  accruing on or after, 1 July 1991."
+- ZH (`第 347 章第 38A(2)–(3) 條`): 「(2) 第22A、31或32條的規定，並不 —— (a) 使任何在1991年
+  7月1日前被本條例禁制的訴訟得以提出；或 (b) 影響任何在1991年7月1日前展開的訴訟。(3) 除第(2)款
+  另有規定外，就1991年7月1日之前、當日及以後產生的訴訟因由而言，第22A、31及32條乃屬有效。」
 
 Section 33 records repeal in 1976 (67 of 1976 s. 5), whereas s. 31 was added
-in 1991 (31 of 1991 s. 13, commencing 1 July 1991). Section 38A(2)–(3) bars
-reopening claims already barred before 1 July 1991 and leaves pre-commencement
-actions unaffected, without supplying a replacement target for s. 33.
+in 1991 (31 of 1991 s. 13, commencing 1 July 1991). Section 38A(2)–(3) supplies
+the 1 July 1991 transitional cut-off without supplying a replacement s. 33.
 -/
 
 def repeal33Year : Nat := 1976
@@ -222,7 +275,33 @@ theorem section38A_controls :
     section38AReach 19910229 false false = none := by
   decide
 
-/-! ## Partial commencement at subsection level · Cap. 622 s. 27 and Cap. 549 s. 90
+/-! ## Partial commencement at subsection level · Cap. 622 s. 27 and Cap. 549 s. 90 · 款級局部未實施條文
+
+Paired statutory text (`Cap. 622`, 16 November 2026 edition; `Cap. 549`, 25 July 2025 edition):
+- EN (`Cap. 622 s. 27(1)` and `#(3)`): "(1) The Registrar must keep records of—
+  (a) the information contained in every document that is delivered to the
+  Registrar for registration and that the Registrar decides to register under
+  this Part..." / "#(3) For the purposes of subsections (1) and (2), the
+  Registrar must record the specified address as the correspondence address of a
+  director, reserve director or company secretary of the following company..."
+- ZH (`第 622 章第 27(1) 及 #(3) 條`): 「(1) 處長須備存以下資料的紀錄 —— (a) 向處長交付登記而
+  處長決定根據本部將之登記的每份文件所載的資料……」 / 「#(3) 為施行第(1)及(2)款，處長須記錄指明
+  地址，作為以下公司的董事、備任董事或公司秘書的通訊地址……」
+- EN (`Cap. 549 s. 90(7)` and `*(8)`): "(7) Nothing in this section shall
+  operate so as to prohibit any person who was practising Chinese medicine
+  immediately prior to the commencement of this provision from continuing to
+  practise in accordance with this Ordinance until after the expiry of the
+  period of time referred to in subsection (5)." / "*(8) Where a person who
+  continues to practise Chinese medicine by virtue of subsection (7) would, but
+  for this subsection, be liable to be prosecuted for an offence under section
+  108(1)(c) and (2), then the person shall not be so liable until after the
+  expiry of the period of time referred to in subsection (5) notwithstanding
+  that on the expiry of such period of time, no application under subsection
+  (1)(b) has been made to the Practitioners Board."
+- ZH (`第 549 章第 90(7) 及 *(8) 條`): 「(7) 本條並不禁止在緊接本條文生效日期前正作中醫執業的
+  任何人士按照本條例繼續執業直至第(5)款提述的期間屆滿後為止。」 / 「*(8) 如任何憑藉第(7)款繼續作
+  中醫執業的人士，若非本款則會因第108(1)(c)及(2)條所訂的罪行而可被檢控，則即使該名人士在第(5)款
+  所提述的期間屆滿時並無根據第(1)(b)款向中醫組提出申請，亦不得在該期間屆滿之前被如此檢控。」
 
 Broad section-level `pending` markers cover eighteen `.partialTarget` groups
 across Cap. 549 s. 90 (eleven groups) and Cap. 622 s. 27 (seven groups).
