@@ -4,15 +4,25 @@
 
 Compare bilingual legislation, trace citations across amendments and test legal readings against explicit facts.
 
+## Contribute one task with your agent
+
+Paste this line into Codex or Claude Code.
+
+```text
+Help me contribute to Hong Kong Law in Lean by following https://raw.githubusercontent.com/reowszer/hong-kong-law-lean/main/join.txt
+```
+
+[Local and offline setup](JOIN.md) · [Agent instructions](join.txt) · [Review process](CONTRIBUTING.md) · [Style](STYLE.md)
+
+Pick a provision on [the offline board](site/contribute.html#en). Return one rule, counterexample or question as JSON. No account, AI or Lean installation required. The board indexes all IDs and includes eight reading copies. For other texts, submit a source question or [build the full kit](docs/COMMUNITY.md#reproduce-the-kit).
+
 **Legal modelling is partial.** Lean checked all 6,348 XML editions in the 7 December 2026 Hong Kong e-Legislation snapshot. Each proof applies to a specific reading and its assumptions.
 
 Read the applicable text alongside [relevant judgments](docs/REVIEW.md#case-law). Cite the paragraph supporting a reading and test alternatives against the same facts. The [Cap. 59 example](contribute/entries/laterProduction.json) treats the reasonableness of the place and the time limit as separate inputs. A missing decisive fact gives `unknown`.
 
-**Start on GitHub** — select **Code → Download ZIP** and extract it. Open `site/contribute.html` to [contribute](JOIN.md) or `site/rules.html` to try a rule. Use a modern browser to open the local files.
-
 ## Try a rule
 
-In [the reader](site/rules.html#en/BL/75/quorum), select Basic Law Article 75 and set total membership to 90. Attendance of 45 meets the minimum, 44 falls short. Clear total membership to get `unknown`.
+Open `site/rules.html` locally in a browser. Select Basic Law Article 75 and set total membership to 90. Attendance of 45 meets the minimum, 44 falls short. Clear total membership to get `unknown`.
 
 With Lean 4.36.0 installed, run the same [quorum test](docs/RULEBOOK.md) from the repository root.
 
@@ -45,12 +55,6 @@ lake build hkrules
 | [Synthetic cases](docs/RULEBOOK.md) agreeing in Lean and JavaScript | 12,896 |
 
 A reading covers one proposition. [Specialist studies](docs/README.md) cover additional questions. Case-law review is selective.
-
-## Contribute one example
-
-Pick a provision on [the offline board](site/contribute.html#en). Return one rule, counterexample or question as JSON. No account, AI or Lean installation required. The board indexes all IDs and includes eight reading copies. For other texts, submit a source question or [build the full kit](docs/COMMUNITY.md#reproduce-the-kit).
-
-[Start here](JOIN.md) · [Copy an agent prompt](join.txt) · [Review process](CONTRIBUTING.md) · [Style](STYLE.md)
 
 ## Reproduce
 

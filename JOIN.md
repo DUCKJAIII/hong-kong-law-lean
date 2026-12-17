@@ -21,9 +21,17 @@ If relying on a judgment, cite the court, case, paragraph and holding. State ass
 
 ## 代理 · Coding agent
 
-將解壓後的資料夾交給代理，貼上 [join.txt](join.txt) 其中一段。Give the agent the extracted folder and one prompt from [join.txt](join.txt).
+用 Codex 或 Claude Code 開啟已下載的專案或解壓後的研究包，貼上其中一行。Open the downloaded repository or extracted kit in Codex or Claude Code and paste either line.
 
-> Read JOIN.md and contribute/AGENTS.md. Run `python3 contribute/work.py start --any`. Check both texts, dates, exceptions and one counterexample. Return one tested JSON rule or a specific question. List checks run. Do not upload.
+```text
+Follow join.txt, STYLE.md and contribute/AGENTS.md in this repo. Pick one Hong Kong law task, check both official texts, run the local checks, and return one JSON proposal with the results.
+```
+
+```text
+依照本專案的 join.txt、STYLE.md 和 contribute/AGENTS.md，選一項香港法例工作，核對中英官方文本，執行本機檢查，交回一份 JSON 建議及檢查結果。
+```
+
+[詳細雙語提示詞 · Detailed bilingual prompts](join.txt)
 
 [格式及指令 · Format](contribute/AGENTS.md) · [風格 · Style](STYLE.md) · [選用技能 · Optional skill](skills/hk-law-contribute/SKILL.md)
 

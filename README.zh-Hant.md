@@ -4,15 +4,25 @@
 
 對照香港法例中英文本，追查修例後的交叉提述，用 Lean 4 測試不同事實和法律解讀如何改變結果。
 
+## 用 AI 代理完成一項工作
+
+把這一行貼到 Codex 或 Claude Code。
+
+```text
+請按這份指引，和我一起參與香港法例 Lean 研究。https://raw.githubusercontent.com/reowszer/hong-kong-law-lean/main/join.txt
+```
+
+[本機及離線入門](JOIN.md) · [代理指引](join.txt) · [覆核流程](CONTRIBUTING.md) · [寫作及程式碼指引](STYLE.md)
+
+在[離線選題頁](site/contribute.html#tc)選一條法例，提出規則、反例或疑問，交回一個 JSON 檔。毋須帳戶、AI 或 Lean。精簡版可搜尋全部編號，內附八組閱讀文本。其他條文可先交查證問題，或[建立完整研究包](docs/COMMUNITY.md#reproduce-the-kit)。
+
 **法律規則只完成部分形式化。** 2026 年 12 月 7 日電子版香港法例清單所列的 6,348 份 XML 已全部由 Lean 重組並逐份比對。每項證明均以指定讀法及假設為限。
 
 我們對照適用條文和[相關判例](docs/REVIEW.md#case-law)，列明判案理由及段落，再用同一組事實測試不同讀法。例如[第 59 章的示例](contribute/entries/laterProduction.json)分開處理地點和限期是否合理。欠缺關鍵資料時，結果保留為「未知」。
 
-**從 GitHub 開始**　選 **Code → Download ZIP** 並解壓縮。用新版瀏覽器開啟 `site/contribute.html` [參與研究](JOIN.md)，或開啟 `site/rules.html` 試算。
-
 ## 試算一條規則
 
-在[試算頁](site/rules.html#tc/BL/75/quorum)選《基本法》第 75 條。假設立法會全體議員有 90 人，45 人出席達到開會法定人數下限，44 人則不足。刪去全體人數，結果變為「未知」。
+用瀏覽器在本機開啟 `site/rules.html`，選《基本法》第 75 條。假設立法會全體議員有 90 人，45 人出席達到開會法定人數下限，44 人則不足。刪去全體人數，結果變為「未知」。
 
 已安裝 Lean 4.36.0 的讀者可在專案根目錄執行[同一測試](docs/RULEBOOK.md)。
 
@@ -45,12 +55,6 @@ lake build hkrules
 | [Lean 和 JavaScript 結果一致的模擬情境](docs/RULEBOOK.md) | 12,896 |
 
 每項讀法只處理一個命題，同條其他內容仍可補充。[專題研究](docs/README.md)另有模型。判例按研究問題選取。
-
-## 交回一項建議
-
-在[離線選題頁](site/contribute.html#tc)選一條法例，提出規則、反例或疑問，交回一個 JSON 檔。毋須帳戶、AI 或 Lean。精簡版可搜尋全部編號，內附八組閱讀文本。其他條文可先交查證問題，或[建立完整研究包](docs/COMMUNITY.md#reproduce-the-kit)。
-
-[入門](JOIN.md) · [複製代理指令](join.txt) · [覆核流程](CONTRIBUTING.md) · [寫作及程式碼指引](STYLE.md)
 
 ## 重現結果
 

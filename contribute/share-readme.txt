@@ -8,7 +8,7 @@
 • 想自選法例
   以瀏覽器開啟 HKLaw-Join.html。可搜尋 3,174 個章號及文書編號，選條文、附表或文書，再複製提示詞。把 AI 回覆貼回同一題，核對後下載。沒有 AI 可選「自行填寫」。
 • 用能讀檔案的代理
-  解壓 HKLaw-Contribute.zip，把資料夾交給代理，貼上 Agent-Prompt.txt 的中文段落。內有原文、格式、示例及本機檢查程式。無須另外下載網頁。
+  解壓 HKLaw-Contribute.zip，用 Codex 或 Claude Code 開啟資料夾，貼上 JOIN.md 的一行提示詞。完整步驟見 Agent-Prompt.txt。
 • 只想下載小檔案
   選 HKLaw-Quickstart.html 或 HKLaw-Quickstart.zip。精簡版有全套索引，內附八組閱讀文本。
 
@@ -23,7 +23,7 @@ Choose just one route.
 • Choose any provision
   Open HKLaw-Join.html in a browser. Search all 3,174 identifiers. Copy a prompt, paste the reply back at the same target and download the JSON. Choose No AI to submit a question yourself.
 • Coding agent
-  Extract HKLaw-Contribute.zip. Give the folder to your agent and paste the English paragraph in Agent-Prompt.txt. The kit includes the full board and local checker.
+  Extract HKLaw-Contribute.zip, open the folder in Codex or Claude Code, and paste the one-line prompt from JOIN.md. See Agent-Prompt.txt for the full workflow.
 • Small downloads
   HKLaw-Quickstart.html and HKLaw-Quickstart.zip have the same index and eight embedded source pairs.
 
