@@ -42,15 +42,18 @@ Paired statutory text (`Cap. A101`, `BL24`, 1 July 1997 edition):
 
 Each factual or interpretive premise is supplied explicitly by the caller.
 In particular, whether a parent had the required status at the legally
-relevant time (see the 26 June 1999 interpretation on category (3)) and
-whether continuous ordinary residence or permanent-home intention is
-established are external inputs, not derived here.
+relevant time (see the 26 June 1999 interpretation on category (3)),
+whether a non-Chinese applicant's seven-year continuous ordinary residence
+immediately precedes the application under category (4) (see Fateh Muhammad
+v Commissioner of Registration (2001) 4 HKCFAR 278), and whether
+permanent-home intention is established are external inputs.
 -/
 
 structure ResidenceFacts where
   chineseCitizen : Bool
   bornInHongKong : Bool
   sevenYearsContinuous : Bool
+  immediatelyPrecedingApplication : Bool
   parentIn1Or2AtQualifyingTime : Bool
   enteredWithValidDocument : Bool
   hongKongPermanentHome : Bool
@@ -70,7 +73,8 @@ def cat24_3 (f : ResidenceFacts) : Bool :=
 
 def cat24_4 (f : ResidenceFacts) : Bool :=
   !f.chineseCitizen && f.enteredWithValidDocument &&
-    f.sevenYearsContinuous && f.hongKongPermanentHome
+    f.sevenYearsContinuous && f.immediatelyPrecedingApplication &&
+    f.hongKongPermanentHome
 
 def cat24_5 (f : ResidenceFacts) : Bool :=
   decide (f.age < 21) && f.bornInHongKong && f.parentIn4AtBirth
@@ -103,7 +107,7 @@ theorem category24_domain {n : Nat} {f : ResidenceFacts}
 
 theorem cat24_1_and_3_disjoint (f : ResidenceFacts) :
     (cat24_1 f && cat24_3 f) = false := by
-  rcases f with ⟨c, b, _, _, _, _, _, _, _⟩
+  rcases f with ⟨c, b, _, _, _, _, _, _, _, _⟩
   cases c <;> cases b <;> rfl
 
 theorem cat24_6_disjoint {f : ResidenceFacts} (h : cat24_6 f = true) :
@@ -116,16 +120,34 @@ theorem cat24_6_disjoint {f : ResidenceFacts} (h : cat24_6 f = true) :
 independent category such as category (4). -/
 theorem cat24_5_age_transition :
     let childAt20 : ResidenceFacts :=
-      ⟨false, true, false, false, false, false, true, 20, false⟩
+      ⟨false, true, false, false, false, false, false, true, 20, false⟩
     let adultWithout4 : ResidenceFacts := { childAt20 with age := 21 }
     let adultWith4 : ResidenceFacts :=
       { adultWithout4 with
         enteredWithValidDocument := true,
         sevenYearsContinuous := true,
+        immediatelyPrecedingApplication := true,
         hongKongPermanentHome := true }
     cat24_5 childAt20 = true ∧ permanentResident24 childAt20 = true ∧
     cat24_5 adultWithout4 = false ∧ permanentResident24 adultWithout4 = false ∧
     cat24_4 adultWith4 = true ∧ permanentResident24 adultWith4 = true := by
+  decide
+
+/-- Under Article 24(2)(4), a non-Chinese applicant's seven years of
+continuous ordinary residence must immediately precede the application,
+unlike category (2) for Chinese citizens. -/
+theorem cat24_4_requires_immediate_precedence :
+    let currentSevenYears : ResidenceFacts :=
+      ⟨false, false, true, true, false, true, true, false, 35, false⟩
+    let earlierSevenYearsOnly : ResidenceFacts :=
+      { currentSevenYears with immediatelyPrecedingApplication := false }
+    let chineseEarlierSevenYears : ResidenceFacts :=
+      { earlierSevenYearsOnly with chineseCitizen := true }
+    cat24_4 currentSevenYears = true ∧
+    permanentResident24 currentSevenYears = true ∧
+    cat24_4 earlierSevenYearsOnly = false ∧
+    permanentResident24 earlierSevenYearsOnly = false ∧
+    cat24_2 chineseEarlierSevenYears = true := by
   decide
 
 /-! ## Articles 44, 55, 61 and 71 · office qualifications -/
@@ -330,6 +352,7 @@ def dissolution50 (cause : DissolutionCause) (returned : BillFacts)
 structure ResignationFacts where
   lostAbility52_1 : Bool
   priorDissolution : Option DissolutionCause
+  originalBillPassedAgain : Bool
   newAllMembers : Nat
   newVotedFor : Nat
   stillRefusesSignature : Bool
@@ -341,7 +364,8 @@ def mustResign52 (f : ResignationFacts) : Bool :=
     match f.priorDissolution with
     | none => false
     | some .returnedBillTwiceRefused =>
-      twoThirds f.newAllMembers f.newVotedFor && f.stillRefusesSignature
+      f.originalBillPassedAgain && twoThirds f.newAllMembers f.newVotedFor &&
+        f.stillRefusesSignature
     | some .budgetOrImportantBillRefused =>
       f.newCouncilRefusesOriginalBill
 
@@ -356,20 +380,22 @@ original bill by two-thirds of all members and signature is still refused. -/
 theorem no_second_dissolution_at_52_2 (returned : BillFacts) (resign : ResignationFacts)
     (alreadyUsed : returned.alreadyDissolvedThisTerm = true)
     (cause : resign.priorDissolution = some .returnedBillTwiceRefused)
+    (sameBill : resign.originalBillPassedAgain = true)
     (repassed : twoThirds resign.newAllMembers resign.newVotedFor = true)
     (refused : resign.stillRefusesSignature = true) :
     dissolution50 .returnedBillTwiceRefused returned false = false ∧
       mustResign52 resign = true := by
   constructor
   · simp [dissolution50, dissolutionConditions, alreadyUsed]
-  · simp [mustResign52, cause, repassed, refused]
+  · simp [mustResign52, cause, sameBill, repassed, refused]
 
 theorem resignation_branch_contrasts :
-    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 59, true, false⟩ = false ∧
-    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, true, false⟩ = true ∧
-    mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, false, false⟩ = false ∧
-    mustResign52 ⟨false, some .budgetOrImportantBillRefused, 90, 0, false, true⟩ = true ∧
-    mustResign52 ⟨false, some .budgetOrImportantBillRefused, 90, 60, true, false⟩ = false := by
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, true, 90, 59, true, false⟩ = false ∧
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, true, 90, 60, true, false⟩ = true ∧
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, false, 90, 60, true, false⟩ = false ∧
+    mustResign52 ⟨false, some .returnedBillTwiceRefused, true, 90, 60, false, false⟩ = false ∧
+    mustResign52 ⟨false, some .budgetOrImportantBillRefused, false, 90, 0, false, true⟩ = true ∧
+    mustResign52 ⟨false, some .budgetOrImportantBillRefused, true, 90, 60, true, false⟩ = false := by
   decide
 
 /-! ## Article 53(2) → 53(1) · importing only the acting order
