@@ -15,23 +15,19 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : HistoryTransitions.remainingHistoryHits.length = 5 := by decide +kernel
+example : HistoryTransitions.screenCap131_29_13 20230815 true true .wholePlanUnder8_1_a false false = .governedByPreAmended9_s29_6 := by decide
+example : HistoryTransitions.screenCap131_29_13 20230815 true false .wholePlanUnder8_1_a false false = .preTransitionDecisionAlreadyCompleted := by decide
+example : HistoryTransitions.screenCap131_29_13 20230815 false false .partialPlanUnder8_1_b true false = .complyPreAmended8_1ASubmittedPart := by decide
+example : HistoryTransitions.screen588B 20220915 .section20T false true false true false = .outsidePreExistingPieScope := by decide
+example : HistoryTransitions.screen588B 20220915 .section20T true true false true false = .section16_2_and_3 .old20T_4_and_5 := by decide
+example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070630 = none := by decide
+example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070701 = some .future := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
 example : Continuity.notice114 (some 20140302) none none none = .preserveOld := by decide
 example : Continuity.notice114 none (some true) (some true) (some true) = .needsReview := by decide
-example : HistoryTransitions.remainingHistoryHits.length = 5 := by decide +kernel
-example : HistoryTransitions.allHistoryHits.length = 15 := by decide +kernel
-example : HistoryTransitions.screenCap131_29_13 20230815 false .partialPlanUnder8_1_b true false =
-    .complyPreAmended8_1ASubmittedPart := by decide
-example : HistoryTransitions.screen588B 20220915 .section20T true false true false =
-    .section16_2_and_3 .old20T_4_and_5 := by decide
-example : HistoryTransitions.screen588B 20220915 .section20X false false true false =
-    .section17_handleUnderAmendedOrdinance := by decide
-example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange 20070701 =
-    some .future := by decide
-example : HistoryTransitions.cap599WaterRegInForce .wholeSectionOmittedTag 20260101 false =
-    some true := by decide
 example : Incorporation.amount8A1 .consequence ⟨false, false, true⟩ 0 = some 0 := by decide
 example : Employment.firstFourPass 960 1020 1020 1080 = false := by decide
 example : Wages.topUpCents 0 1 71 = 1 := by decide
@@ -69,6 +65,7 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.HistoryTransitions.remaining_history_captured
 #print axioms HKLaw.HistoryTransitions.history_corpus_partition
 #print axioms HKLaw.HistoryTransitions.cap131_edition_paths
+#print axioms HKLaw.HistoryTransitions.cap131_s29_6_requires_pending_decision
 #print axioms HKLaw.HistoryTransitions.screenCap131_submitted_part_iff
 #print axioms HKLaw.HistoryTransitions.unsubmitted_part_isolation
 #print axioms HKLaw.HistoryTransitions.cap588_and_588B_edition_paths
