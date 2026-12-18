@@ -34,10 +34,15 @@ def eligibleConsecutiveCETerm46 (consecutivePriorTerms : Nat) : Bool :=
 def eligibleChiefExecutive44_46 (p : Facts) (consecutivePriorTerms : Nat) : Bool :=
   chiefExecutive44 p && eligibleConsecutiveCETerm46 consecutivePriorTerms
 
-/-- Article 53(2): upon a vacancy in the office of Chief Executive, a new
-Chief Executive shall be selected within six months under Article 45. -/
-def withinVacancyWindow53_2 (monthsElapsedSinceVacancy : Nat) : Bool :=
-  decide (monthsElapsedSinceVacancy ≤ ceVacancySelectionLimitMonths53_2)
+/-- Article 53(2): upon a vacancy in the office of Chief Executive (`s = .vacant`),
+a new Chief Executive shall be selected within six months in accordance with
+Article 45. Short inability (`s = .shortInability`) invokes acting precedence
+under Article 53(1) without triggering successor selection. -/
+def timelyVacancySelection53_2 (s : Situation) (selectedUnderArticle45 : Bool)
+    (monthsElapsedSinceVacancy : Nat) : Bool :=
+  (s == .vacant) &&
+    selectedUnderArticle45 &&
+    decide (monthsElapsedSinceVacancy ≤ ceVacancySelectionLimitMonths53_2)
 
 theorem citation_53_45_recorded_as_procedure :
     (Data.citations.find? fun c => c.source == 53 && c.target == .article 45) =
@@ -54,9 +59,15 @@ theorem consecutive_cap_boundaries46 :
     eligibleConsecutiveCETerm46 1 = true ∧
     eligibleConsecutiveCETerm46 2 = false := by decide
 
-theorem vacancy_window_exceeded53_2 {months : Nat} (late : 6 < months) :
-    withinVacancyWindow53_2 months = false := by
-  unfold withinVacancyWindow53_2 ceVacancySelectionLimitMonths53_2
+theorem vacancy_selection_requires_vacancy_and_art45 (months : Nat) :
+    timelyVacancySelection53_2 .shortInability true months = false ∧
+    timelyVacancySelection53_2 .inOffice true months = false ∧
+    timelyVacancySelection53_2 .vacant false months = false := by
+  exact ⟨rfl, rfl, rfl⟩
+
+theorem vacancy_window_exceeded53_2 (art45 : Bool) {months : Nat} (late : 6 < months) :
+    timelyVacancySelection53_2 .vacant art45 months = false := by
+  unfold timelyVacancySelection53_2 ceVacancySelectionLimitMonths53_2
   have over : ¬ months ≤ 6 := Nat.not_le_of_gt late
   simp [over]
 
@@ -64,6 +75,7 @@ theorem vacancy_window_exceeded53_2 {months : Nat} (late : 6 < months) :
 
 structure Appropriation51 where
   budgetRefusedByLegCo : Bool
+  appropriationAlreadyApproved : Bool
   legcoAlreadyDissolved : Bool
   priorToNewLegCoElection : Bool
   proposedExpenditure : Nat
@@ -71,17 +83,21 @@ structure Appropriation51 where
   deriving Repr, DecidableEq
 
 /-- Article 51, first sentence: when the sitting Council refuses to pass the
-budget, the Chief Executive may apply to the Council for provisional
-appropriations. -/
+budget introduced by the government (leaving appropriation unapproved), the
+Chief Executive may apply to the Council for provisional appropriations. -/
 def mayApplyToLegCoProvisional51_1 (a : Appropriation51) : Bool :=
-  a.budgetRefusedByLegCo && !a.legcoAlreadyDissolved
+  a.budgetRefusedByLegCo &&
+    !a.appropriationAlreadyApproved &&
+    !a.legcoAlreadyDissolved
 
 /-- Article 51, second sentence: unilateral approval of provisional short-term
-appropriations requires that appropriation cannot be approved because the
-Council has already been dissolved, that the new Council has not yet been
-elected, and that expenditure stays within the previous fiscal year's level. -/
+appropriations requires that appropriation of public funds cannot be approved
+because the Council has already been dissolved (`!a.appropriationAlreadyApproved &&
+a.legcoAlreadyDissolved`), that the new Council has not yet been elected, and
+that expenditure stays within the previous fiscal year's level. -/
 def mayApproveUnilateralShortTerm51_2 (a : Appropriation51) : Bool :=
-  a.legcoAlreadyDissolved &&
+  !a.appropriationAlreadyApproved &&
+    a.legcoAlreadyDissolved &&
     a.priorToNewLegCoElection &&
     decide (a.proposedExpenditure ≤ a.previousFiscalYearExpenditure)
 
@@ -89,6 +105,11 @@ theorem two_routes_in_51_are_mutually_exclusive (a : Appropriation51) :
     (mayApplyToLegCoProvisional51_1 a && mayApproveUnilateralShortTerm51_2 a) = false := by
   cases h : a.legcoAlreadyDissolved <;>
     simp [mayApplyToLegCoProvisional51_1, mayApproveUnilateralShortTerm51_2, h]
+
+theorem no_unilateral_short_term_when_already_approved51 (a : Appropriation51)
+    (approved : a.appropriationAlreadyApproved = true) :
+    mayApproveUnilateralShortTerm51_2 a = false := by
+  simp [mayApproveUnilateralShortTerm51_2, approved]
 
 theorem no_unilateral_short_term_without_dissolution51 (a : Appropriation51)
     (sitting : a.legcoAlreadyDissolved = false) :
@@ -164,14 +185,17 @@ theorem repassed_bill_without_signature_not_effective76 (f : BillFacts)
 /-! ## Article 79(1)–(7) · all seven disqualification grounds and plenary-vote boundary -/
 
 structure MemberFacts79 where
-  lostAbility79_1 : Bool
+  unableToDischargeDuties79_1 : Bool
+  seriousIllnessOrOtherCause79_1 : Bool
   consecutiveMonthsAbsent : Nat
   hasValidReasonForAbsence : Bool
   presidentConsentedToAbsence : Bool
   lostOrRenouncedPR79_3 : Bool
-  acceptedPublicServantAppointment79_4 : Bool
+  acceptedGovernmentAppointment79_4 : Bool
+  becamePublicServant79_4 : Bool
   bankruptOrDefaultedDebtOrder79_5 : Bool
-  convictedAndQualifyingSentence79_6 : Bool
+  convictedCriminalOffenceHereOrElsewhere79_6 : Bool
+  sentencedQualifyingImprisonment79_6 : Bool
   totalMembers : Nat
   presentAtReliefVote : Nat
   yesAtReliefVote : Nat
@@ -180,6 +204,11 @@ structure MemberFacts79 where
   yesAtCensureVote : Nat
   deriving Repr, DecidableEq
 
+/-- Article 79(1): inability to discharge duties requires both loss of capacity
+to discharge the office and serious illness or other qualifying reasons. -/
+def incapacityGround79_1 (m : MemberFacts79) : Bool :=
+  m.unableToDischargeDuties79_1 && m.seriousIllnessOrOtherCause79_1
+
 /-- Article 79(2): three consecutive months' absence triggers declaration only
 when there is neither a valid reason nor the President's consent. -/
 def absentWithoutConsentOrReason79_2 (m : MemberFacts79) : Bool :=
@@ -187,15 +216,24 @@ def absentWithoutConsentOrReason79_2 (m : MemberFacts79) : Bool :=
     !m.hasValidReasonForAbsence &&
     !m.presidentConsentedToAbsence
 
+/-- Article 79(4): requires both accepting a government appointment and
+becoming a public servant (unpaid advisory appointments alone do not suffice). -/
+def publicServiceGround79_4 (m : MemberFacts79) : Bool :=
+  m.acceptedGovernmentAppointment79_4 && m.becamePublicServant79_4
+
 def nonVoteGround79_1_to_5 (m : MemberFacts79) : Bool :=
-  m.lostAbility79_1 ||
+  incapacityGround79_1 m ||
     absentWithoutConsentOrReason79_2 m ||
     m.lostOrRenouncedPR79_3 ||
-    m.acceptedPublicServantAppointment79_4 ||
+    publicServiceGround79_4 m ||
     m.bankruptOrDefaultedDebtOrder79_5
 
+/-- Article 79(6): requires criminal conviction within or outside the Region,
+qualifying imprisonment sentence, and a quorum-backed two-thirds relief motion
+of members present. -/
 def convictionReliefGround79_6 (m : MemberFacts79) : Bool :=
-  m.convictedAndQualifyingSentence79_6 &&
+  m.convictedCriminalOffenceHereOrElsewhere79_6 &&
+    m.sentencedQualifyingImprisonment79_6 &&
     vote79 m.totalMembers m.presentAtReliefVote m.yesAtReliefVote
 
 def censureGround79_7 (m : MemberFacts79) : Bool :=
@@ -207,6 +245,20 @@ def presidentMustDeclare79 (m : MemberFacts79) : Bool :=
   nonVoteGround79_1_to_5 m ||
     convictionReliefGround79_6 m ||
     censureGround79_7 m
+
+theorem compound_grounds_79_1_4_6_require_both_limbs :
+    let base : MemberFacts79 :=
+      ⟨false, false, 0, false, false, false, false, false, false, false, false, 90, 60, 40, false, 0, 0⟩
+    presidentMustDeclare79 { base with unableToDischargeDuties79_1 := true } = false ∧
+    presidentMustDeclare79 { base with unableToDischargeDuties79_1 := true,
+                                       seriousIllnessOrOtherCause79_1 := true } = true ∧
+    presidentMustDeclare79 { base with acceptedGovernmentAppointment79_4 := true } = false ∧
+    presidentMustDeclare79 { base with acceptedGovernmentAppointment79_4 := true,
+                                       becamePublicServant79_4 := true } = true ∧
+    presidentMustDeclare79 { base with convictedCriminalOffenceHereOrElsewhere79_6 := true } = false ∧
+    presidentMustDeclare79 { base with convictedCriminalOffenceHereOrElsewhere79_6 := true,
+                                       sentencedQualifyingImprisonment79_6 := true } = true := by
+  decide
 
 theorem consent_or_valid_reason_blocks_79_2 (m : MemberFacts79)
     (excused : m.consecutiveMonthsAbsent < 3 ∨
@@ -242,19 +294,21 @@ theorem grounds_6_and_7_require_two_thirds_present (m : MemberFacts79)
   simp [presidentMustDeclare79, no1to5, convictionReliefGround79_6,
     censureGround79_7, noVote6, noVote7]
 
-/-- No predicate inspecting only the underlying conviction and misbehaviour
-flags (without the plenary attendance and vote counts) can match Article 79(6)
-and (7). -/
+/-- No predicate inspecting only the underlying conviction/sentence and
+misbehaviour flags (without plenary attendance and vote counts) can match
+Article 79(6) and (7). -/
 theorem no_vote_free_screen_for_79_6_and_7 :
-    ¬ ∃ screen : Bool → Bool → Bool,
+    ¬ ∃ screen : Bool → Bool → Bool → Bool,
       ∀ m : MemberFacts79, nonVoteGround79_1_to_5 m = false →
-        screen m.convictedAndQualifyingSentence79_6 m.misbehaviourOrBreachOfOath79_7 =
+        screen m.convictedCriminalOffenceHereOrElsewhere79_6
+          m.sentencedQualifyingImprisonment79_6
+          m.misbehaviourOrBreachOfOath79_7 =
           presidentMustDeclare79 m := by
   rintro ⟨screen, h⟩
   let passed6 : MemberFacts79 :=
-    ⟨false, 0, false, false, false, false, false, true, 90, 60, 40, false, 0, 0⟩
+    ⟨false, false, 0, false, false, false, false, false, false, true, true, 90, 60, 40, false, 0, 0⟩
   let failed6 : MemberFacts79 :=
-    ⟨false, 0, false, false, false, false, false, true, 90, 60, 39, false, 0, 0⟩
+    ⟨false, false, 0, false, false, false, false, false, false, true, true, 90, 60, 39, false, 0, 0⟩
   have hPass := h passed6 rfl
   have hFail := h failed6 rfl
   have clash : presidentMustDeclare79 passed6 = presidentMustDeclare79 failed6 :=
