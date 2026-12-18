@@ -53,10 +53,11 @@ def excoAppointment55 (p : Facts) (_pool : ExCoSource55) (appointedByCE : Bool)
   appointedByCE && excoPersonal55 p &&
     decide (memberStart < memberEnd ∧ memberEnd ≤ appointingCEEnd)
 
-/-- Article 55(3) allows the Chief Executive to invite other persons concerned
-to sit in on meetings without making them members under Article 55(1)–(2). -/
-def maySitIn55_3 (invitedByCE deemedNecessary : Bool) : Bool :=
-  invitedByCE && deemedNecessary
+/-- Article 55(3) allows the Chief Executive, as deemed necessary, to invite
+other persons concerned to sit in on meetings without making them members under
+Article 55(1)–(2). -/
+def maySitIn55_3 (invitedByCE deemedNecessary personConcerned : Bool) : Bool :=
+  invitedByCE && deemedNecessary && personConcerned
 
 theorem principalOfficial61_implies_exco55 {p : Facts}
     (h : principalOfficial61 p = true) : excoPersonal55 p = true := by
@@ -86,7 +87,8 @@ theorem exco_expires_with_appointing_ce {p : Facts} {pool : ExCoSource55}
 
 theorem sitIn55_needs_no_sharedStatus (p : Facts) :
     excoPersonal55 { p with chineseCitizen := false } = false ∧
-    maySitIn55_3 true true = true := by
+    maySitIn55_3 true true true = true ∧
+    maySitIn55_3 true true false = false := by
   simp [excoPersonal55, sharedStatus, maySitIn55_3]
 
 /-! ## Article 56 · mandatory consultation, three carve-outs and record duty · 徵詢行政會議意見、三項例外及記錄理由
@@ -307,6 +309,7 @@ structure PublicServiceCandidate where
   employedInIndividualCapacity : Bool
   responsibleToHKSARGovernment : Bool
   outsideRecruitmentRequired : Bool
+  recruitedFromOutsideHK : Bool
   qualifiedForTechnicalPost : Bool
   deriving Repr, DecidableEq
 
@@ -339,7 +342,8 @@ def eligible99_101 (role : PublicServiceRole) (c : PublicServiceCandidate) : Boo
   | .professionalOrTechnical =>
     c.qualifiedForTechnicalPost &&
       (baseline99Only c || foreignCarveOut101_1 c ||
-        (c.outsideRecruitmentRequired && individualAccountability101_2 c)) &&
+        (c.outsideRecruitmentRequired && c.recruitedFromOutsideHK &&
+          individualAccountability101_2 c)) &&
       c.responsibleToHKSARGovernment
 
 theorem citation_99_101_recorded_as_exceptionRule :
@@ -374,6 +378,7 @@ theorem exception101_strictly_widens_general_and_bars_reserved :
         employedInIndividualCapacity := true
         responsibleToHKSARGovernment := true
         outsideRecruitmentRequired := false
+        recruitedFromOutsideHK := false
         qualifiedForTechnicalPost := false }
     baseline99Only pre1997ForeignOfficer = false ∧
     eligible99_101 .generalDepartment pre1997ForeignOfficer = true ∧
@@ -388,6 +393,26 @@ theorem foreign_adviser_requires_individual_capacity (c : PublicServiceCandidate
     (notIndividual : c.employedInIndividualCapacity = false) :
     eligible99_101 .departmentAdviser c = false := by
   simp [eligible99_101, individualAccountability101_2, foreign, notIndividual]
+
+/-- Under Article 101(2), the outside-recruitment route for professional and
+technical posts requires that the candidate be recruited from outside Hong Kong:
+changing only `recruitedFromOutsideHK` flips eligibility from `true` to `false`. -/
+theorem outside_recruitment_101_2_requires_outside_candidate :
+    let outsideRecruit : PublicServiceCandidate :=
+      { status := ⟨false, false, true, 38, 0⟩
+        belowPrescribedRank99 := false
+        foreignNational := true
+        previouslyServedInHKPublicService := false
+        holdsHKPermanentIdentityCard := false
+        employedInIndividualCapacity := true
+        responsibleToHKSARGovernment := true
+        outsideRecruitmentRequired := true
+        recruitedFromOutsideHK := true
+        qualifiedForTechnicalPost := true }
+    let localCandidate := { outsideRecruit with recruitedFromOutsideHK := false }
+    eligible99_101 .professionalOrTechnical outsideRecruit = true ∧
+    eligible99_101 .professionalOrTechnical localCandidate = false := by
+  decide
 
 /-! ## Article 104 · assumption-of-office oath scope and dual pledge gate · 就職宣誓範圍與雙重誓言要求
 
