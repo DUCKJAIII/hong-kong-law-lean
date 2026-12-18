@@ -197,15 +197,22 @@ structure Reorganization105F where
 inductive Qualification105F where
   | applyCorresponding
   | noCorrespondingFound
+  | outsideScope552_8_2
   | unresolvedQualification
   deriving Repr, DecidableEq
 
 def screen105F (f : Reorganization105F) : Qualification105F :=
   match f.within552_8_2, f.contraryIntention, f.correspondingEnactmentExists with
+  | some false, _, _ => .outsideScope552_8_2
+  | some true, some true, _ => .outsideScope552_8_2
   | some true, some false, some true => .applyCorresponding
   | some true, some false, some false => .noCorrespondingFound
-  | some false, _, _ => .noCorrespondingFound
   | _, _, _ => .unresolvedQualification
+
+theorem outside_scope_105F_distinct_from_missing :
+    screen105F ⟨.dlcs, some false, some true, some false⟩ = .outsideScope552_8_2 ∧
+    screen105F ⟨.dlcs, some true, some false, some false⟩ = .noCorrespondingFound := by
+  decide
 
 theorem unresolved_105F_when_open (a : Authority132) (c : Option Bool) :
     screen105F ⟨a, none, c, some false⟩ = .unresolvedQualification := rfl
@@ -338,34 +345,77 @@ theorem section_pending_tag_misclassifies_s27 :
   have clash : status622_s27 1 false = status622_s27 3 true := h1.symm.trans h3
   exact (by decide : status622_s27 1 false ≠ status622_s27 3 true) clash
 
+def cap549_s90CommencementDay : Nat := 20000816
+def cap549_s90WindowEndDay : Nat := 20001230
+
+/-- Cap. 549 s. 90(5): application window for listing ran from commencement of
+s. 90 on 16 August 2000 through 30 December 2000 inclusive. -/
+def applicationWindow549_s90_5 (applicationDay : Nat) : Option Bool :=
+  if Timeline.validDay applicationDay && applicationDay ≤ 20261207 then
+    some (decide (cap549_s90CommencementDay ≤ applicationDay ∧
+      applicationDay ≤ cap549_s90WindowEndDay))
+  else none
+
+/-- Cap. 549 s. 90(7): prior-practice continuity protects a person practising
+immediately before commencement of s. 90 (16 August 2000) during the period up
+to the expiry of the s. 90(5) window on 30 December 2000. -/
+def priorPractice549_s90_7 (practisingImmediatelyBefore20000816 : Bool)
+    (practiceDay : Nat) : Option Bool :=
+  if Timeline.validDay practiceDay && practiceDay ≤ 20261207 then
+    some (practisingImmediatelyBefore20000816 &&
+      decide (cap549_s90CommencementDay ≤ practiceDay ∧
+        practiceDay ≤ cap549_s90WindowEndDay))
+  else none
+
 inductive Cap549Route where
   | operationalList
-  | closedTransitionalWindow
-  | historicTransitionalApplication
+  | beforeApplicationWindow90_5
+  | openApplicationWindow90_5
+  | closedApplicationWindow90_5
+  | protectedPriorPractice90_7
+  | unprotectedOrExpired90_7
   | deferredSubsection8
   deriving Repr, DecidableEq
 
-/-- Cap. 549 s. 90: subsection (8) carries the pending note, whereas s. 90(7)
-concerns the transitional class whose s. 90(5) window ended on 30 Dec 2000. -/
-def status549_s90 (subsection : Nat) (applicationDay : Option Nat) : Option Cap549Route :=
-  if 1 ≤ subsection ∧ subsection ≤ 6 then
+/-- Cap. 549 s. 90 separates the s. 90(5) application window (16 Aug 2000 to
+30 Dec 2000) from s. 90(7) prior-practice protection and uncommenced s. 90(8). -/
+def status549_s90 (subsection : Nat)
+    (practisingImmediatelyBefore20000816 : Bool := false)
+    (day : Option Nat := none) : Option Cap549Route :=
+  if (1 ≤ subsection ∧ subsection ≤ 4) ∨ subsection = 6 then
     some .operationalList
-  else if subsection = 7 then
-    match applicationDay with
-    | none => some .closedTransitionalWindow
+  else if subsection = 5 then
+    match day with
+    | none => some .closedApplicationWindow90_5
     | some d =>
       if Timeline.validDay d && d ≤ 20261207 then
-        some (if d ≤ 20001230 then .historicTransitionalApplication else .closedTransitionalWindow)
+        if d < cap549_s90CommencementDay then some .beforeApplicationWindow90_5
+        else if d ≤ cap549_s90WindowEndDay then some .openApplicationWindow90_5
+        else some .closedApplicationWindow90_5
       else none
+  else if subsection = 7 then
+    match day with
+    | none => some .unprotectedOrExpired90_7
+    | some d =>
+      match priorPractice549_s90_7 practisingImmediatelyBefore20000816 d with
+      | some true => some .protectedPriorPractice90_7
+      | some false => some .unprotectedOrExpired90_7
+      | none => none
   else if subsection = 8 then
     some .deferredSubsection8
   else none
 
 theorem cap549_s90_contrasts :
-    status549_s90 1 none = some .operationalList ∧
-    status549_s90 7 (some 20001230) = some .historicTransitionalApplication ∧
-    status549_s90 7 (some 20001231) = some .closedTransitionalWindow ∧
-    status549_s90 8 none = some .deferredSubsection8 := by
+    status549_s90 1 = some .operationalList ∧
+    applicationWindow549_s90_5 20000815 = some false ∧
+    status549_s90 5 false (some 20000815) = some .beforeApplicationWindow90_5 ∧
+    status549_s90 5 false (some 20000816) = some .openApplicationWindow90_5 ∧
+    status549_s90 5 false (some 20001230) = some .openApplicationWindow90_5 ∧
+    status549_s90 5 false (some 20001231) = some .closedApplicationWindow90_5 ∧
+    status549_s90 7 true (some 20000816) = some .protectedPriorPractice90_7 ∧
+    status549_s90 7 false (some 20000816) = some .unprotectedOrExpired90_7 ∧
+    status549_s90 7 true (some 20001231) = some .unprotectedOrExpired90_7 ∧
+    status549_s90 8 = some .deferredSubsection8 := by
   decide
 
 end HKLaw.Inactive
