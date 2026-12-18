@@ -17,15 +17,19 @@ the Part XV amendments to the parent *Banking Ordinance*, `Cap. 155`, under
   to deemed `r. 6(1)` consolidation notices for `r. 23`, `r. 35`, `r. 44`, or
   `r. 87` according to which repealed `Cap. 155` section (`87A`, `88`, `81`, or
   `83`) subrule `(2)` specifies.
-* `r. 103(1)–(2)` (`2` groups, `1` occurrence each) cites `"s87A_2_a"` via
-  `"former section 87A(2)(a) approval"`, deeming a `r. 24(1)` share-acquisition
-  consent subject to a `30 September 2019` (`20190930`) completion deadline
-  when shares were not yet held (`r. 103(1)(c)`), while barring further share
-  acquisitions under the deemed consent when the shares were already held
-  before `1 July 2019` (`r. 103(2)`).
+* `r. 103(1)–(3)` (`2` groups, `1` occurrence each) cites `"s87A_2_a"` via
+  `"former section 87A(2)(a) approval"` (covering both express `s. 87A(2)(a)`
+  approvals and approvals deemed granted via `s. 87A(3)`), deeming a `r. 24(1)`
+  share-acquisition consent subject to a `30 September 2019` (`20190930`)
+  completion deadline when shares were not yet held (`r. 103(1)(c)`), carrying
+  over attached conditions only if they were themselves in effect immediately
+  before `1 July 2019` (`r. 103(1)(b)`), and barring further share acquisitions
+  under the deemed consent when the shares were already held before `1 July 2019`
+  (`r. 103(2)`).
 * `r. 122(1)(a)–(b)` (`3` groups, `1` occurrence each) cites `"s83_4A"` via
   `"former section 83(4A) permit"`, deeming a `r. 92(1)` connected-party
-  consent that expires at the end of `30 September 2019` (`r. 122(2)`).
+  consent (carrying over conditions in effect immediately before `1 July 2019`)
+  that expires at the end of `30 September 2019` (`r. 122(2)`).
 
 In the 7 December 2026 HKeL snapshot, stripping `"_4A"` from `"s83_4A"` hits a
 real `.repealed` section key `"s83"` inside `Cap. 155S` itself—namely `Cap. 155S
@@ -103,7 +107,6 @@ Cap. 155 and `block0043` for subsidiary Cap. 155S):
    for remaining non-exposure Part XV rules), whereas `Cap. 155 s. 87A` replays
    to `Scope.checkStatus` via `.repealed`. -/
 theorem double_83_and_parent_edition_paths :
-    -- Subsidiary Cap. 155S (Editions 1355 & 1356): Part 9 sources operational
     replayDoc Current.Snapshot.block0043.rows[10]?
       [.absent, .operational, .operational, .operational, .absent] =
       some (cap155SEnSha, .operationalPath) ∧
@@ -116,14 +119,12 @@ theorem double_83_and_parent_edition_paths :
     replayDoc Current.Snapshot.block0043.rows[11]?
       [.absent, .operational, .operational, .operational, .operational, .absent] =
       some (cap155SZhSha, .operationalPath) ∧
-    -- Subsidiary Cap. 155S local r. 83 (CRM overlap, repealed L.N. 169 of 2023 r. 29)
     replayDoc Current.Snapshot.block0043.rows[10]?
       [.absent, .operational, .operational, .repealed] =
       some (cap155SEnSha, .checkStatus) ∧
     replayDoc Current.Snapshot.block0043.rows[11]?
       [.absent, .operational, .operational, .repealed] =
       some (cap155SZhSha, .checkStatus) ∧
-    -- Parent Cap. 155 (Editions 1317 & 1318): s. 83 and s. 87A repealed, s. 79A operational
     replayDoc Current.Snapshot.block0042.rows[4]?
       [.absent, .operational, .repealed] =
       some (cap155EnSha, .checkStatus) ∧
@@ -143,10 +144,6 @@ inductive Provision83Identity where
   | localRulesCrmOverlapValuation         -- Cap. 155S r. 83, repealed L.N. 169 of 2023 r. 29
   deriving Repr, DecidableEq, BEq
 
-/-- Stripping a subsection suffix (`"s83_4A" → "s83"`) and checking only the
-section key `"s83"` plus `Scope.checkStatus` cannot distinguish repealed parent
-`Cap. 155 s. 83` from repealed local `Cap. 155S r. 83`, because both share key
-`"s83"` and `Scope.checkStatus` on the verified snapshot. -/
 def sectionPrefix (key : String) : String :=
   String.ofList (key.toList.takeWhile (· ≠ '_'))
 
@@ -175,10 +172,10 @@ inductive ConsolidationBasis where
   deriving Repr, DecidableEq, BEq
 
 inductive Referring79ARule where
-  | rule102   -- Part 9 Div 3: former Cap. 155 s. 87A (share capital) → apply r. 23
-  | rule109   -- Part 9 Div 6: former Cap. 155 s. 88 (land) → apply r. 35
-  | rule114   -- Part 9 Div 7: former Cap. 155 s. 81 (counterparty) → apply r. 44
-  | rule120   -- Part 9 Div 8: former Cap. 155 s. 83 (connected party) → apply r. 87
+  | rule102
+  | rule109
+  | rule114
+  | rule120
   deriving Repr, DecidableEq, BEq
 
 inductive FormerPartXVSection where
@@ -220,10 +217,10 @@ structure DeemedRule6Notice where
   deriving Repr, DecidableEq, BEq
 
 /-- Deeming screen for Cap. 155S rr. 102(1)–(2), 109(1)–(2), 114(1)–(2), and
-120(1)–(2): a pre-1 July 2019 `Cap. 155 s. 79A` notice produces a deemed
-`r. 6(1)` notice on `20190701` for a given Part 9 rule iff it was in effect
-immediately before `20190701` and its subrule `(2)` subject matches that rule's
-former Part XV section. -/
+120(1)–(2) (given to an authorized institution): a pre-1 July 2019 `Cap. 155
+s. 79A` notice produces a deemed `r. 6(1)` notice on `20190701` iff it was in
+effect immediately before `20190701` and its subrule `(2)` subject matches that
+rule's former Part XV section. -/
 def screenDeemedRule6 (r : Referring79ARule) (inEffectBefore20190701 : Bool)
     (noticeSubject : FormerPartXVSection) (basis : ConsolidationBasis) :
     Option DeemedRule6Notice :=
@@ -239,10 +236,6 @@ theorem screenDeemedRule6_iff (r : Referring79ARule) (live : Bool)
       live = true ∧ subj = requiredFormerSubject r := by
   cases r <;> cases live <;> cases subj <;> cases basis <;> decide
 
-/-- Because all four Part 9 rules emit the identical bare target `"s79A"` (with
-`occurrences = 2`), no resolver inspecting only `(hit.target, basis)` can choose
-the deemed `Cap. 155S` exposure-limit rule without the subrule `(2)` definition
-context. -/
 theorem bare_s79A_target_cannot_route :
     (∀ r : Referring79ARule, (rule79AHit r).target = "s79A" ∧
       rule79AHit r ∈ historyHits155S) ∧
@@ -255,45 +248,66 @@ theorem bare_s79A_target_cannot_route :
   have h120 : f ("s79A", .consolidated) = .rule87 := hf .rule120
   exact (by decide : ExposureLimitRule.rule23 ≠ .rule87) (h102.symm.trans h120)
 
-/-! ## 4. Rule 103(1)–(2) share-acquisition deadline and pre-held bar (`s87A_2_a`) -/
+/-! ## 4. Rule 103(1)–(3) share-acquisition deadline, condition survival and pre-held bar (`s87A_2_a`) -/
+
+/-- Rule 103(3)(a)–(b): "former section 87A(2)(a) approval" includes both an
+express approval under `s. 87A(2)(a)` and an approval deemed granted under
+`s. 87A(2)(a)` by virtue of `s. 87A(3)`. -/
+inductive Approval87ASource where
+  | express87A_2_a
+  | deemedVia87A_3
+  deriving Repr, DecidableEq, BEq
+
+/-- Rules 103(1)(b) and 122(1)(b): an attached condition carries over to the
+deemed consent only if the condition itself was in effect immediately before
+1 July 2019. -/
+def effectivePriorCondition (hadAttachedCondition conditionInEffectBefore20190701 : Bool) : Bool :=
+  hadAttachedCondition && conditionInEffectBefore20190701
 
 inductive Rule103Outcome where
   | noDeemedConsent
   | deemedRule24_1Valid (priorConditionsContinue : Bool)
   | breachedSept30Deadline (priorConditionsContinue : Bool)
   | noFurtherAcquisitionConsent (priorConditionsContinue : Bool)
-  | unassessedDate
+  | unknownCompletionDate (priorConditionsContinue : Bool)
+  | invalidOrOutOfWindowDate
   deriving Repr, DecidableEq, BEq
 
-/-- Screen for Cap. 155S r. 103(1)–(2) (`former section 87A(2)(a) approval`):
-* If not in effect immediately before `20190701`: `.noDeemedConsent`.
-* If the approved share capital was already held before `20190701` (`r. 103(2)`):
-  no deemed `r. 24(1)` consent for acquiring further share capital, while any
-  pre-existing `r. 103(1)(b)` conditions continue to bind the holding.
-* If not yet held before `20190701` (`r. 103(1)(a)–(c)`): deemed `r. 24(1)`
-  consent given on `20190701` subject to an automatic condition requiring the
-  institution to come to hold the approved share capital on or before
-  `20190930` (`30 September 2019`). -/
-def screen103 (inEffectBefore20190701 alreadyHeldBefore20190701 hadPriorCondition : Bool)
+/-- Screen for Cap. 155S r. 103(1)–(3) (`former section 87A(2)(a) approval`):
+separates missing completion-date observations (`none` → `.unknownCompletionDate`)
+from invalid or pre-commencement dates (`.invalidOrOutOfWindowDate`), and carries
+over prior attached conditions only if those conditions remained in effect
+immediately before `20190701`. -/
+def screen103 (_source : Approval87ASource)
+    (inEffectBefore20190701 alreadyHeldBefore20190701
+     hadAttachedCondition conditionInEffectBefore20190701 : Bool)
     (completionDay : Option Nat) : Rule103Outcome :=
+  let condLive := effectivePriorCondition hadAttachedCondition conditionInEffectBefore20190701
   if !inEffectBefore20190701 then
     .noDeemedConsent
   else if alreadyHeldBefore20190701 then
-    .noFurtherAcquisitionConsent hadPriorCondition
+    .noFurtherAcquisitionConsent condLive
   else
     match completionDay with
-    | none => .unassessedDate
+    | none => .unknownCompletionDate condLive
     | some d =>
       if Timeline.validDay d && decide (belrCommencementDay ≤ d) && decide (d ≤ 20261207) then
         if d ≤ belrTransitionalCutoffDay then
-          .deemedRule24_1Valid hadPriorCondition
+          .deemedRule24_1Valid condLive
         else
-          .breachedSept30Deadline hadPriorCondition
+          .breachedSept30Deadline condLive
       else
-        .unassessedDate
+        .invalidOrOutOfWindowDate
 
-theorem screen103_valid_iff (live preHeld priorCond : Bool) (day : Option Nat) :
-    screen103 live preHeld priorCond day = .deemedRule24_1Valid priorCond ↔
+theorem both_87A_3_sources_qualify103
+    (live preHeld hadCond condLive : Bool) (day : Option Nat) :
+    screen103 .express87A_2_a live preHeld hadCond condLive day =
+      screen103 .deemedVia87A_3 live preHeld hadCond condLive day := rfl
+
+theorem screen103_valid_iff (src : Approval87ASource)
+    (live preHeld hadCond condLive : Bool) (day : Option Nat) :
+    screen103 src live preHeld hadCond condLive day =
+      .deemedRule24_1Valid (effectivePriorCondition hadCond condLive) ↔
       live = true ∧
       preHeld = false ∧
       ∃ d : Nat,
@@ -324,46 +338,55 @@ theorem screen103_valid_iff (live preHeld priorCond : Bool) (day : Option Nat) :
           · simp [screen103, belrCommencementDay, hv, hStart]
 
 theorem screen103_preheld_bars_further_acquisition
-    (priorCond : Bool) (day : Option Nat) :
-    screen103 true true priorCond day = .noFurtherAcquisitionConsent priorCond :=
+    (src : Approval87ASource) (hadCond condLive : Bool) (day : Option Nat) :
+    screen103 src true true hadCond condLive day =
+      .noFurtherAcquisitionConsent (effectivePriorCondition hadCond condLive) :=
   rfl
 
 theorem screen103_boundaries :
-    screen103 true false true (some 20190701) = .deemedRule24_1Valid true ∧
-    screen103 true false false (some 20190930) = .deemedRule24_1Valid false ∧
-    screen103 true false true (some 20191001) = .breachedSept30Deadline true ∧
-    screen103 true false true (some 20190931) = .unassessedDate ∧
-    screen103 true true true (some 20190815) = .noFurtherAcquisitionConsent true ∧
-    screen103 false false true (some 20190815) = .noDeemedConsent := by
+    screen103 .express87A_2_a true false true true (some 20190701) = .deemedRule24_1Valid true ∧
+    screen103 .express87A_2_a true false true false (some 20190701) = .deemedRule24_1Valid false ∧
+    screen103 .deemedVia87A_3 true false false false (some 20190930) = .deemedRule24_1Valid false ∧
+    screen103 .express87A_2_a true false true true (some 20191001) = .breachedSept30Deadline true ∧
+    screen103 .express87A_2_a true false true true none = .unknownCompletionDate true ∧
+    screen103 .express87A_2_a true false true true (some 20190931) = .invalidOrOutOfWindowDate ∧
+    screen103 .express87A_2_a true false true true (some 20190630) = .invalidOrOutOfWindowDate ∧
+    screen103 .express87A_2_a true true true true (some 20190815) = .noFurtherAcquisitionConsent true ∧
+    screen103 .express87A_2_a false false true true (some 20190815) = .noDeemedConsent := by
   decide
 
 /-! ## 5. Rule 122(1)–(2) connected-party permit sunset (`s83_4A`) -/
 
 inductive Rule122Outcome where
+  | invalidOrPostSnapshotDate
+  | beforeBelrCommencement
   | noDeemedConsent
   | activeDeemedRule92_1 (priorConditionsContinue : Bool)
   | expiredAfter20190930
-  | outOfRangeDate
   deriving Repr, DecidableEq, BEq
 
 /-- Screen for Cap. 155S r. 122(1)–(2) (`former section 83(4A) permit`):
-a permit under `Cap. 155 s. 83(4A)` in effect immediately before `20190701` is
-deemed to be a `r. 92(1)` consent given on `20190701` (with prior conditions
-preserved under `r. 122(1)(b)`), and ceases to have effect at the end of
-`30 September 2019` (`r. 122(2)`). -/
-def screen122 (inEffectBefore20190701 hadPriorCondition : Bool)
+separates invalid/post-snapshot dates from pre-commencement queries
+(`queryDay < 20190701`), preserves attached conditions only if they were in
+effect immediately before `20190701` (`r. 122(1)(b)`), and expires the deemed
+consent after `20190930` (`r. 122(2)`). -/
+def screen122 (inEffectBefore20190701 hadAttachedCondition conditionInEffectBefore20190701 : Bool)
     (queryDay : Nat) : Rule122Outcome :=
-  if !Timeline.validDay queryDay || queryDay < belrCommencementDay || 20261207 < queryDay then
-    .outOfRangeDate
+  let condLive := effectivePriorCondition hadAttachedCondition conditionInEffectBefore20190701
+  if !Timeline.validDay queryDay || 20261207 < queryDay then
+    .invalidOrPostSnapshotDate
+  else if queryDay < belrCommencementDay then
+    .beforeBelrCommencement
   else if !inEffectBefore20190701 then
     .noDeemedConsent
   else if queryDay ≤ belrTransitionalCutoffDay then
-    .activeDeemedRule92_1 hadPriorCondition
+    .activeDeemedRule92_1 condLive
   else
     .expiredAfter20190930
 
-theorem screen122_active_iff (live priorCond : Bool) (queryDay : Nat) :
-    screen122 live priorCond queryDay = .activeDeemedRule92_1 priorCond ↔
+theorem screen122_active_iff (live hadCond condLive : Bool) (queryDay : Nat) :
+    screen122 live hadCond condLive queryDay =
+      .activeDeemedRule92_1 (effectivePriorCondition hadCond condLive) ↔
       live = true ∧
       Timeline.validDay queryDay = true ∧
       20190701 ≤ queryDay ∧
@@ -371,25 +394,25 @@ theorem screen122_active_iff (live priorCond : Bool) (queryDay : Nat) :
   cases hv : Timeline.validDay queryDay with
   | false => simp [screen122, hv]
   | true =>
-    by_cases hStart : queryDay < 20190701
-    · have hNotGe : ¬ (20190701 ≤ queryDay) := by omega
-      simp [screen122, belrCommencementDay, hv, hStart, hNotGe]
-    · have hGe : 20190701 ≤ queryDay := by omega
-      by_cases hSnap : 20261207 < queryDay
-      · have hNotCut : ¬ (queryDay ≤ 20190930) := by omega
-        simp [screen122, belrCommencementDay, hv, hStart, hSnap, hNotCut]
-      · cases live with
+    by_cases hSnap : 20261207 < queryDay
+    · have hNotCut : ¬ (queryDay ≤ 20190930) := by omega
+      simp [screen122, hv, hSnap, hNotCut]
+    · by_cases hStart : queryDay < 20190701
+      · have hNotGe : ¬ (20190701 ≤ queryDay) := by omega
+        simp [screen122, belrCommencementDay, hv, hSnap, hStart, hNotGe]
+      · have hGe : 20190701 ≤ queryDay := by omega
+        cases live with
         | false =>
-          simp [screen122, belrCommencementDay, hv, hStart, hSnap]
+          simp [screen122, belrCommencementDay, hv, hSnap, hStart]
         | true =>
           by_cases hCut : queryDay ≤ 20190930 <;>
             simp [screen122, belrCommencementDay, belrTransitionalCutoffDay,
-              hv, hStart, hGe, hSnap, hCut]
+              hv, hSnap, hStart, hGe, hCut]
 
-theorem screen122_sunset (priorCond : Bool) (queryDay : Nat)
+theorem screen122_sunset (hadCond condLive : Bool) (queryDay : Nat)
     (hValid : Timeline.validDay queryDay = true)
     (hAfter : 20191001 ≤ queryDay) (hSnap : queryDay ≤ 20261207) :
-    screen122 true priorCond queryDay = .expiredAfter20190930 := by
+    screen122 true hadCond condLive queryDay = .expiredAfter20190930 := by
   have hNotBefore : ¬ (queryDay < 20190701) := by omega
   have hNotAfterSnap : ¬ (20261207 < queryDay) := by omega
   have hNotCut : ¬ (queryDay ≤ 20190930) := by omega
@@ -397,12 +420,13 @@ theorem screen122_sunset (priorCond : Bool) (queryDay : Nat)
     hValid, hNotBefore, hNotAfterSnap, hNotCut]
 
 theorem screen122_boundaries :
-    screen122 true true 20190701 = .activeDeemedRule92_1 true ∧
-    screen122 true false 20190930 = .activeDeemedRule92_1 false ∧
-    screen122 true true 20191001 = .expiredAfter20190930 ∧
-    screen122 false true 20190801 = .noDeemedConsent ∧
-    screen122 true true 20190630 = .outOfRangeDate ∧
-    screen122 true true 20190931 = .outOfRangeDate := by
+    screen122 true true true 20190701 = .activeDeemedRule92_1 true ∧
+    screen122 true true false 20190701 = .activeDeemedRule92_1 false ∧
+    screen122 true false false 20190930 = .activeDeemedRule92_1 false ∧
+    screen122 true true true 20191001 = .expiredAfter20190930 ∧
+    screen122 false true true 20190801 = .noDeemedConsent ∧
+    screen122 true true true 20190630 = .beforeBelrCommencement ∧
+    screen122 true true true 20190931 = .invalidOrPostSnapshotDate := by
   decide
 
 end HKLaw.ExposureLimits

@@ -15,24 +15,19 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : ExposureLimits.historyHits155S.length = 9 := by decide +kernel
+example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .consolidated = some ⟨.rule23, .consolidated, 20190701⟩ := by decide
+example : ExposureLimits.screen103 .express87A_2_a true false true true (some 20190930) = .deemedRule24_1Valid true := by decide
+example : ExposureLimits.screen103 .express87A_2_a true false true false (some 20190930) = .deemedRule24_1Valid false := by decide
+example : ExposureLimits.screen103 .deemedVia87A_3 true false true true none = .unknownCompletionDate true := by decide
+example : ExposureLimits.screen103 .express87A_2_a true false true true (some 20190931) = .invalidOrOutOfWindowDate := by decide
+example : ExposureLimits.screen122 true true false 20190930 = .activeDeemedRule92_1 false := by decide
+example : ExposureLimits.screen122 true true true 20190630 = .beforeBelrCommencement := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
 example : Continuity.notice114 (some 20140302) none none none = .preserveOld := by decide
 example : Continuity.notice114 none (some true) (some true) (some true) = .needsReview := by decide
-example : ExposureLimits.historyHits155S.length = 9 := by decide +kernel
-example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .consolidated =
-    some ⟨.rule23, .consolidated, 20190701⟩ := by decide
-example : ExposureLimits.screenDeemedRule6 .rule120 true .s83 .unconsolidated =
-    some ⟨.rule87, .unconsolidated, 20190701⟩ := by decide
-example : ExposureLimits.screen103 true false true (some 20190930) =
-    .deemedRule24_1Valid true := by decide
-example : ExposureLimits.screen103 true true true (some 20190801) =
-    .noFurtherAcquisitionConsent true := by decide
-example : ExposureLimits.screen122 true true 20190930 =
-    .activeDeemedRule92_1 true := by decide
-example : ExposureLimits.screen122 true true 20191001 =
-    .expiredAfter20190930 := by decide
 example : Incorporation.amount8A1 .consequence ⟨false, false, true⟩ 0 = some 0 := by decide
 example : Employment.firstFourPass 960 1020 1020 1080 = false := by decide
 example : Wages.topUpCents 0 1 71 = 1 := by decide
@@ -73,6 +68,7 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.ExposureLimits.prefix_strip_collides_on_s83
 #print axioms HKLaw.ExposureLimits.screenDeemedRule6_iff
 #print axioms HKLaw.ExposureLimits.bare_s79A_target_cannot_route
+#print axioms HKLaw.ExposureLimits.both_87A_3_sources_qualify103
 #print axioms HKLaw.ExposureLimits.screen103_valid_iff
 #print axioms HKLaw.ExposureLimits.screen103_preheld_bars_further_acquisition
 #print axioms HKLaw.ExposureLimits.screen103_boundaries
