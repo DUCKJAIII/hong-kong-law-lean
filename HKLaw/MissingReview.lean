@@ -522,7 +522,7 @@ private def replayDoc (docOpt : Option Document) (marks : List Mark) :
     Option (String × Scope) :=
   docOpt.map fun doc => (doc.digest.sha256, marks.foldl descend (start doc.edition))
 
-/-! ## 2. `layout` route screen · Cap. 541B s. 2A(4) and Cap. 155L s. 382(5)–(7) -/
+/-! ## 2. `layout` route screens · Cap. 541B s. 2A(4) and Cap. 155L s. 382(1)–(7) -/
 
 def layoutItems : List Item :=
   reviewed.filter (·.route == .layout)
@@ -565,6 +565,38 @@ theorem layout_edition_paths :
       some (cap155LZhSha, .operationalPath) := by
   decide +kernel
 
+/-- Cap. 541B s. 2A(4)(a)–(c) inclement-weather postponement screen for paired
+Table 1 electoral-registration deadlines (including the 8 sibling-flattened
+`s. 26(4A)` rows): postponement applies only when the provision pair appears
+opposite in Column 1 and Column 2 of Table 1, both prescribe the same date, and
+that date falls on an inclement weather warning day. -/
+inductive WeatherRollover541B where
+  | outsideTable1OrDifferentDates
+  | keepPrescribedDate
+  | postponedToWorkingDay (substitutedDay : Nat)
+  | missingNextNonWarningWorkingDay
+  deriving Repr, DecidableEq, BEq
+
+def screenCap541B_2A_4 (pairedInTable1 sameDatePrescribed
+    fallsOnInclementWeatherDay : Bool)
+    (nextNonWarningWorkingDay : Option Nat) : WeatherRollover541B :=
+  if !pairedInTable1 || !sameDatePrescribed then
+    .outsideTable1OrDifferentDates
+  else if !fallsOnInclementWeatherDay then
+    .keepPrescribedDate
+  else
+    match nextNonWarningWorkingDay with
+    | some d => .postponedToWorkingDay d
+    | none => .missingNextNonWarningWorkingDay
+
+theorem cap541B_rollover_boundaries :
+    screenCap541B_2A_4 true true true (some 20260504) = .postponedToWorkingDay 20260504 ∧
+    screenCap541B_2A_4 true false true (some 20260504) = .outsideTable1OrDifferentDates ∧
+    screenCap541B_2A_4 false true true (some 20260504) = .outsideTable1OrDifferentDates ∧
+    screenCap541B_2A_4 true true false (some 20260504) = .keepPrescribedDate ∧
+    screenCap541B_2A_4 true true true none = .missingNextNonWarningWorkingDay := by
+  decide
+
 inductive StmRiskClass where
   | standardSevenClass
   | group2aCryptoAsset
@@ -582,39 +614,65 @@ inductive BcrFormula where
   | formula31  | formula32  | formula32A | formula32B
   deriving Repr, DecidableEq, BEq
 
-/-- Cap. 155L s. 382(3)–(7): for Group 2a cryptoasset exposures in the trading
-book, STM market-risk capital treats Group 2a cryptoassets as a separate risk
-class and substitutes Formulas 31, 32, 32A, and 32B in place of Formulas 27M,
+/-- Cap. 155L s. 382(1), (3)–(7): applies only to exposures assigned to an
+authorized institution's **trading book** under the STM market-risk approach
+(`assignedToTradingBook = false` returns `none`); for Group 2a cryptoassets in
+the trading book, Formulas 31, 32, 32A, and 32B substitute for Formulas 27M,
 27P, 27T, and 27V across `ss. 281I(2)(a), 281I(2)(e), 281J(2)(e), 281K(2)(b)`. -/
-def selectSbmFormula (rc : StmRiskClass) (t : SbmAggregationTarget) : BcrFormula :=
-  match rc, t with
-  | .standardSevenClass, .deltaSensitivity_281I_2_a => .formula27M
-  | .standardSevenClass, .deltaBucketCapital_281I_2_e => .formula27P
-  | .standardSevenClass, .vegaBucketCapital_281J_2_e => .formula27T
-  | .standardSevenClass, .curvatureBucketCapital_281K_2_b => .formula27V
-  | .group2aCryptoAsset, .deltaSensitivity_281I_2_a => .formula31
-  | .group2aCryptoAsset, .deltaBucketCapital_281I_2_e => .formula32
-  | .group2aCryptoAsset, .vegaBucketCapital_281J_2_e => .formula32A
-  | .group2aCryptoAsset, .curvatureBucketCapital_281K_2_b => .formula32B
+def selectSbmFormula (assignedToTradingBook : Bool) (rc : StmRiskClass)
+    (t : SbmAggregationTarget) : Option BcrFormula :=
+  if !assignedToTradingBook then
+    none
+  else
+    some <|
+      match rc, t with
+      | .standardSevenClass, .deltaSensitivity_281I_2_a => .formula27M
+      | .standardSevenClass, .deltaBucketCapital_281I_2_e => .formula27P
+      | .standardSevenClass, .vegaBucketCapital_281J_2_e => .formula27T
+      | .standardSevenClass, .curvatureBucketCapital_281K_2_b => .formula27V
+      | .group2aCryptoAsset, .deltaSensitivity_281I_2_a => .formula31
+      | .group2aCryptoAsset, .deltaBucketCapital_281I_2_e => .formula32
+      | .group2aCryptoAsset, .vegaBucketCapital_281J_2_e => .formula32A
+      | .group2aCryptoAsset, .curvatureBucketCapital_281K_2_b => .formula32B
 
-theorem crypto2a_always_substitutes_formula (t : SbmAggregationTarget) :
-    selectSbmFormula .group2aCryptoAsset t ≠
-      selectSbmFormula .standardSevenClass t := by
+theorem crypto2a_trading_book_substitutes_and_banking_book_excluded
+    (t : SbmAggregationTarget) (rc : StmRiskClass) :
+    selectSbmFormula false rc t = none ∧
+    selectSbmFormula true .group2aCryptoAsset t ≠
+      selectSbmFormula true .standardSevenClass t := by
+  refine ⟨rfl, ?_⟩
   cases t <;> decide
 
-/-! ## 3. `schedule` route screen · Cap. 112 s. 80(2Z) → Schedule 16E -/
+/-! ## 3. `schedule` route screen · Cap. 112 s. 80(2Z) → Schedule 16E vs. main-body collision -/
 
 def scheduleItems : List Item :=
   reviewed.filter (·.route == .schedule)
 
-theorem schedule_exact :
+/-- The six lower-numbered paragraphs of `Cap. 112 s. 80(2Z)` (`(a)` `s. 28(2)`
+and `(f)–(j)` `s. 29(2)–(6)`, with `(i)` encoded as `_1`) silently match
+main-body `Cap. 112` personal-allowance subsections `ss. 28(2), 29(2)–(6)` in
+`batch025` (`.bothOperational`), whereas the six higher-numbered subsections
+(`s. 28(3)–(6)` and `s. 29(7)–(8)`) exceed the main-body subsection counts and
+surface in `batch002` (`.noExactKey`). -/
+def cap112Colliding80_2ZHits : List Hit := [
+  ⟨"112", "s80_2Z_1", "s29_5", 1⟩,
+  ⟨"112", "s80_2Z_a", "s28_2", 1⟩,
+  ⟨"112", "s80_2Z_f", "s29_2", 1⟩,
+  ⟨"112", "s80_2Z_g", "s29_3", 1⟩,
+  ⟨"112", "s80_2Z_h", "s29_4", 1⟩,
+  ⟨"112", "s80_2Z_j", "s29_6", 1⟩
+]
+
+theorem schedule_exact_and_main_body_collision :
     scheduleItems.map Item.hit =
       [⟨"112", "s80_2Z_50", "s29_8", 1⟩,
        ⟨"112", "s80_2Z_b", "s28_3", 1⟩,
        ⟨"112", "s80_2Z_c", "s28_4", 1⟩,
        ⟨"112", "s80_2Z_d", "s28_5", 1⟩,
        ⟨"112", "s80_2Z_e", "s28_6", 1⟩,
-       ⟨"112", "s80_2Z_k", "s29_7", 1⟩] := by
+       ⟨"112", "s80_2Z_k", "s29_7", 1⟩] ∧
+    batch025.result = .bothOperational ∧
+    (∀ h ∈ cap112Colliding80_2ZHits, h ∈ batch025.rows) := by
   decide +kernel
 
 def cap112EnSha : String :=
@@ -622,10 +680,9 @@ def cap112EnSha : String :=
 def cap112ZhSha : String :=
   "abe0febc1d4a638b460443bbb3ab6ef36a701896c27ebf8a492a45f79cf975d8"
 
-/-- Both `s. 80(2Z)` and `Schedule 16E` (`sch16E`) exist and replay cleanly in
-Cap. 112 (`block0014.rows[18..19]`); `s28_3..6` and `s29_7..8` appear under
-`.noExactKey` because the default section-only scanner indexes ordinance-body
-sections (`s28`, `s29` on personal allowances) rather than schedule sections. -/
+/-- Both `s. 80(2Z)` and `Schedule 16E` (`sch16E`) exist in Cap. 112
+(`block0014.rows[18..19]`, replaying to `.checkEdition` because Cap. 112
+contains uncommenced/pending markers elsewhere in the chapter). -/
 theorem cap112_schedule16E_paths :
     replayDoc Current.Snapshot.block0014.rows[18]?
       [.absent, .operational, .operational, .absent] =
@@ -646,9 +703,6 @@ inductive Cap112Namespace where
   | schedule16EFamilyVehicles -- Cap. 112 Sch. 16E ss. 28–29 (FIHV / FSPE records & returns)
   deriving Repr, DecidableEq, BEq
 
-/-- Stripping `"_3"` from `"s28_3"` without tracking the `Schedule 16E` scope
-defined in `s. 80(2Z)` cannot separate a main-body `s. 28` reference from a
-`Schedule 16E s. 28` reference. -/
 def topSectionKey (key : String) : String :=
   String.ofList (key.toList.takeWhile (· ≠ '_'))
 
@@ -685,9 +739,6 @@ theorem printedPath_xml_anomalies :
        ⟨"159", "s7AH", "s7AC_1", 1⟩] := by
   decide +kernel
 
-/-- Because English and Traditional Chinese editions of Cap. 514 assign
-disjoint XML identifiers to `s. 113(1A)(b)(i)–(iii)`, no single language-blind
-XML `temporalId` resolves both editions simultaneously. -/
 theorem no_single_xml_key_for_cap514_s113 :
     ∀ i ∈ bilingualSplitItems,
       ¬ ∃ k : String, k = i.printedEn ∧ k = i.printedTc := by

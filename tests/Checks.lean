@@ -15,14 +15,15 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : MissingReview.reviewed.length = 400 := by decide +kernel
+example : MissingReview.routeTally .printedPath = (197, 206) := by decide +kernel
+example : MissingReview.screenCap541B_2A_4 true true true (some 20260504) = .postponedToWorkingDay 20260504 := by decide
+example : MissingReview.screenCap541B_2A_4 true false true (some 20260504) = .outsideTable1OrDifferentDates := by decide
+example : MissingReview.selectSbmFormula false .group2aCryptoAsset .deltaBucketCapital_281I_2_e = none := by decide
+example : MissingReview.selectSbmFormula true .group2aCryptoAsset .deltaBucketCapital_281I_2_e = some .formula32 := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
-example : MissingReview.reviewed.length = 400 := by decide +kernel
-example : MissingReview.routeTally .printedPath = (197, 206) := by decide +kernel
-example : MissingReview.routeTally .layout = (11, 13) := by decide +kernel
-example : MissingReview.routeTally .schedule = (6, 6) := by decide +kernel
-example : MissingReview.selectSbmFormula .group2aCryptoAsset .deltaBucketCapital_281I_2_e = .formula32 := by decide
 example : Continuity.notice114 (some 20140302) none none none = .preserveOld := by decide
 example : Continuity.notice114 none (some true) (some true) (some true) = .needsReview := by decide
 example : Incorporation.amount8A1 .consequence ⟨false, false, true⟩ 0 = some 0 := by decide
@@ -59,19 +60,20 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
-#print axioms HKLaw.Addresses.Snapshot.address_totals
-#print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.MissingReview.noExactKey_block_partition
 #print axioms HKLaw.MissingReview.reviewed_covers_noExactKey
 #print axioms HKLaw.MissingReview.route_totals_and_printed_gate
 #print axioms HKLaw.MissingReview.layout_partition
 #print axioms HKLaw.MissingReview.layout_edition_paths
-#print axioms HKLaw.MissingReview.crypto2a_always_substitutes_formula
-#print axioms HKLaw.MissingReview.schedule_exact
+#print axioms HKLaw.MissingReview.cap541B_rollover_boundaries
+#print axioms HKLaw.MissingReview.crypto2a_trading_book_substitutes_and_banking_book_excluded
+#print axioms HKLaw.MissingReview.schedule_exact_and_main_body_collision
 #print axioms HKLaw.MissingReview.cap112_schedule16E_paths
 #print axioms HKLaw.MissingReview.schedule_scope_required_for_cap112_80_2Z
 #print axioms HKLaw.MissingReview.printedPath_xml_anomalies
 #print axioms HKLaw.MissingReview.no_single_xml_key_for_cap514_s113
+#print axioms HKLaw.Addresses.Snapshot.address_totals
+#print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
 #print axioms HKLaw.DefinitionChecks.cap1005_s2_group1_checked
 #print axioms HKLaw.DefinitionChecks.cap57_s2_1_group3_checked
