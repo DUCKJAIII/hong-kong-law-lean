@@ -44,9 +44,9 @@ python3 contribute/work.py check contribute/entries/statement.json --strict-sour
 python3 contribute/work.py start --any
 ```
 
-Edit the printed draft. Run `python3 contribute/work.py pack FILE --strict-source` with its path. Add `--lean` for a rule if Lean 4.36.0 is installed. With no local text, pack a question without `--strict-source` and flag the missing check. Return the file from `contribute/outbox/` with the checks run and one limitation.
+Edit the draft at the path printed by `start`. Replace `FILE` with that path in `python3 contribute/work.py pack FILE --strict-source`. Add `--lean` for a rule if the Lean version in `lean-toolchain` is installed. If the local source is missing, pack a question without `--strict-source` and say which source was unavailable. Return the JSON from `contribute/outbox/` with the checks you ran and any limitations.
 
-第一行核對兩種語文的引文和九個測試。第二行建立草稿。填妥後以 `pack` 核對，交回 `contribute/outbox/` 內的 JSON，註明已做的檢查和限制。不同研究包可選到同一題。
+第一行核對中英引文和九個測試。第二行建立草稿並顯示路徑。填妥後，用草稿路徑取代 `FILE`，再執行 `pack`。有 `lean-toolchain` 指定的 Lean 版本時，可為規則加上 `--lean`。如缺少本機原文，交查證問題時省略 `--strict-source`，並註明欠缺哪份文本。交回 `contribute/outbox/` 內的 JSON，列出已做的檢查和限制。不同研究包可選到同一題。
 
 ## 法源 · Sources
 

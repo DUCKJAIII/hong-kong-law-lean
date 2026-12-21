@@ -45,4 +45,8 @@ python3 contribute/work.py check FILE --strict-source
 python3 contribute/work.py pack FILE --strict-source
 ```
 
-Replace `FILE` with the draft path. Add `--lean` for a rule if Lean 4.36.0 is installed. If the source is unavailable, pack a question without `--strict-source` and disclose the missing check. Return one JSON from `contribute/outbox/` and a note with the location, limitation and checks run. Legal review stays pending. Leave checkers, curated examples, coverage and publishing settings unchanged.
+Replace `FILE` with the draft path. Add `--lean` for a rule if the Lean version in `lean-toolchain` is installed. If the local source is missing, pack a question without `--strict-source` and say which source was unavailable.
+
+To update a proposal for a newer release, keep the original and start a fresh draft with the new release’s checker. Recheck the sources before packing.
+
+Return one JSON from `contribute/outbox/` with the exact provision, limitations and checks run. The legal review status remains pending. Leave checkers, curated examples, coverage and publishing settings unchanged.

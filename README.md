@@ -4,7 +4,7 @@
 
 Compare bilingual legislation, trace citations across amendments and test legal readings against explicit facts.
 
-## Contribute one task with your agent
+## Contribute with your coding agent
 
 Paste this line into Codex or Claude Code.
 
