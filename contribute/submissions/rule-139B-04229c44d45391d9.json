@@ -1,0 +1,147 @@
+{
+  "action": "Make any material alteration or modification to the primary enclosure, housing facilities or outdoor area after the grant of the licence.",
+  "actor": "Licensee under a granted Cap. 139B licence",
+  "anchor": "s7",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "afterGrant": "The alteration or modification occurs after the licence has been granted.",
+    "housingFacilities": "The alteration or modification is to the housing facilities.",
+    "licenceGranted": "A licence under Cap. 139B has been granted to this licensee for the premises.",
+    "materialAlteration": "The licensee makes an alteration or modification that is material.",
+    "outdoorArea": "The alteration or modification is to the outdoor area.",
+    "primaryEnclosure": "The alteration or modification is to the primary enclosure.",
+    "writtenPermission": "The Director has given permission in writing for that alteration or modification."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and a subsisting licence. Whether a physical change is material, the authority of the officer signing for the Director under Cap. 139, and offence consequences under regulation 13(2)(b) require separate evaluation.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 7",
+  "quote": {
+    "en": "Where a licence has been granted, the licensee shall not, thereafter, save with the permission in writing of the Director, make any material alteration or modification to the primary enclosure, housing facilities or outdoor area.",
+    "zh": "凡牌照一經批給，持牌人除非獲署長書面許可，否則不得在批給後對基本圍封物、畜舍設施或戶外範圍作出任何重大的更改或修改。"
+  },
+  "reason": "Regulation 7 prohibits a licensee from making any material alteration or modification to any of the three regulated facility areas after licence grant unless the Director has given permission in writing.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": false,
+        "licenceGranted": true,
+        "materialAlteration": true,
+        "outdoorArea": false,
+        "primaryEnclosure": true,
+        "scope": true,
+        "writtenPermission": false
+      },
+      "note": "Post-grant material alteration to the primary enclosure without written permission (including where only oral approval exists).",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": true,
+        "licenceGranted": true,
+        "materialAlteration": true,
+        "outdoorArea": false,
+        "primaryEnclosure": false,
+        "scope": true,
+        "writtenPermission": true
+      },
+      "note": "Post-grant material modification to housing facilities carried out with the Director's written permission.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": false,
+        "licenceGranted": true,
+        "materialAlteration": true,
+        "outdoorArea": true,
+        "primaryEnclosure": false,
+        "scope": true
+      },
+      "note": "Post-grant material alteration to the outdoor area where written permission records have not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": false,
+        "licenceGranted": true,
+        "materialAlteration": false,
+        "outdoorArea": false,
+        "primaryEnclosure": true,
+        "scope": true,
+        "writtenPermission": false
+      },
+      "note": "Near miss: minor repair to a primary enclosure determined not to be a material alteration or modification.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "afterGrant": false,
+        "housingFacilities": true,
+        "licenceGranted": true,
+        "materialAlteration": true,
+        "outdoorArea": false,
+        "primaryEnclosure": false,
+        "scope": true,
+        "writtenPermission": false
+      },
+      "note": "Boundary: modification completed before the licence was granted rather than thereafter.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": true,
+        "licenceGranted": true,
+        "outdoorArea": false,
+        "primaryEnclosure": false,
+        "scope": true,
+        "writtenPermission": false
+      },
+      "note": "Evaluative materiality of the housing-facility change has not yet been determined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "afterGrant": true,
+        "housingFacilities": false,
+        "licenceGranted": true,
+        "materialAlteration": true,
+        "outdoorArea": false,
+        "primaryEnclosure": true,
+        "writtenPermission": false
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "writtenPermission",
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "licenceGranted",
+    "afterGrant",
+    "materialAlteration",
+    [
+      "any",
+      "primaryEnclosure",
+      "housingFacilities",
+      "outdoorArea"
+    ]
+  ]
+}
