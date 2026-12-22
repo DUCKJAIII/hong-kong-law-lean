@@ -33,6 +33,7 @@ import HKLaw.Legislation
 import HKLaw.Links
 import HKLaw.NormData
 import HKLaw.Paired
+import HKLaw.PublicOffice
 import HKLaw.Provisions
 import HKLaw.Qualifications
 import HKLaw.Records
