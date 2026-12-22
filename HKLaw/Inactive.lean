@@ -378,7 +378,11 @@ inductive Cap549Route where
   deriving Repr, DecidableEq
 
 /-- Cap. 549 s. 90 separates the s. 90(5) application window (16 Aug 2000 to
-30 Dec 2000) from s. 90(7) prior-practice protection and uncommenced s. 90(8). -/
+30 Dec 2000) from s. 90(7) prior-practice protection and uncommenced s. 90(8).
+For subsections (5) and (7), `day := none` gives the 7 December 2026
+snapshot result. For historical queries, supply an explicit date and, for
+subsection (7), whether the person was practising immediately before
+16 August 2000. Leave queries with missing historical facts unresolved. -/
 def status549_s90 (subsection : Nat)
     (practisingImmediatelyBefore20000816 : Bool := false)
     (day : Option Nat := none) : Option Cap549Route :=

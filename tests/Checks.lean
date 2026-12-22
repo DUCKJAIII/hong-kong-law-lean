@@ -44,6 +44,9 @@ example : Inactive.applicationWindow549_s90_5 20000815 = some false := by decide
 example : Inactive.applicationWindow549_s90_5 20000816 = some true := by decide
 example : Inactive.status549_s90 7 true (some 20000816) = some .protectedPriorPractice90_7 := by decide
 example : Inactive.status549_s90 7 false (some 20000816) = some .unprotectedOrExpired90_7 := by decide
+example : Inactive.status549_s90 5 = Inactive.status549_s90 5 false (some 20261207) := by decide
+example : Inactive.status549_s90 7 true = Inactive.status549_s90 7 true (some 20261207) := by decide
+example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 20261207) := by decide
 
 #print axioms HKLaw.Community.engaged_iff
 #print axioms HKLaw.Community.no_scope_no_engagement
