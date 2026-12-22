@@ -1,6 +1,6 @@
 # When a citation points to an inactive provision · 引用已失效或未實施條文
 
-[60 reviewed pairs · 60 組核查結果](../results/inactive-review.tsv)　[How the scanner works · 掃描程序](../scripts/scan.py)　[Replacement and savings examples · 取代及保留條文](REARRANGED.md)
+[Lean model · 程式及證明](../HKLaw/Inactive.lean)　[60 reviewed pairs · 60 組核查結果](../results/inactive-review.tsv)　[How the scanner works · 掃描程序](../scripts/scan.py)　[Replacement and savings examples · 取代及保留條文](REARRANGED.md)
 
 **Two references deserve priority review.** The English and Chinese texts of [Cap. 132 s. 105B(1)](https://www.elegislation.gov.hk/hk/cap132/s105B) and [Cap. 347 s. 31(7)](https://www.elegislation.gov.hk/hk/cap347/s31) each refer to a local section whose current entry records its repeal. Each reference appears to qualify a substantive rule. Neither passage expressly invokes the former text. This is a reason to check the legislative history. The review establishes no drafting error or legal outcome.
 
