@@ -20,6 +20,16 @@ example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
 example : Continuity.notice114 (some 20140302) none none none = .preserveOld := by decide
 example : Continuity.notice114 none (some true) (some true) (some true) = .needsReview := by decide
+example : PublicOffice.excoAppointment55 ⟨true, true, false, 28, 7⟩ .legcoMember true 20220701 20270630 20270630 = true := by decide
+example : PublicOffice.excoAppointment55 ⟨true, true, false, 28, 7⟩ .legcoMember true 20220701 20270701 20270630 = false := by decide
+example : PublicOffice.maySitIn55_3 true true false = false := by decide
+example : PublicOffice.maySitIn55_3 true true true = true := by decide
+example : PublicOffice.compliesWith56 ⟨.introduceBill, ⟨false, false, false⟩, true, true, false, false⟩ = false := by decide
+example : PublicOffice.compliesWith56 ⟨.introduceBill, ⟨false, false, false⟩, true, true, false, true⟩ = true := by decide
+example : PublicOffice.judicialPersonalEligible90_92 .otherCFA ⟨false, false, true, 60, 0⟩ true = true := by decide
+example : PublicOffice.judicialPersonalEligible90_92 .chiefJustice ⟨false, false, true, 60, 0⟩ true = false := by decide
+example : PublicOffice.assumptionComplies104 (.judicial .otherCFA) ⟨true, true, true, false⟩ = false := by decide
+example : PublicOffice.assumptionComplies104 (.judicial .otherCFA) ⟨true, true, true, true⟩ = true := by decide
 example : Incorporation.amount8A1 .consequence ⟨false, false, true⟩ 0 = some 0 := by decide
 example : Employment.firstFourPass 960 1020 1020 1080 = false := by decide
 example : Wages.topUpCents 0 1 71 = 1 := by decide
@@ -51,6 +61,14 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Employment.firstFourPass_iff
 #print axioms HKLaw.Wages.topUpCents_iff
 #print axioms HKLaw.Catalogue.headings_complete
+#print axioms HKLaw.PublicOffice.exco_expires_with_appointing_ce
+#print axioms HKLaw.PublicOffice.majority_rejection_requires_record
+#print axioms HKLaw.PublicOffice.judicial_posts_completely_separated
+#print axioms HKLaw.PublicOffice.citation_99_101_recorded_as_exceptionRule
+#print axioms HKLaw.PublicOffice.reserved101_requires_sharedStatus
+#print axioms HKLaw.PublicOffice.exception101_strictly_widens_general_and_bars_reserved
+#print axioms HKLaw.PublicOffice.outside_recruitment_101_2_requires_outside_candidate
+#print axioms HKLaw.PublicOffice.missing_either_pledge_fails_enumerated_roles
 #print axioms HKLaw.Companies.paired
 #print axioms HKLaw.Legislation.missing_cannot_choose
 #print axioms HKLaw.Dormancy.unique_pair
