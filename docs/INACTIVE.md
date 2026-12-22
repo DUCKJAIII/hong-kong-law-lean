@@ -64,6 +64,10 @@ For both cases, check [Cap. 1 ss. 2, 15(2), 17(2) and 23](https://www.elegislati
 
 **查清目標條款的層次。** 11 組涉及第 549 章第 90 條，未實施附註只點明第 (8) 款。其中 5 組明指第 (7) 款，須另查申請期已於 2000 年 12 月 30 日屆滿及第 158 條的生效限制。另 7 組涉及第 622 章第 27 條。其附註指向第 (3) 至 (6) 款中關乎董事或備任董事的部分。第 (1) 款的備存紀錄責任在例外範圍以外。
 
+In `status549_s90`, omitting `day` gives the 7 December 2026 snapshot result for subsections (5) and (7). A historical query requires an explicit date and, for subsection (7), whether the person was practising immediately before 16 August 2000. Leave the query unresolved if the required historical facts are missing.
+
+`status549_s90` 省略 `day` 時，第 (5) 及 (7) 款會採用 2026 年 12 月 7 日快照的結果。查核過往情況須提供具體日期，第 (7) 款另須確定當事人是否於緊接 2000 年 8 月 16 日前執業。所需歷史事實未明時，應保留待查。
+
 **Read the source too.** An operational parent can contain deferred text. See [374Z s. 1(2)](https://www.legco.gov.hk/yr20-21/english/subleg/negative/2021ln216-e.pdf#page=3), the marked definitions in [571 s. 101A](https://www.elegislation.gov.hk/hk/cap571/s101A) and the four referring limbs excluded by [L.N. 197 of 2015 (b), (g) and (i)](https://www.legco.gov.hk/yr15-16/english/subleg/negative/ln197-2015-e.pdf#page=1) for Cap. 625. In [Cap. 633 Part 13 Division 26](https://www.elegislation.gov.hk/hk/cap633), the heading identifies the instrument amended by s. 188. The receiving [Cap. 549F s. 12(i)](https://www.elegislation.gov.hk/hk/cap549F/s12) cites 34 of 2018 s. 188 in its own history.
 
 **也要查提述所在的文字。** 已實施的條文可以包含尚未實施的段落。例子有第 374Z 章、第 571 章第 101A 條的部分定義，以及第 625 章的四處提述。另見第 633 章第 13 部第 26 分部的標題，已說明第 188 條所修訂的是第 549F 章。後者第 12(i) 條的沿革亦列明該次修訂。
