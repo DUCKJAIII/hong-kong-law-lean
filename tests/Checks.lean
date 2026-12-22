@@ -35,6 +35,15 @@ example : Employment.firstFourPass 960 1020 1020 1080 = false := by decide
 example : Wages.topUpCents 0 1 71 = 1 := by decide
 example : Annex.memberPass ⟨40, 50, 20, 50⟩ = false := by decide
 example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
+example : Inactive.tally .staleCandidate = (2, 2) := by decide
+example : Inactive.tally .partialTarget = (18, 18) := by decide
+example : Inactive.status622_s27 1 true = some .operational := by decide
+example : Inactive.status622_s27 3 true = some .deferred := by decide
+example : Inactive.screen105F ⟨.dlcs, some false, some true, some false⟩ = .outsideScope552_8_2 := by decide
+example : Inactive.applicationWindow549_s90_5 20000815 = some false := by decide
+example : Inactive.applicationWindow549_s90_5 20000816 = some true := by decide
+example : Inactive.status549_s90 7 true (some 20000816) = some .protectedPriorPractice90_7 := by decide
+example : Inactive.status549_s90 7 false (some 20000816) = some .unprotectedOrExpired90_7 := by decide
 
 #print axioms HKLaw.Community.engaged_iff
 #print axioms HKLaw.Community.no_scope_no_engagement
@@ -98,6 +107,14 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Records.unresolved_citation
 #print axioms HKLaw.Stale.captured
 #print axioms HKLaw.Stale.same_words_different_edition
+#print axioms HKLaw.Inactive.checkStatus_partition
+#print axioms HKLaw.Inactive.review_covers_snapshot
+#print axioms HKLaw.Inactive.decision_totals
+#print axioms HKLaw.Inactive.status_tag_cannot_route
+#print axioms HKLaw.Inactive.officeholder_does_not_resolve_105F
+#print axioms HKLaw.Inactive.section_pending_tag_misclassifies_s27
+#print axioms HKLaw.Inactive.outside_scope_105F_distinct_from_missing
+#print axioms HKLaw.Inactive.cap549_s90_contrasts
 #print axioms HKLaw.RoleScan.Snapshot.same_inventory
 #print axioms HKLaw.RoleScan.Snapshot.combined_counts
 #print axioms HKLaw.Provisions.holds_iff
