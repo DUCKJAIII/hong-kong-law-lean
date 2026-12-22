@@ -1,0 +1,115 @@
+{
+  "action": "For the purposes of Cap. 59, have the same effect as a certificate issued to a person who attends that course on or after the day on which the course is recognized under subsection (2).",
+  "actor": "Certificate issued to a person for attending a safety training course before the day that course is recognized under subsection (2)",
+  "anchor": "s6BA_3",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "attendedBeforeRecognition": "The person attended the safety training course before the day on which that course was recognized under subsection (2).",
+    "certificateIssued": "A certificate was issued to that person in respect of that attendance.",
+    "laterRecognized": "That safety training course was subsequently recognized under subsection (2) by notice in the Gazette or by published written notice.",
+    "noticeProvidesOtherwise": "The notice under subsection (2) recognizing the course provides otherwise regarding pre-recognition attendance certificates."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text, valid subsection (2) recognition by Gazette notice or by written notice published in such other manner as the Commissioner thinks fit, and separate verification of expiry under subsection (6). Does not determine whether attendance spanned the recognition date or whether subsection (5) employment conditions hold.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(3)",
+  "quote": {
+    "en": "A certificate issued to a person who attends a safety training course which is subsequently recognized under subsection (2) shall, unless otherwise provided in the notice under that subsection recognizing the course, for the purposes of this Ordinance have the same effect as a certificate issued to a person who attends the course on or after the day on which the course is so recognized.",
+    "zh": "如任何人修讀某項安全訓練課程而獲發給證明書，而該課程其後根據第(2)款於某日獲承認，則就本條例而言，該份證明書具有與任何人在該日或其後修讀該課程而獲發給的證明書相同的效力；但如根據該款發布以承認該課程的公告另有訂定，則屬例外。"
+  },
+  "reason": "Subsection (3) confers equivalence on a pre-recognition attendance certificate once the course is subsequently recognized under subsection (2), subject to an express carve-out where the subsection (2) recognition notice provides otherwise.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "earlier",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "attendedBeforeRecognition": true,
+        "certificateIssued": true,
+        "laterRecognized": true,
+        "noticeProvidesOtherwise": false,
+        "scope": true
+      },
+      "note": "Earlier attendance certificate with subsequent subsection (2) recognition and no overriding notice term.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "attendedBeforeRecognition": true,
+        "certificateIssued": true,
+        "laterRecognized": true,
+        "noticeProvidesOtherwise": true,
+        "scope": true
+      },
+      "note": "The subsection (2) recognition notice expressly provides otherwise.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "attendedBeforeRecognition": true,
+        "certificateIssued": true,
+        "laterRecognized": true,
+        "scope": true
+      },
+      "note": "The terms of the subsection (2) recognition notice have not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "certificateIssued": true,
+        "laterRecognized": false,
+        "scope": true
+      },
+      "note": "Near miss: the course was never subsequently recognized under subsection (2).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "attendedBeforeRecognition": false,
+        "certificateIssued": true,
+        "laterRecognized": true,
+        "noticeProvidesOtherwise": false,
+        "scope": true
+      },
+      "note": "Boundary: attendance took place on or after the recognition day, falling under ordinary post-recognition issue rather than subsection (3).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "attendedBeforeRecognition": true,
+        "laterRecognized": true,
+        "noticeProvidesOtherwise": false,
+        "scope": true
+      },
+      "note": "Whether a certificate was actually issued for the earlier attendance is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "attendedBeforeRecognition": true,
+        "certificateIssued": true,
+        "laterRecognized": true,
+        "noticeProvidesOtherwise": false
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "noticeProvidesOtherwise",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "attendedBeforeRecognition",
+    "certificateIssued",
+    "laterRecognized"
+  ]
+}
