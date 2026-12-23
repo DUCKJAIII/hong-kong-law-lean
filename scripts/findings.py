@@ -234,12 +234,15 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("release", type=Path, help="release directory containing raw/ and complete/")
     parser.add_argument("--refresh", action="store_true")
+    parser.add_argument("--legacy-act-veto", action="store_true",
+                        help="reproduce the historical case-insensitive 'Act' external-cue filter")
     args = parser.parse_args(argv)
     d = args.release
     audit = json.loads((d / "complete/audit.json").read_text(encoding="utf-8"))
     if audit["group"] != "all":
         parser.error("The all-group audit is required")
-    summary, warnings, rollup, details = analysis(scan.scan(d, audit, args.refresh), audit)
+    pairs = scan.scan(d, audit, args.refresh, legacy_act_veto=args.legacy_act_veto)
+    summary, warnings, rollup, details = analysis(pairs, audit)
     folder = d / "analysis"
     folder.mkdir(exist_ok=True)
     current.write_json(folder / "findings.json", summary)
