@@ -39,11 +39,11 @@ To replay the extraction and compare the current project outputs in one command,
 python3 scripts/replay.py .cache/hkel/all/a06088fd2679d2bf48262ac6
 ```
 
-To run just the paired-label checks, use the shorter sequence below. These commands apply to the **recorded lists**. A new release may have a different key, counts or readings. The dated annotations refuse to migrate automatically. Substitute your Python executable if needed.
+To run just the paired-label checks, use the shorter sequence below. These commands apply to the **recorded lists**. A new release may have a different key, counts or readings. The dated annotations refuse to migrate automatically. `--legacy-act-veto` reproduces the original case-insensitive external-cue filter. For fresh analysis, omit that flag. Substitute your Python executable if needed.
 
 ```sh
 D=.cache/hkel/all/a06088fd2679d2bf48262ac6
-python3 scripts/findings.py "$D" --refresh
+python3 scripts/findings.py "$D" --refresh --legacy-act-veto
 python3 scripts/addresses.py --from "$D" --check
 python3 scripts/paired.py "$D" > "$D/analysis/paired.tsv"
 cmp results/paired-review.tsv "$D/analysis/paired.tsv"

@@ -38,11 +38,11 @@ python3 scripts/addresses.py --check
 python3 scripts/lookup.py 227 s119_1_a
 ```
 
-With the [original ten files and audit](HKEL.md), run the independent scan first. Refresh bypasses the local scan cache.
+With the [original ten files and audit](HKEL.md), run the independent scan first. Refresh bypasses the local scan cache. Use `--legacy-act-veto` to reproduce the frozen groups.
 
 ```sh
 D=.cache/hkel/all/a06088fd2679d2bf48262ac6
-python3 scripts/findings.py "$D" --refresh
+python3 scripts/findings.py "$D" --refresh --legacy-act-veto
 python3 scripts/addresses.py --from "$D" --check
 ```
 

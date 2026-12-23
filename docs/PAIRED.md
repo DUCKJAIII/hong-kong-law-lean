@@ -82,13 +82,13 @@ Lean 按人手核實的條號及主題作條件核對。把董事紀錄的兩個
 
 ## Reproduce · 重現
 
-Use a [downloaded release](DOWNLOADS.md) containing `raw/` and `complete/audit.json`. Run the first Python command if the release lacks `analysis/findings.tsv` or `analysis/findings.json`. The review is pinned to the exact catalogues. For later releases use `--triage` to omit all earlier judgements. The tools write TSV to standard output and route counts to standard error.
+Use a [downloaded release](DOWNLOADS.md) containing `raw/` and `complete/audit.json`. Run the first Python command to reproduce the pinned findings, even if a fresh scan already exists. The review is pinned to the exact catalogues. For later releases, run `findings.py` without `--legacy-act-veto` and use `--triage` to omit all earlier judgements. The tools write TSV to standard output and route counts to standard error.
 
-須備有同批原始檔及審核結果。如缺少初步比對檔，先執行第一個 Python 指令。其他批次只可使用 `--triage` 重新分類，不會沿用舊批次的人工評語。
+須備有同批原始檔及審核結果。如要重現既定結果，先執行第一個 Python 指令，即使已有重新掃描的結果。其他批次執行 `findings.py` 時省略 `--legacy-act-veto`，並使用 `--triage` 重新分類，不會沿用舊批次的人工評語。
 
 ```sh
 release=.cache/hkel/all/a06088fd2679d2bf48262ac6
-python3 scripts/findings.py "$release"
+python3 scripts/findings.py "$release" --legacy-act-veto
 python3 scripts/paired.py "$release" --triage > /tmp/paired-all.tsv
 python3 scripts/paired.py "$release" | diff -u results/paired-review.tsv -
 python3 -m unittest discover -s tests -p test_paired.py
