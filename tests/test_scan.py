@@ -8,19 +8,22 @@ import unittest
 from scripts import addresses, current, findings, scan
 
 
-def inspect(content, lang="en", *, chapter="9"):
+def inspect(content, lang="en", *, chapter="9", legacy_act_veto=False):
     body = f"""<doc xml:lang="{lang}"><meta><docNumber>{chapter}</docNumber>
         <identifier>/hk/cap{chapter}!{lang}</identifier></meta>
         <main xml:lang="{lang}">{content}</main></doc>"""
-    return scan.inspect(body.encode(), {"filename": "fixture.xml"}, lang)
+    return scan.inspect(body.encode(), {"filename": "fixture.xml"}, lang,
+                        legacy_act_veto=legacy_act_veto)
 
 
-def pair(english, chinese, *, title="測試", version="2026-12-07", tc_code="1"):
+def pair(english, chinese, *, title="測試", version="2026-12-07", tc_code="1",
+         legacy_act_veto=False):
     audit = {"sources": {l: {"sha256": "0" * 64} for l in scan.LANGS},
              "chapters": {"9": {
                  "en": {"version": "2026-12-07", "status_code": "1", "title": "Test"},
                  "zh-Hant": {"version": version, "status_code": tc_code, "title": title}}}}
-    docs = {"en": inspect(english), "zh-Hant": inspect(chinese, "zh-Hant")}
+    docs = {"en": inspect(english, legacy_act_veto=legacy_act_veto),
+            "zh-Hant": inspect(chinese, "zh-Hant", legacy_act_veto=legacy_act_veto)}
     return findings.analysis([("9", docs)], audit)
 
 
@@ -81,6 +84,36 @@ class ScanTests(unittest.TestCase):
         self.assertFalse(inspect("<schedule>" + source(sample) + "</schedule>")["plain"])
         self.assertFalse(inspect("<quotedStructure>" + source(sample) + "</quotedStructure>")["plain"])
         self.assertFalse(pair(source(sample), source("<ref>第5條</ref>"))[3])
+
+    def test_lowercase_act_verb_not_vetoed_while_capitalized_act_is(self):
+        en = (
+            '<section temporalId="s31" status="operational"><num>31.</num>'
+            '<subsection temporalId="s31_7"><num>(7)</num>'
+            '<leadIn>Subject to <ref>section 33</ref>:</leadIn>'
+            '<continued>where an expert fails to act in accordance with <ref>section 33</ref>.</continued>'
+            '</subsection></section>'
+            '<section temporalId="s33" status="repealed"><num>33.</num></section>'
+        )
+        tc = (
+            '<section temporalId="s31" status="operational"><num>31.</num>'
+            '<subsection temporalId="s31_7"><num>(7)</num>'
+            '<leadIn>除<ref>第33條</ref>另有規定外：</leadIn>'
+            '<continued>如專家沒有按<ref>第33條</ref>行事。</continued>'
+            '</subsection></section>'
+            '<section temporalId="s33" status="repealed"><num>33.</num></section>'
+        )
+        result, _, _, details = pair(en, tc)
+        self.assertEqual(details["9"], [["s31_7", "s33", 2, "repealed", "repealed"]])
+        self.assertEqual(result["checks"]["common_explicit_inactive"], 2)
+
+        legacy, _, _, legacy_details = pair(en, tc, legacy_act_veto=True)
+        self.assertEqual(legacy_details["9"], [["s31_7", "s33", 1, "repealed", "repealed"]])
+        self.assertEqual(legacy["checks"]["common_explicit_inactive"], 1)
+
+        for external in ("the Merchant Shipping Act <ref>section 5</ref>",
+                         "an ACT OF PARLIAMENT <ref>section 5</ref>"):
+            self.assertEqual(inspect(source(external))["plain"],
+                             [["s1", "section", "5", "s5", True]])
 
     def test_printed_path_scope_and_repeated_identifiers(self):
         record = inspect("""<section status="operational" temporalId="s3"><num>3.</num>

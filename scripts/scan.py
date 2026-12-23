@@ -52,8 +52,12 @@ OMIT = hkel.EXCLUDED_FROM_MAIN | {"sourceNote", "note", "referenceNote", "commen
                                   "schedule", "annex", "heading", "longTitle", "preamble"}
 LEVELS = {"section", "subsection", "paragraph", "subparagraph", "subsubparagraph"}
 CONTEXT = {"content", "def", "leadIn", "text", "continued", "proviso", "td"}
-CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|Act|Order|Chapter|Code|Convention|Schedule|"
-                   r"Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
+# Keep capitalized "Act" / "ACT" for external enactments without treating the
+# lowercase English verb or common noun "act" as an external-instrument cue.
+CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|(?-i:Act|ACT)|Order|Chapter|Code|Convention|"
+                   r"Schedule|Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
+LEGACY_CROSS = re.compile(r"(?:\b(?:Ordinance|Regulation|Rules|Act|Order|Chapter|Code|Convention|Schedule|"
+                          r"Ordinances?|Cap\.)\b|《|附表|條例|規例|法例|規則|第[0-9]+[A-Z]{0,2}章)", re.I)
 CONTEXT_LANG = {"en": {"en"}, "zh-Hant": {"zh-hant", "zh-hant-hk"}}
 
 
@@ -122,10 +126,11 @@ def document_fields(root):
             "main_language": main.get(XML + "lang") if main is not None else None, **defined}
 
 
-def context_external(container):
+def context_external(container, *, legacy_act_veto=False):
     """A conservative veto for cues to another instrument or to a different level."""
+    pattern = LEGACY_CROSS if legacy_act_veto else CROSS
     return (any(hkel.local(el.tag) == "ref" and (el.get("href") or el.get(hkel.XLINK + "href"))
-                for el in container.iter()) or bool(CROSS.search(inner(container))))
+                for el in container.iter()) or bool(pattern.search(inner(container))))
 
 
 def printed_path(tag, node, parent):
@@ -141,7 +146,7 @@ def printed_path(tag, node, parent):
     return parent + "_" + mark[1] if parent and mark else ""
 
 
-def inspect(raw, row, lang):
+def inspect(raw, row, lang, *, legacy_act_veto=False):
     root = hkel.parse_xml(raw, row["filename"])
     fields = document_fields(root)
     numbered, elements, sections, refs, hyperlinks = {}, Counter(), {}, [], []
@@ -191,7 +196,7 @@ def inspect(raw, row, lang):
                 parsed = point(label)
                 if parsed:
                     if context not in contexts:
-                        contexts[context] = context_external(context)
+                        contexts[context] = context_external(context, legacy_act_veto=legacy_act_veto)
                     other = (contexts[context] or
                              bool(re.match(r"^\s*(?:of\b|under\b|in\s+(?:Part|Schedule))",
                                            n.tail or "", re.I)))
@@ -203,7 +208,7 @@ def inspect(raw, row, lang):
                 sections=sections, plain=refs, href=hyperlinks, aliases=dict(printed_nodes))
 
 
-def source_pairs(directory: Path, audit):
+def source_pairs(directory: Path, audit, *, legacy_act_veto=False):
     """Use the already-audited file mapping. Validate every ZIP, member and document hash."""
     raw = directory / "raw"
     with contextlib.ExitStack() as stack:
@@ -225,14 +230,17 @@ def source_pairs(directory: Path, audit):
                     data = stream.read(hkel.MAX_XML + 1)
                 if len(data) > hkel.MAX_XML or hashlib.sha256(data).hexdigest() != entry["sha256"]:
                     raise ValueError(f"{number} {lang}: XML digest mismatch")
-                pair[lang] = inspect(data, entry, lang)
+                pair[lang] = inspect(data, entry, lang, legacy_act_veto=legacy_act_veto)
             yield number, pair
 
 
-def scan(directory, audit, refresh=False):
-    cache = directory / "scan.jsonl.gz"
+def scan(directory, audit, refresh=False, *, legacy_act_veto=False):
+    suffix = "-legacy-act" if legacy_act_veto else ""
+    cache = directory / f"scan{suffix}.jsonl.gz"
+    mode_tag = f":legacy_act={int(bool(legacy_act_veto))}"
     key = current.text_hash(current.file_hash(directory / "complete/audit.json") +
-                            current.file_hash(Path(__file__)) + current.file_hash(Path(hkel.__file__)))
+                            current.file_hash(Path(__file__)) + current.file_hash(Path(hkel.__file__)) +
+                            mode_tag)
     if not refresh and cache.exists():
         with gzip.open(cache, "rt", encoding="utf-8") as f:
             if f.readline().strip() == key:
@@ -242,7 +250,7 @@ def scan(directory, audit, refresh=False):
         temp = Path(tmp) / "scan.gz"
         with gzip.open(temp, "wt", encoding="utf-8", compresslevel=3) as f:
             f.write(key + "\n")
-            for i, (number, pair) in enumerate(source_pairs(directory, audit), 1):
+            for i, (number, pair) in enumerate(source_pairs(directory, audit, legacy_act_veto=legacy_act_veto), 1):
                 if i % 300 == 0:
                     current.say(f"Inspected {i} pairs")
                 f.write(json.dumps([number, pair], ensure_ascii=False, separators=(",", ":")) + "\n")

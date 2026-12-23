@@ -41,7 +41,7 @@ def replay(directory):
                     "Different XML audit. Do not transfer the dated decisions to another release.")
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        run("findings.py", d, "--refresh", output=work / "scan.json")
+        run("findings.py", d, "--refresh", "--legacy-act-veto", output=work / "scan.json")
         equal(d / "analysis/findings.json", "results/findings.json")
         equal(d / "analysis/findings.tsv", "results/findings.tsv")
         run("addresses.py", "--from", d, "--check")
