@@ -26,6 +26,7 @@ import HKLaw.Dormancy
 import HKLaw.EditionData
 import HKLaw.Employment
 import HKLaw.ExchangeData
+import HKLaw.ExposureLimits
 import HKLaw.FineData
 import HKLaw.Inactive
 import HKLaw.Incorporation
