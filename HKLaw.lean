@@ -31,6 +31,7 @@ import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
 import HKLaw.Legislation
+import HKLaw.LegislativeLifecycle
 import HKLaw.Links
 import HKLaw.NormData
 import HKLaw.Paired
