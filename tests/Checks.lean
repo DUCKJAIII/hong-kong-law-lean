@@ -15,6 +15,14 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : HistoryTransitions.remainingHistoryHits.length = 5 := by decide +kernel
+example : HistoryTransitions.screenCap131_29_13 20230815 true true .wholePlanUnder8_1_a false false = .governedByPreAmended9_s29_6 := by decide
+example : HistoryTransitions.screenCap131_29_13 20230815 true false .wholePlanUnder8_1_a false false = .preTransitionDecisionAlreadyCompleted := by decide
+example : HistoryTransitions.screenCap131_29_13 20230815 false false .partialPlanUnder8_1_b true false = .complyPreAmended8_1ASubmittedPart := by decide
+example : HistoryTransitions.screen588B 20220915 .section20T false true false true false = .outsidePreExistingPieScope := by decide
+example : HistoryTransitions.screen588B 20220915 .section20T true true false true false = .section16_2_and_3 .old20T_4_and_5 := by decide
+example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070630 = none := by decide
+example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070701 = some .future := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -101,6 +109,19 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
+#print axioms HKLaw.HistoryTransitions.remaining_history_captured
+#print axioms HKLaw.HistoryTransitions.history_corpus_partition
+#print axioms HKLaw.HistoryTransitions.cap131_edition_paths
+#print axioms HKLaw.HistoryTransitions.cap131_s29_6_requires_pending_decision
+#print axioms HKLaw.HistoryTransitions.screenCap131_submitted_part_iff
+#print axioms HKLaw.HistoryTransitions.unsubmitted_part_isolation
+#print axioms HKLaw.HistoryTransitions.cap588_and_588B_edition_paths
+#print axioms HKLaw.HistoryTransitions.screen588B_s16_2_iff
+#print axioms HKLaw.HistoryTransitions.screen588B_s17_iff
+#print axioms HKLaw.HistoryTransitions.ground_date_alone_cannot_split_16_and_17
+#print axioms HKLaw.HistoryTransitions.spent_omission_scope_dichotomy
+#print axioms HKLaw.HistoryTransitions.editorial_omission_invariance
+#print axioms HKLaw.HistoryTransitions.cap591_and_599_boundaries
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals

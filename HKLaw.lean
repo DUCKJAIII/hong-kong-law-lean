@@ -27,6 +27,7 @@ import HKLaw.EditionData
 import HKLaw.Employment
 import HKLaw.ExchangeData
 import HKLaw.FineData
+import HKLaw.HistoryTransitions
 import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
