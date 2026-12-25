@@ -32,6 +32,7 @@ import HKLaw.Incorporation
 import HKLaw.Interpretation
 import HKLaw.Legislation
 import HKLaw.Links
+import HKLaw.MissingReview
 import HKLaw.NormData
 import HKLaw.Paired
 import HKLaw.PublicOffice
