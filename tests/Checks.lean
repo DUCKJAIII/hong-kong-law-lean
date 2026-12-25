@@ -15,6 +15,14 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 99 .hksarGovernment = false := by decide
+example : EconomicGates.validCurrencyIssue111 true 100 100 .hksarGovernment = true := by decide
+example : EconomicGates.threePercentRegime121 ⟨.decidedUpon, 19900601, 20470630, false, false, false, false, false, false, false, false⟩ = false := by decide
+example : EconomicGates.recognizedStraddling120 ⟨.decidedUpon, 19900601, 20470630, false, false, false, false, false, false, false, false⟩ = true := by decide
+example : EconomicGates.hksarMayDesignate134_3 true false ⟨true, true⟩ = false := by decide
+example : EconomicGates.hksarMayDesignate134_3 true true ⟨true, true⟩ = true := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_4 true false .hksarForeignNoMainland133 = false := by decide
+example : EconomicGates.hksarMayIssueForeignPermit134_4 true true .hksarForeignNoMainland133 = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -101,6 +109,13 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
+#print axioms HKLaw.EconomicGates.underbacked_issue_barred111
+#print axioms HKLaw.EconomicGates.bank_issue_requires_all_four_gates111
+#print axioms HKLaw.EconomicGates.regime121_implies_recognition120
+#print axioms HKLaw.EconomicGates.decision_to_grant_counts_for_120_not_121
+#print axioms HKLaw.EconomicGates.interrupted_or_transferred_holding_ends_122
+#print axioms HKLaw.EconomicGates.mainland_route_excludes_133_and_134_4
+#print axioms HKLaw.EconomicGates.license_vs_designation_and_foreign_permit_boundaries
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
