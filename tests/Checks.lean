@@ -15,6 +15,13 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
+example : ConstitutionalReview.operativeForEvent17 ⟨true, some 5, false, true, true, .returnWholeLaw, false⟩ 10 20 = true := by decide
+example : ConstitutionalReview.operativeForEvent17 ⟨true, some 5, false, true, true, .returnWholeLaw, true⟩ 10 20 = false := by decide
+example : ConstitutionalReview.operativeForEvent17 ⟨true, some 15, false, true, true, .returnWholeLaw, false⟩ 10 20 = false := by decide
+example : ConstitutionalReview.mustSeekInterpretation158_3 ⟨false, .centralRegionRelationship, .finalUnappealable, true, true⟩ = false := by decide
+example : ConstitutionalReview.mustSeekInterpretation158_3 ⟨true, .centralRegionRelationship, .finalUnappealable, true, true⟩ = true := by decide
+example : ConstitutionalReview.governingRuleForCase158_3 ⟨true, true, true, false, false⟩ true = .standingCommitteeReading := by decide
+example : ConstitutionalReview.governingRuleForCase158_3 ⟨true, true, true, false, true⟩ true = .courtPriorOrderProtected := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -101,6 +108,15 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
+#print axioms HKLaw.ConstitutionalReview.declaration1997_blocks_adoption_and_maintenance
+#print axioms HKLaw.ConstitutionalReview.discovered_conflict_triggers_160_and_bars_maintenance8
+#print axioms HKLaw.ConstitutionalReview.return17_3_requires_local_enactment
+#print axioms HKLaw.ConstitutionalReview.standing_committee_cannot_amend17_3
+#print axioms HKLaw.ConstitutionalReview.return17_3_immediate_and_non_retroactive_by_default
+#print axioms HKLaw.ConstitutionalReview.statutory_prescription_alone_insufficient39_2
+#print axioms HKLaw.ConstitutionalReview.autonomy_topic_never_requires_referral158_2
+#print axioms HKLaw.ConstitutionalReview.non_adjudication_appealable_or_non_determinative_needs_no_referral158_3
+#print axioms HKLaw.ConstitutionalReview.ng_siu_tung_order_and_party_boundaries
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
