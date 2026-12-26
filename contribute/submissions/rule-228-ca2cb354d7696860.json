@@ -1,0 +1,90 @@
+{
+  "action": "Ask for alms in a threatening or insolent manner, or continue asking any person for alms after being required to desist.",
+  "actor": "Any person",
+  "anchor": "s26B",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "asksInThreateningOrInsolentManner": "The person asks for alms in a threatening or insolent manner.",
+    "continuesAfterRequiredToDesist": "The person continues to ask a person for alms after having been required to desist."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. The English XML contains a typographical error in para. (b) ('third of subsequent offence' instead of 'third or subsequent offence'); the quote is preserved verbatim. Penalty tiers depend on conviction count: (a) 3 months imprisonment for first/second, (b) 18 months for third or subsequent. Whether conduct is 'threatening' or 'insolent' is evaluative.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 26B",
+  "quote": {
+    "en": "Any person who asks for alms in a threatening or insolent manner, or continues to ask for alms of any person after he has been required to desist, commits an offence and is liable on conviction— (a) for a first or second offence, to imprisonment for 3 months; and (b) for a third of subsequent offence, to imprisonment for 18 months.",
+    "zh": "任何人以恐嚇或橫蠻的方式求取施捨，或在被要求停止後仍繼續向任何人求取施捨，均屬犯罪，經定罪後 —— (a) 如屬第一或第二次定罪，可處監禁3個月；及 (b) 如屬第三次或其後定罪，可處監禁18個月。"
+  },
+  "reason": "Section 26B prohibits asking for alms in a threatening or insolent manner, or continuing to ask any person for alms after being required to desist.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "asksInThreateningOrInsolentManner": true,
+        "continuesAfterRequiredToDesist": false,
+        "scope": true
+      },
+      "note": "Asking for alms in a threatening manner even before any request to desist.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "asksInThreateningOrInsolentManner": false,
+        "continuesAfterRequiredToDesist": true,
+        "scope": true
+      },
+      "note": "Polite initial request that continues after the person has been required to desist.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "asksInThreateningOrInsolentManner": false,
+        "continuesAfterRequiredToDesist": false,
+        "scope": true
+      },
+      "note": "Near miss: non-threatening request for alms that stops immediately when asked to desist.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "asksInThreateningOrInsolentManner": false,
+        "scope": true
+      },
+      "note": "Manner was not threatening, but whether asking continued after a request to desist is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "continuesAfterRequiredToDesist": false,
+        "scope": true
+      },
+      "note": "Stopped after being told to desist, but whether the initial manner was insolent is undetermined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "asksInThreateningOrInsolentManner": true,
+        "continuesAfterRequiredToDesist": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "any",
+    "asksInThreateningOrInsolentManner",
+    "continuesAfterRequiredToDesist"
+  ]
+}
