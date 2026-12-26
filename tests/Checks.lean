@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : Cap1SublegVetting.amendableUnder34 ⟨true, 49, true, 0⟩ = true := by decide
+example : Cap1SublegVetting.delegableUnder43 ⟨.hearAppeal, false⟩ = false := by decide
 end
+
+#print axioms HKLaw.Cap1SublegVetting.vetting34_extension_window
+#print axioms HKLaw.Cap1SublegVetting.positive35_blocks_without_approval
+#print axioms HKLaw.Cap1SublegVetting.repeal23_preserves_accrued_rights
+#print axioms HKLaw.Cap1SublegVetting.delegation43_excludes_subleg_and_appeals
