@@ -1,0 +1,153 @@
+{
+  "action": "Satisfies the form, recipient, and seven-day filing requirements of regulation 18.",
+  "actor": "Appeal against an enrolment, vote, or election-result decision",
+  "anchor": "s18",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "appealEnrolment": "The appeal is against the allowance or disallowance of enrolment on the electoral roll.",
+    "appealResult": "The appeal is against the report of the result of the election.",
+    "appealVote": "The appeal is against the allowance or disallowance of a vote.",
+    "decisionPublished": "The allowance, disallowance, or election result has been published.",
+    "inWriting": "The appeal is made in writing.",
+    "toIncumbent": "The appeal is made to the incumbent."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Covers only the first sentence of regulation 18; the second sentence on the commission constituted by the church council (two or more appointed members making a final decision) is separate. Time computation (including Sundays and public holidays) follows Cap. 1 s. 71.",
+  "mode": "status",
+  "numbers": {
+    "daysAfterPub": "Completed calendar days elapsed after the date of publication when the appeal is made."
+  },
+  "pinpoint": "reg. 18",
+  "quote": {
+    "en": "Any appeal against the allowance or disallowance of enrolment on the electoral roll or of a vote or against the report of the result of the election shall be made in writing to the incumbent within seven days after the date of publication of such allowance or disallowance or the publication of such result as the case may be.",
+    "zh": "任何針對投票人名冊的登記或投票的准許或拒准的上訴，或針對選舉結果報告的上訴，須在該准許或拒准或結果(視屬何情況而定)的公布日期後7天內以書面形式向駐堂聖品人提出。"
+  },
+  "reason": "The first sentence of regulation 18 requires an appeal against enrolment allowance or disallowance, a vote allowance or disallowance, or the election-result report to be made in writing to the incumbent within seven days after the date of publication.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "appealEnrolment": true,
+        "decisionPublished": true,
+        "inWriting": true,
+        "scope": true,
+        "toIncumbent": true
+      },
+      "note": "Boundary: written enrolment appeal to incumbent lodged on day 7 after publication; other appeal types non-decisive.",
+      "numbers": {
+        "daysAfterPub": 7
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "appealResult": true,
+        "decisionPublished": true,
+        "inWriting": true,
+        "scope": true,
+        "toIncumbent": true
+      },
+      "note": "Written appeal against election-result report lodged on the publication date.",
+      "numbers": {
+        "daysAfterPub": 0
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "appealVote": true,
+        "decisionPublished": true,
+        "inWriting": true,
+        "scope": true,
+        "toIncumbent": true
+      },
+      "note": "Near miss: vote appeal lodged 8 days after publication, one day past the seven-day deadline.",
+      "numbers": {
+        "daysAfterPub": 8
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "appealEnrolment": true,
+        "decisionPublished": true,
+        "inWriting": false,
+        "scope": true
+      },
+      "note": "Oral appeal rather than in writing; recipient and days left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "appealEnrolment": false,
+        "appealResult": false,
+        "appealVote": false,
+        "scope": true
+      },
+      "note": "Complaint outside the three appealable categories; form, recipient, and timing left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "appealVote": true,
+        "decisionPublished": true,
+        "inWriting": true,
+        "scope": true,
+        "toIncumbent": true
+      },
+      "note": "Missing decisive input: number of days elapsed after publication is unrecorded.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "appealEnrolment": true,
+        "decisionPublished": true,
+        "scope": true,
+        "toIncumbent": true
+      },
+      "note": "Whether the appeal was made in writing is unchecked.",
+      "numbers": {
+        "daysAfterPub": 3
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "appealEnrolment": true,
+        "decisionPublished": true,
+        "inWriting": true,
+        "toIncumbent": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {
+        "daysAfterPub": 5
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    [
+      "any",
+      "appealEnrolment",
+      "appealVote",
+      "appealResult"
+    ],
+    "decisionPublished",
+    "inWriting",
+    "toIncumbent",
+    [
+      "atMost",
+      "daysAfterPub",
+      7
+    ]
+  ]
+}
