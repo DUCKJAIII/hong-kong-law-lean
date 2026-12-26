@@ -23,6 +23,8 @@ example : HistoryTransitions.screen588B 20220915 .section20T false true false tr
 example : HistoryTransitions.screen588B 20220915 .section20T true true false true false = .section16_2_and_3 .old20T_4_and_5 := by decide
 example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070630 = none := by decide
 example : HistoryTransitions.classifyCap591Epoch .collapsedSubsectionRange .document 20070701 = some .future := by decide
+example : HistoryTransitions.screenCap131_29_13 20230901 false false .partialPlanUnder8_1_b true false = .outsideSection29 := by decide
+example : HistoryTransitions.screen588B 20221001 .section20T true true false true false = .postTransitionMatter := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel

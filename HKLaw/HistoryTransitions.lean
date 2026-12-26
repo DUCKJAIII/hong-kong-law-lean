@@ -5,7 +5,7 @@ import HKLaw.Stale
 import HKLaw.Timeline
 
 /-!
-# Remaining five `history` missing-key transitions (Caps. 131, 588B, 591, 599)
+# Remaining five `history` missing-key transitions (Caps. 131, 588B, 591, 599) · 其餘五組條文沿革過渡提述（第 131、588B、591 及 599 章）
 
 Across the 400 `.noExactKey` groups in `HKLaw.AddressData`, fifteen carry the
 `history` review route (`19` matched bilingual occurrences across six chapters):
@@ -35,6 +35,17 @@ Across the 400 `.noExactKey` groups in `HKLaw.AddressData`, fifteen carry the
      `Scope.operationalPath` after the `1 July 2007` Relevant Date appointed by
      `L.N. 138 of 2007`), without extinguishing either substantive statutory
      rule.
+
+找不到完全相符的目標或遇有「已略去」或已廢除標記時，仍須核對舊條文、過渡安排及生效日期。
+Official bilingual texts (HKeL / 電子版香港法例, no verbatim quotations reproduced
+here because these chapters are outside `contribute/sample/`):
+* Cap. 131: https://www.elegislation.gov.hk/hk/cap131!en · https://www.elegislation.gov.hk/hk/cap131!zh-Hant-HK
+* Cap. 588: https://www.elegislation.gov.hk/hk/cap588!en · https://www.elegislation.gov.hk/hk/cap588!zh-Hant-HK
+* Cap. 588B: https://www.elegislation.gov.hk/hk/cap588B!en · https://www.elegislation.gov.hk/hk/cap588B!zh-Hant-HK
+* Cap. 591: https://www.elegislation.gov.hk/hk/cap591!en · https://www.elegislation.gov.hk/hk/cap591!zh-Hant-HK
+* Cap. 599: https://www.elegislation.gov.hk/hk/cap599!en · https://www.elegislation.gov.hk/hk/cap599!zh-Hant-HK
+* Cap. 141: https://www.elegislation.gov.hk/hk/cap141!en · https://www.elegislation.gov.hk/hk/cap141!zh-Hant-HK
+* Cap. 599B: https://www.elegislation.gov.hk/hk/cap599B!en · https://www.elegislation.gov.hk/hk/cap599B!zh-Hant-HK
 -/
 
 namespace HKLaw.HistoryTransitions
@@ -44,7 +55,7 @@ open HKLaw.Addresses.Snapshot
 open HKLaw.Provisions
 open HKLaw.Current
 
-/-! ## 1. Snapshot capture of the five rows and 15-group `history` closure -/
+/-! ## 1. Snapshot capture of the five rows and 15-group `history` closure · 五組沿革提述及十五組完整覆蓋核對 -/
 
 def remainingHistoryHits : List Hit := [
   ⟨"131", "s29_13_b", "s8_1A", 1⟩,
@@ -96,7 +107,7 @@ private def replayDoc (docOpt : Option Document) (marks : List Mark) :
     Option (String × Scope) :=
   docOpt.map fun doc => (doc.digest.sha256, marks.foldl descend (start doc.edition))
 
-/-! ## 2. Cap. 131 s. 29(1)–(13) partial-plan submission gate (`Ord. 25 of 2023`) -/
+/-! ## 2. Cap. 131 s. 29(1)–(13) partial-plan submission gate (`Ord. 25 of 2023`) · 第 131 章過渡條文與局部草圖呈交 -/
 
 def townPlanning2023Day : Nat := 20230901
 
@@ -211,7 +222,7 @@ theorem unsubmitted_part_isolation (exhibitDay : Nat)
     · cases alreadySub <;> cases pending9 <;> cases partRep <;>
         simp [screenCap131_29_13, hInvalid, hEx]
 
-/-! ## 3. Cap. 588B ss. 16–17 PIE auditor revocation/suspension transition -/
+/-! ## 3. Cap. 588B ss. 16–17 PIE auditor revocation/suspension transition · 第 588B 章過渡安排與既有註冊處分 -/
 
 def afrcTransitionDay : Nat := 20221001
 
@@ -342,7 +353,7 @@ theorem ground_date_alone_cannot_split_16_and_17 :
       screen588B 20220915 .section20T true false false true true)
     (h16.symm.trans h17)
 
-/-! ## 4. Editorial spent-omission dichotomy: Cap. 599 s. 17(a) vs. Cap. 591 s. 2(1) -/
+/-! ## 4. Editorial spent-omission dichotomy: Cap. 599 s. 17(a) vs. Cap. 591 s. 2(1) · 編輯「已略去」標記對現行條文之影響（第 599 章及第 591 章） -/
 
 def shenzhenBayRelevantDay : Nat := 20070701
 def diseaseOrdinanceStartDay : Nat := 20080714
@@ -421,7 +432,8 @@ def classifyCap591Epoch (_xmlEncoding : OmissionEncoding) (subject : Cap591Subje
 /-- Cap. 591 s. 5(1): Hong Kong laws apply to the Shenzhen Bay Hong Kong Port
 Area from `20070701`, except to the extent otherwise provided by an enactment
 enacted, or (in the case of subsidiary legislation) made, on or after the
-Relevant Date. -/
+Relevant Date. When `carvedOutByEnactmentEnactedOrMadeOn = some d`, `d` is
+assumed to be the date of an enactment purporting to carve out `queryDay`. -/
 def cap591LawApplies (queryDay : Nat)
     (carvedOutByEnactmentEnactedOrMadeOn : Option Nat) : Option Bool :=
   if !Timeline.validDay queryDay || queryDay < shenzhenBayRelevantDay || 20261207 < queryDay then
