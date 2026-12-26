@@ -1,0 +1,141 @@
+{
+  "action": "Recognize the safety training course by notice in the Gazette or by written notice published in such other manner as the Commissioner thinks fit.",
+  "actor": "Commissioner for Labour",
+  "anchor": "s6BA_2",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "attendanceCertificate": "A certificate is issued to a person who attends the safety training course.",
+    "gazetteNotice": "The Commissioner acts by notice in the Gazette to recognize the safety training course.",
+    "otherPublishedNotice": "The Commissioner acts by notice in writing published in such other manner as the Commissioner thinks fit.",
+    "schedule4Column1": "The class of persons is employed at an industrial undertaking specified in column 1 of Schedule 4.",
+    "schedule4Column2": "The class of persons belongs to the persons specified opposite that undertaking in column 2 of Schedule 4."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and that the actor is the Commissioner for Labour. Models statutory power to recognize rather than actual exercise or validity of a specific notice. Does not evaluate whether an alternative publication manner is reasonable, whether a given workplace falls within Schedule 4, or whether a notice under subsection (2) is subsidiary legislation (see subsection (18) for subsection (17) notices).",
+  "mode": "power",
+  "numbers": {},
+  "pinpoint": "s. 6BA(2)",
+  "quote": {
+    "en": "The Commissioner may, by notice in the Gazette, or by notice in writing published in such other manner as the Commissioner thinks fit, recognize a safety training course— (a) for a class of persons— (i) employed at an industrial undertaking specified in column 1 of Schedule 4; and (ii) belonging to the persons specified opposite the undertaking in column 2 of that Schedule; and (b) in respect of which a certificate is issued to a person who attends the course.",
+    "zh": "處長可藉憲報公告或以其認為適當的其他方式發布的書面公告，承認符合以下說明的某項安全訓練課程 —— (a) 為 —— (i) 受僱於附表4第1欄指明的工業經營；並 (ii) 屬在該附表第2欄相對於該工業經營之處指明的人， 的一類人士而設的；及 (b) 修讀該課程的人會就該課程獲發給證明書。"
+  },
+  "reason": "Subsection (2) confers a discretionary power ('may') to recognize a safety training course using either a Gazette notice or a written notice published in such other manner as the Commissioner thinks fit, provided both Schedule 4 columns match and attendance yields a certificate. Holding this power is distinct from exercising it.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "recognition",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "attendanceCertificate": true,
+        "gazetteNotice": true,
+        "otherPublishedNotice": false,
+        "schedule4Column1": true,
+        "schedule4Column2": true,
+        "scope": true
+      },
+      "note": "Gazette notice route with matching Schedule 4 columns 1 and 2 and an attendance certificate.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "attendanceCertificate": true,
+        "gazetteNotice": false,
+        "otherPublishedNotice": true,
+        "schedule4Column1": true,
+        "schedule4Column2": true,
+        "scope": true
+      },
+      "note": "Alternative written notice route published as the Commissioner thinks fit, with all course conditions satisfied.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "schedule4Column1": false,
+        "scope": true
+      },
+      "note": "Industrial undertaking is not specified in column 1 of Schedule 4.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "schedule4Column1": true,
+        "schedule4Column2": false,
+        "scope": true
+      },
+      "note": "Near miss: column 1 matches, but the class of persons is not specified opposite it in column 2 of Schedule 4.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "attendanceCertificate": false,
+        "scope": true
+      },
+      "note": "No certificate is issued to a person who attends the course.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "gazetteNotice": false,
+        "otherPublishedNotice": false,
+        "scope": true
+      },
+      "note": "Neither Gazette notice nor other published written notice route is used.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "gazetteNotice": true,
+        "otherPublishedNotice": false,
+        "schedule4Column1": true,
+        "schedule4Column2": true,
+        "scope": true
+      },
+      "note": "Whether a certificate is issued upon attendance has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "attendanceCertificate": true,
+        "schedule4Column1": true,
+        "schedule4Column2": true,
+        "scope": true
+      },
+      "note": "Whether either statutory publication route is used has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "attendanceCertificate": true,
+        "gazetteNotice": true,
+        "otherPublishedNotice": false,
+        "schedule4Column1": true,
+        "schedule4Column2": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    [
+      "any",
+      "gazetteNotice",
+      "otherPublishedNotice"
+    ],
+    "schedule4Column1",
+    "schedule4Column2",
+    "attendanceCertificate"
+  ]
+}
