@@ -1,0 +1,62 @@
+{
+  "action": "Be subsidiary legislation for the purposes of subsection (18).",
+  "actor": "Notice under subsection (17)",
+  "anchor": "s6BA_18",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "noticeUnderSub17": "The instrument is a notice appointing a day made under section 6BA(17) (distinct from a course-recognition notice under section 6BA(2))."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text. Conclusion is strictly limited to subsection (18): it does not decide whether a notice under subsection (2) or any other instrument is subsidiary legislation under Cap. 1 s. 3 or general law. Note that s. 6BA(17) carries a star marker and names the Secretary for Education and Manpower; check statutory transfer-of-functions orders separately.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(18)",
+  "quote": {
+    "en": "A notice under subsection (17) is subsidiary legislation.",
+    "zh": "第(17)款所指的公告是附屬法例。"
+  },
+  "reason": "Subsection (18) expressly classifies a notice appointing a day under subsection (17) as subsidiary legislation, and does not cover a course-recognition notice under subsection (2).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "noticeType",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "noticeUnderSub17": true,
+        "scope": true
+      },
+      "note": "A notice appointing a day under section 6BA(17) is subsidiary legislation under subsection (18).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "noticeUnderSub17": false,
+        "scope": true
+      },
+      "note": "Comparison: a course-recognition notice under section 6BA(2) is not a notice under subsection (17), so subsection (18) alone does not classify it.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "It is unknown whether the instrument is a notice under subsection (17).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "noticeUnderSub17": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": "noticeUnderSub17"
+}
