@@ -1,0 +1,146 @@
+{
+  "action": "Cease to continue to employ the relevant person at the undertaking on the expiration of 1 month after the appointed day.",
+  "actor": "Proprietor of a relevant industrial undertaking",
+  "anchor": "s6BA_5",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "certificateExpired": "Immediately before the appointed day, the relevant person's relevant certificate had expired.",
+    "employedImmediatelyBefore": "The relevant person was employed at the relevant industrial undertaking immediately before 1 May 2001, the appointed day under Cap. 59AH.",
+    "issuedBeforeExpiration": "Before that 1-month period expired, the relevant person was issued a relevant certificate.",
+    "notIssued": "Immediately before the appointed day, the relevant person had not been issued a relevant certificate.",
+    "oneMonthExpired": "One month after the appointed day (1 May 2001) has expired under the calendar-month convention noted in limit."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and Cap. 59AH (appointed day 1 May 2001, Gazette notice dated 9 March 2001 under s. 6BA(17)). Calendar convention: '1 month' is read as a calendar month under Cap. 1 s. 3 rather than a fixed day count, with the 1-month period after 1 May 2001 running to 1 June 2001 (verify exact inclusive/exclusive boundary day separately). The Chinese text reads '1個月內' while the English text reads 'before that expiration'. Does not decide subsection (19) termination limits, subsection (13) defence, or subsection (5)(a) new hiring.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(5)(b)(i)",
+  "quote": {
+    "en": "in the case of a relevant person employed at the undertaking— (i) immediately before that day who has not been issued a relevant certificate or whose relevant certificate has expired, shall cease to continue to employ the person at the undertaking on the expiration of 1 month after that day unless, before that expiration, the person has been issued a relevant certificate;",
+    "zh": "(i) 如任何有關人士於緊接指定日期之前受僱於任何有關工業經營，而他並未獲發給有關證明書或所持的有關證明書的有效期已屆滿，則除非該人在該日期後1個月內獲發給有關證明書，否則該工業經營的東主須在該日期後1個月屆滿時停止於該工業經營繼續僱用該人；"
+  },
+  "reason": "Subparagraph (5)(b)(i) imposes a transitional duty on the proprietor to cease continuing to employ a person who was already employed immediately before the appointed day (1 May 2001, Cap. 59AH) without a valid certificate once 1 month after that day expires, unless a relevant certificate is issued before expiration.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "transition",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "certificateExpired": false,
+        "employedImmediatelyBefore": true,
+        "issuedBeforeExpiration": false,
+        "notIssued": true,
+        "oneMonthExpired": true,
+        "scope": true
+      },
+      "note": "Employed immediately before 1 May 2001 with no certificate issued; 1-month period expired without issue.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "certificateExpired": true,
+        "employedImmediatelyBefore": true,
+        "issuedBeforeExpiration": false,
+        "notIssued": false,
+        "oneMonthExpired": true,
+        "scope": true
+      },
+      "note": "Employed immediately before 1 May 2001 with an expired certificate; 1-month period expired without issue.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "certificateExpired": false,
+        "employedImmediatelyBefore": true,
+        "issuedBeforeExpiration": true,
+        "notIssued": true,
+        "oneMonthExpired": true,
+        "scope": true
+      },
+      "note": "Exception: a relevant certificate was issued before the expiration of 1 month after the appointed day.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedImmediatelyBefore": false,
+        "scope": true
+      },
+      "note": "Near miss: not employed immediately before 1 May 2001; new hiring falls under subsection (5)(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "certificateExpired": false,
+        "employedImmediatelyBefore": true,
+        "notIssued": false,
+        "scope": true
+      },
+      "note": "Already held an unexpired relevant certificate immediately before the appointed day.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedImmediatelyBefore": true,
+        "notIssued": true,
+        "oneMonthExpired": false,
+        "scope": true
+      },
+      "note": "Boundary: 1 month after the appointed day has not yet expired.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedImmediatelyBefore": true,
+        "notIssued": true,
+        "oneMonthExpired": true,
+        "scope": true
+      },
+      "note": "Whether a relevant certificate was issued before expiration of the 1-month period is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "certificateExpired": false,
+        "employedImmediatelyBefore": true,
+        "issuedBeforeExpiration": false,
+        "notIssued": true,
+        "scope": true
+      },
+      "note": "Whether 1 month after the appointed day has expired is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "certificateExpired": false,
+        "employedImmediatelyBefore": true,
+        "issuedBeforeExpiration": false,
+        "notIssued": true,
+        "oneMonthExpired": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "issuedBeforeExpiration",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "employedImmediatelyBefore",
+    [
+      "any",
+      "notIssued",
+      "certificateExpired"
+    ],
+    "oneMonthExpired"
+  ]
+}
