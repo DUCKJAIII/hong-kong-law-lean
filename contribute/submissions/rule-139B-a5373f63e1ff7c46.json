@@ -1,0 +1,104 @@
+{
+  "action": "Give the licensee an opportunity of being heard before cancelling the licence.",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5G_2",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "cancellationProposed": "The Director proposes to cancel the licence.",
+    "opportunityGiven": "The Director has already given the licensee an opportunity of being heard on the cancellation.",
+    "subsistingLicence": "The licence in question is a subsisting licence under regulation 5, 5B or 5C."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and a subsisting licence under regulation 5, 5B or 5C. What form or notice period suffices as a fair opportunity of being heard, and substantive grounds for cancellation under regulation 5G(1), require separate assessment.",
+  "mode": "procedure",
+  "numbers": {},
+  "pinpoint": "reg. 5G(2)",
+  "quote": {
+    "en": "The Director must not cancel a licence without first giving the licensee an opportunity of being heard.",
+    "zh": "署長不得未經給予持牌人陳詞的機會，而取消其牌照。"
+  },
+  "reason": "Regulation 5G(2) establishes a mandatory procedural fairness step: before exercising the cancellation power under regulation 5G(1), the Director must give the licensee an opportunity to be heard.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "cancellationProposed": true,
+        "opportunityGiven": false,
+        "scope": true,
+        "subsistingLicence": true
+      },
+      "note": "Director proposes cancellation without yet offering the licensee a hearing opportunity.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "cancellationProposed": true,
+        "opportunityGiven": true,
+        "scope": true,
+        "subsistingLicence": true
+      },
+      "note": "Procedural step satisfied after licensee was given an opportunity of being heard.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "cancellationProposed": false,
+        "scope": true
+      },
+      "note": "No cancellation is proposed.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "subsistingLicence": false
+      },
+      "note": "Near miss: there is no subsisting licence to cancel (e.g. already expired).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "cancellationProposed": true,
+        "scope": true,
+        "subsistingLicence": true
+      },
+      "note": "Missing decisive input: whether a hearing opportunity was afforded is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "opportunityGiven": false,
+        "scope": true,
+        "subsistingLicence": true
+      },
+      "note": "Missing decisive input: whether cancellation is proposed is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "cancellationProposed": true,
+        "opportunityGiven": false,
+        "subsistingLicence": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "opportunityGiven",
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "subsistingLicence",
+    "cancellationProposed"
+  ]
+}
