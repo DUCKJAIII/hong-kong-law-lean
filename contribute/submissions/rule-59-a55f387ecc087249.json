@@ -1,0 +1,106 @@
+{
+  "action": "Ensure, so far as is reasonably practicable, the health and safety at work of all persons employed by the proprietor at the industrial undertaking.",
+  "actor": "Proprietor of an industrial undertaking",
+  "anchor": "s6A_1",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "employsPersons": "The proprietor employs at least one person at that industrial undertaking.",
+    "industrialUndertaking": "The undertaking is an industrial undertaking within the meaning of Cap. 59.",
+    "isProprietor": "The person is a proprietor of the undertaking within the meaning of section 2 of Cap. 59."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text and statutory definitions of 'proprietor' and 'industrial undertaking' in section 2, plus 'at work' in section 6C. Whether a specific precaution was reasonably practicable is evaluative and remains outside this trigger model. Criminal liability for contravention is dealt with separately in subsections (3) and (4).",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6A(1)",
+  "quote": {
+    "en": "(1) It shall be the duty of every proprietor of an industrial undertaking to ensure, so far as is reasonably practicable, the health and safety at work of all persons employed by the proprietor at the industrial undertaking.",
+    "zh": "(1) 工業經營的每位東主，均有責任在合理切實可行範圍內，盡量確保其在工業經營中僱用的所有的人健康及工作安全。"
+  },
+  "reason": "Section 6A(1) imposes a general statutory duty on every proprietor of an industrial undertaking who employs persons there. The qualifier 'so far as is reasonably practicable' calibrates what steps the duty demands rather than turning off the duty itself.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Proprietor of an industrial undertaking employing persons there engages the general duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employsPersons": false,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Boundary: no persons employed at the industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "isProprietor": false,
+        "scope": true
+      },
+      "note": "Near miss: person is not a proprietor under Cap. 59.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "industrialUndertaking": false,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Near miss: workplace is not an industrial undertaking under Cap. 59.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the person is a proprietor is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether any person is employed there is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "isProprietor": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "isProprietor",
+    "industrialUndertaking",
+    "employsPersons"
+  ]
+}
