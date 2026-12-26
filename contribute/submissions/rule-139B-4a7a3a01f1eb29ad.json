@@ -1,0 +1,103 @@
+{
+  "action": "Sell an unweaned animal.",
+  "actor": "Any person",
+  "anchor": "s12",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "regulatedAnimal": "The animal is covered by Cap. 139B under regulation 3(a).",
+    "sellsAnimal": "The person sells the animal.",
+    "unweaned": "The animal is unweaned at the time of sale."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and animals within regulation 3(a) (excluding cattle, sheep, goats and swine). Determining whether an animal is weaned is a veterinary factual matter outside this rule. Criminal liability arises under regulation 13(1).",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 12",
+  "quote": {
+    "en": "No person shall sell an unweaned animal.",
+    "zh": "任何人不得出售未斷奶的動物。"
+  },
+  "reason": "Regulation 12 imposes an absolute prohibition on selling any regulated animal that has not been weaned.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "regulatedAnimal": true,
+        "scope": true,
+        "sellsAnimal": true,
+        "unweaned": true
+      },
+      "note": "Person sells an unweaned puppy or kitten covered by regulation 3(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "unweaned": false
+      },
+      "note": "Near miss: the animal sold is already weaned.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "regulatedAnimal": false,
+        "scope": true
+      },
+      "note": "Boundary: excluded livestock species (cattle, sheep, goats or swine) under regulation 3(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "sellsAnimal": false
+      },
+      "note": "No sale occurs (e.g. transfer without sale).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "regulatedAnimal": true,
+        "scope": true,
+        "sellsAnimal": true
+      },
+      "note": "Missing decisive input: whether the animal was weaned at sale is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "regulatedAnimal": true,
+        "scope": true,
+        "unweaned": true
+      },
+      "note": "Missing decisive input: whether a sale occurred is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "regulatedAnimal": true,
+        "sellsAnimal": true,
+        "unweaned": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "regulatedAnimal",
+    "sellsAnimal",
+    "unweaned"
+  ]
+}
