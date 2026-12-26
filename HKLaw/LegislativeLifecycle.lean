@@ -2,7 +2,7 @@ import HKLaw.Catalogue
 import HKLaw.Constitution
 
 /-!
-# Term limits, provisional appropriations, enactment and full Article 79 gates
+# Term limits, provisional appropriations, enactment and full Article 79 gates · 任期限制、臨時撥款、法案生效及立法會議員喪失資格
 
 The predicates below test only the stated constitutional conditions in
 Articles 46, 51, 53(2), 69, 70, 76 and 79(1)–(7) of the Basic Law. How a
@@ -17,7 +17,29 @@ and https://www.basiclaw.gov.hk/tc/basiclaw/chapter4.html
 namespace HKLaw.LegislativeLifecycle
 open Constitution
 
-/-! ## Articles 46 and 53(2) · five-year term, consecutive-term cap and six-month vacancy window -/
+/-! ## Articles 46 and 53(2) · five-year term, consecutive-term cap and six-month vacancy window · 行政長官任期、連任限制及缺位六個月內補選
+
+Paired statutory text (`Cap. A101`, `BL46`, 1 July 1997 edition):
+- EN: "The term of office of the Chief Executive of the Hong Kong Special
+  Administrative Region shall be five years. He or she may serve for not more
+  than two consecutive terms."
+- ZH: 「香港特別行政區行政長官任期五年，可連任一次。」
+
+Paired statutory text (`Cap. A101`, `BL53`, 1 July 1997 edition; editorial `#`
+marker before the second paragraph refers to the 27 April 2005 NPCSC
+interpretation, `A108`):
+- EN: "If the Chief Executive of the Hong Kong Special Administrative Region is
+  not able to discharge his or her duties for a short period, such duties shall
+  temporarily be assumed by the Administrative Secretary, Financial Secretary or
+  Secretary of Justice in this order of precedence. In the event that the office
+  of Chief Executive becomes vacant, a new Chief Executive shall be selected
+  within six months in accordance with the provisions of Article 45 of this Law.
+  During the period of vacancy, his or her duties shall be assumed according to
+  the provisions of the preceding paragraph."
+- ZH: 「香港特別行政區行政長官短期不能履行職務時，由政務司長、財政司長、律政司長依次臨時代理其
+  職務。行政長官缺位時，應在六個月內依本法第四十五條的規定產生新的行政長官。行政長官缺位期間的
+  職務代理，依照上款規定辦理。」
+-/
 
 def ceFullTermYears46 : Nat := 5
 def ceMaxConsecutiveTerms46 : Nat := 2
@@ -71,7 +93,21 @@ theorem vacancy_window_exceeded53_2 (art45 : Bool) {months : Nat} (late : 6 < mo
   have over : ¬ months ≤ 6 := Nat.not_le_of_gt late
   simp [over]
 
-/-! ## Article 51 · sitting provisional applications vs. post-dissolution short-term appropriations -/
+/-! ## Article 51 · sitting provisional applications vs. post-dissolution short-term appropriations · 財政預算案未獲批准時之臨時撥款及解散後短期撥款
+
+Paired statutory text (`Cap. A101`, `BL51`, 1 July 1997 edition):
+- EN: "If the Legislative Council of the Hong Kong Special Administrative Region
+  refuses to pass the budget introduced by the government, the Chief Executive
+  may apply to the Legislative Council for provisional appropriations. If
+  appropriation of public funds cannot be approved because the Legislative
+  Council has already been dissolved, the Chief Executive may, prior to the
+  election of the new Legislative Council, approve provisional short-term
+  appropriations according to the level of expenditure of the previous fiscal
+  year."
+- ZH: 「香港特別行政區立法會如拒絕批准政府提出的財政預算案，行政長官可向立法會申請臨時撥款。
+  如果由於立法會已被解散而不能批准撥款，行政長官可在選出新的立法會前的一段時期內，按上一財政
+  年度的開支標準，批准臨時短期撥款。」
+-/
 
 structure Appropriation51 where
   budgetRefusedByLegCo : Bool
@@ -123,7 +159,22 @@ theorem no_unilateral_short_term_above_prior_year51 (a : Appropriation51)
     Nat.not_le_of_gt excess
   simp [mayApproveUnilateralShortTerm51_2, notWithin]
 
-/-! ## Articles 69 and 70 · first-term duration exception and three-month reconstitution clock -/
+/-! ## Articles 69 and 70 · first-term duration exception and three-month reconstitution clock · 立法會每屆任期及解散後三個月內重行選舉
+
+Paired statutory text (`Cap. A101`, `BL69`, 1 July 1997 edition):
+- EN: "The term of office of the Legislative Council of the Hong Kong Special
+  Administrative Region shall be four years, except the first term which shall
+  be two years."
+- ZH: 「香港特別行政區立法會除第一屆任期為兩年外，每屆任期四年。」
+
+Paired statutory text (`Cap. A101`, `BL70`, 1 July 1997 edition):
+- EN: "If the Legislative Council of the Hong Kong Special Administrative Region
+  is dissolved by the Chief Executive in accordance with the provisions of this
+  Law, it must, within three months, be reconstituted by election in accordance
+  with Article 68 of this Law."
+- ZH: 「香港特別行政區立法會如經行政長官依本法規定解散，須於三個月內依本法第六十八條的規定，
+  重行選舉產生。」
+-/
 
 /-- Article 69: the first term is two years and every subsequent term is four
 years (`0` is rejected as `none`). -/
@@ -163,7 +214,14 @@ theorem reconstitution_after_three_months_fails70 (d e : Bool) {months : Nat}
   have over : ¬ months ≤ 3 := Nat.not_le_of_gt late
   simp [timelyReconstitution70, over]
 
-/-! ## Article 76 · signature and promulgation both required for a passed bill to take effect -/
+/-! ## Article 76 · signature and promulgation both required for a passed bill to take effect · 法案經簽署與公布方能生效
+
+Paired statutory text (`Cap. A101`, `BL76`, 1 July 1997 edition):
+- EN: "A bill passed by the Legislative Council of the Hong Kong Special
+  Administrative Region may take effect only after it is signed and promulgated
+  by the Chief Executive."
+- ZH: 「香港特別行政區立法會通過的法案，須經行政長官簽署、公布，方能生效。」
+-/
 
 def billTakesEffect76 (passedByLegCo signedByCE promulgatedByCE : Bool) : Bool :=
   passedByLegCo && signedByCE && promulgatedByCE
@@ -182,7 +240,32 @@ theorem repassed_bill_without_signature_not_effective76 (f : BillFacts)
       promulgated = false := by
   simp [billTakesEffect76, refused]
 
-/-! ## Article 79(1)–(7) · all seven disqualification grounds and plenary-vote boundary -/
+/-! ## Article 79(1)–(7) · all seven disqualification grounds and plenary-vote boundary · 立法會議員喪失資格之七項情況及三分之二出席表決門檻
+
+Paired statutory text (`Cap. A101`, `BL79`, 1 July 1997 edition):
+- EN: "The President of the Legislative Council of the Hong Kong Special
+  Administrative Region shall declare that a member of the Council is no longer
+  qualified for the office under any of the following circumstances: (1) When he
+  or she loses the ability to discharge his or her duties as a result of serious
+  illness or other reasons; (2) When he or she, with no valid reason, is absent
+  from meetings for three consecutive months without the consent of the
+  President of the Legislative Council; (3) When he or she loses or renounces
+  his or her status as a permanent resident of the Region; (4) When he or she
+  accepts a government appointment and becomes a public servant; (5) When he or
+  she is bankrupt or fails to comply with a court order to repay debts; (6) When
+  he or she is convicted and sentenced to imprisonment for one month or more for a
+  criminal offence committed within or outside the Region and is relieved of his
+  or her duties by a motion passed by two-thirds of the members of the
+  Legislative Council present; and (7) When he or she is censured for
+  misbehaviour or breach of oath by a vote of two-thirds of the members of the
+  Legislative Council present."
+- ZH: 「香港特別行政區立法會議員如有下列情況之一，由立法會主席宣告其喪失立法會議員的資格：
+  (一) 因嚴重疾病或其他情況無力履行職務； (二) 未得到立法會主席的同意，連續三個月不出席會議而
+  無合理解釋者； (三) 喪失或放棄香港特別行政區永久性居民的身份； (四) 接受政府的委任而出任公務
+  人員； (五) 破產或經法庭裁定償還債務而不履行； (六) 在香港特別行政區區內或區外被判犯有刑事
+  罪行，判處監禁一個月以上，並經立法會出席會議的議員三分之二通過解除其職務； (七) 行為不檢或
+  違反誓言而經立法會出席會議的議員三分之二通過譴責。」
+-/
 
 structure MemberFacts79 where
   unableToDischargeDuties79_1 : Bool
