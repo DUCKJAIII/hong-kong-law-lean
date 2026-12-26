@@ -1,0 +1,89 @@
+{
+  "action": "Provide a fire-proof safe for the safe custody of all books of registry belonging to the church.",
+  "actor": "Church council",
+  "anchor": "s11",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "churchCouncil": "The body is a church council under regulation 1.",
+    "hasRegistryBooks": "There are books of registry belonging to the church."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Serious alternative reading: on a strictly literal reading, 'Every church council shall provide a fire-proof safe' could apply even before any register book exists; this model conditions engagement on hasRegistryBooks to reflect the stated custody purpose. Technical fire-resistance standards for 'fire-proof' are not defined in the regulations.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 11",
+  "quote": {
+    "en": "Every church council shall provide a fire-proof safe for the safe custody of all books of registry belonging to the church.",
+    "zh": "每個堂議會須置備一個防火保險箱，以穩妥保管屬於教堂的所有註冊紀錄冊。"
+  },
+  "reason": "Regulation 11 obliges a church council to provide a fire-proof safe for the safe custody of all books of registry belonging to the church.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "churchCouncil": true,
+        "hasRegistryBooks": true,
+        "scope": true
+      },
+      "note": "Church council holding books of registry belonging to the church.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": true,
+        "hasRegistryBooks": false,
+        "scope": true
+      },
+      "note": "Near miss: newly formed church council with no books of registry yet belonging to the church.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": false,
+        "scope": true
+      },
+      "note": "Body is not a church council under regulation 1; register holdings left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the church holds any books of registry is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "hasRegistryBooks": true,
+        "scope": true
+      },
+      "note": "Whether the body is a church council under regulation 1 is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "hasRegistryBooks": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "churchCouncil",
+    "hasRegistryBooks"
+  ]
+}
