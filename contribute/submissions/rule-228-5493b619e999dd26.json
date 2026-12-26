@@ -1,0 +1,106 @@
+{
+  "action": "Possess any article forming part of the clothing, accoutrements, or appointments supplied to a police officer or Auxiliary Police Force member.",
+  "actor": "Person who is not a police officer or member of the Hong Kong Auxiliary Police Force",
+  "anchor": "s24",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "notPoliceOrAuxiliary": "The person is not a police officer or a member of the Hong Kong Auxiliary Police Force.",
+    "possessesSuppliedArticle": "The person possesses an article forming part of the clothing, accoutrements, or appointments supplied to such an officer or member.",
+    "satisfactorilyAccounts": "The person is able satisfactorily to account for possessing that article."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Whether an explanation counts as 'satisfactorily' accounting for possession is an evaluative question. The heading mentions 'arms', while the operative body refers to 'clothing, accoutrements or appointments'.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 24",
+  "quote": {
+    "en": "Any person who, not being a police officer or a member of the Hong Kong Auxiliary Police Force, as the case may be, has in his possession any article forming part of the clothing, accoutrements or appointments supplied to any such officer or member and is not able satisfactorily to account for his possession thereof shall be liable to a fine at level 1.",
+    "zh": "任何並非是警務人員或香港輔助警察隊隊員的人(視屬何情況而定)，管有屬於警務人員或輔助警察隊隊員所獲供給的服裝、裝備或設備的一部分的任何物件，而又無法就管有上述物件作出滿意的解釋，可處第1級罰款。"
+  },
+  "reason": "Section 24 prohibits a non-member from possessing any article forming part of clothing, accoutrements, or appointments supplied to a police officer or Auxiliary Police Force member unless able satisfactorily to account for possession.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "possessesSuppliedArticle": true,
+        "satisfactorilyAccounts": false,
+        "scope": true
+      },
+      "note": "Civilian possessing supplied police accoutrements and unable to account satisfactorily for them.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "possessesSuppliedArticle": true,
+        "satisfactorilyAccounts": true,
+        "scope": true
+      },
+      "note": "Civilian possessing a supplied item who gives a satisfactory account of possession.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "notPoliceOrAuxiliary": false,
+        "possessesSuppliedArticle": true,
+        "scope": true
+      },
+      "note": "Boundary: person is a serving member of the Hong Kong Auxiliary Police Force.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "possessesSuppliedArticle": false,
+        "scope": true
+      },
+      "note": "Near miss: item is a commercial replica, not supplied to an officer or member.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "possessesSuppliedArticle": true,
+        "scope": true
+      },
+      "note": "Whether the person can satisfactorily account for possession has not been assessed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "satisfactorilyAccounts": false,
+        "scope": true
+      },
+      "note": "Whether the article was officially supplied to police or auxiliary forces is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "notPoliceOrAuxiliary": true,
+        "possessesSuppliedArticle": true,
+        "satisfactorilyAccounts": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "satisfactorilyAccounts",
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "notPoliceOrAuxiliary",
+    "possessesSuppliedArticle"
+  ]
+}
