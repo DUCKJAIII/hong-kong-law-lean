@@ -1,0 +1,165 @@
+{
+  "action": "Convene a special meeting of the church council or church meeting, and either take the chair personally or appoint a chairman to preside at it.",
+  "actor": "The Bishop",
+  "anchor": "s15_2",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "representationMade": "A representation has been made to the Bishop requesting a special meeting.",
+    "sufficientCause": "The Bishop deems the representation to show sufficient cause for convening the meeting."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Whether a representation shows 'sufficient cause' is entrusted to the Bishop's judgment. The model evaluates majority strictly (more than half) and share as at least one-tenth; zero totals or counts exceeding totals return unknown. Regulation 15(1) on directions for difficulties or council-incumbent deadlocks is separate.",
+  "mode": "duty",
+  "numbers": {
+    "electorRepCount": "Number of electors on the electoral roll joining in the representation.",
+    "layRepCount": "Number of lay members of the church council joining in the representation.",
+    "totalElectors": "Total number of electors on the electoral roll.",
+    "totalLayMembers": "Total number of lay members of the church council."
+  },
+  "pinpoint": "reg. 15(2)",
+  "quote": {
+    "en": "On representation being made to the Bishop by a majority of the lay members of a church council or by one-tenth of the electors on the electoral roll, and if such representation is deemed by the Bishop to show sufficient cause for the same, the Bishop shall convene a special meeting of the church council or church meeting, and shall either take the chair himself or appoint a chairman to preside at such meeting.",
+    "zh": "如堂議會過半數的平信徒成員或投票人名冊上十分之一的投票人向主教作出申述，而主教認為該等申述顯示有足夠因由，則主教須召開堂議會特別會議或教堂會議，並須親自擔任會議主席或委任一名主席主持會議。"
+  },
+  "reason": "Regulation 15(2) obliges the Bishop to convene a special meeting (and preside or appoint a chairman) when a representation showing sufficient cause is made either by a strict majority ('過半數') of the lay members of the church council or by at least one-tenth of the electors on the electoral roll.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": true
+      },
+      "note": "Strict majority of lay members (3 of 5) with sufficient cause; elector counts non-decisive.",
+      "numbers": {
+        "layRepCount": 3,
+        "totalLayMembers": 5
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": true
+      },
+      "note": "Boundary: exact one-tenth of electors (10 of 100) with sufficient cause; lay counts non-decisive.",
+      "numbers": {
+        "electorRepCount": 10,
+        "totalElectors": 100
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": true
+      },
+      "note": "Near miss: exact tie of lay members (2 of 4, not a strict majority) and 9 of 100 electors (under one-tenth).",
+      "numbers": {
+        "electorRepCount": 9,
+        "layRepCount": 2,
+        "totalElectors": 100,
+        "totalLayMembers": 4
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": false
+      },
+      "note": "Bishop does not deem the representation to show sufficient cause; numeric thresholds left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "representationMade": false,
+        "scope": true
+      },
+      "note": "No representation has been made to the Bishop; cause and counts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "representationMade": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: lay majority met, but whether Bishop deems sufficient cause is unchecked.",
+      "numbers": {
+        "layRepCount": 4,
+        "totalLayMembers": 5
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": true
+      },
+      "note": "Lay majority is false, but elector representation counts are missing.",
+      "numbers": {
+        "layRepCount": 1,
+        "totalLayMembers": 4
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "representationMade": true,
+        "scope": true,
+        "sufficientCause": true
+      },
+      "note": "Zero total electors leaves the one-tenth share undefined (unknown).",
+      "numbers": {
+        "electorRepCount": 0,
+        "layRepCount": 1,
+        "totalElectors": 0,
+        "totalLayMembers": 4
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "representationMade": true,
+        "sufficientCause": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {
+        "layRepCount": 3,
+        "totalLayMembers": 5
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "representationMade",
+    "sufficientCause",
+    [
+      "any",
+      [
+        "majority",
+        "layRepCount",
+        "totalLayMembers"
+      ],
+      [
+        "share",
+        "electorRepCount",
+        "totalElectors",
+        1,
+        10
+      ]
+    ]
+  ]
+}
