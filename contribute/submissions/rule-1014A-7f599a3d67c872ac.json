@@ -1,0 +1,101 @@
+{
+  "action": "Cause proper books of registry to be kept for all such baptisms, marriages, and burials.",
+  "actor": "Church council",
+  "anchor": "s10",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "baptismInChurch": "A baptism is solemnized in the church.",
+    "burialByClergy": "A burial is performed by the clergy.",
+    "churchCouncil": "The body is a church council under regulation 1.",
+    "marriageInChurch": "A marriage is solemnized in the church."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Note the scope distinction: baptisms and marriages are qualified by 'solemnized in the church', whereas burials are qualified by 'performed by the clergy'. What constitutes 'proper books of registry' is evaluative and separate from statutory civil-registration duties under Cap. 174 and Cap. 181.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 10",
+  "quote": {
+    "en": "Every church council shall cause to be kept proper books of registry of all baptisms and marriages solemnized in the church and of all burials performed by the clergy.",
+    "zh": "每個堂議會須就在教堂舉行的所有洗禮、婚禮及由聖品人主持的葬禮，安排備存妥當的註冊紀錄冊。"
+  },
+  "reason": "Regulation 10 requires every church council to cause proper books of registry to be kept for all baptisms and marriages solemnized in the church and for all burials performed by the clergy.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "baptismInChurch": true,
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Baptism solemnized in the church triggers register duty; marriage and burial non-decisive.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "burialByClergy": true,
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Burial performed by the clergy triggers register duty; baptism and marriage non-decisive.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "baptismInChurch": false,
+        "burialByClergy": false,
+        "churchCouncil": true,
+        "marriageInChurch": false,
+        "scope": true
+      },
+      "note": "Near miss: no baptism or marriage in the church and no burial performed by the clergy.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": false,
+        "scope": true
+      },
+      "note": "Body is not a church council under regulation 1; rite facts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "baptismInChurch": false,
+        "churchCouncil": true,
+        "marriageInChurch": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether any burial was performed by the clergy is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "marriageInChurch": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "churchCouncil",
+    [
+      "any",
+      "baptismInChurch",
+      "marriageInChurch",
+      "burialByClergy"
+    ]
+  ]
+}
