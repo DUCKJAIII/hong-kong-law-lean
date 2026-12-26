@@ -1,0 +1,115 @@
+{
+  "action": "Cease to be valid on expiry of the 6-month period beginning on the date the permit was granted.",
+  "actor": "Unused one-off permit granted under regulation 5H",
+  "anchor": "s5H_6",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "oneOffPermitGranted": "A one-off permit under regulation 5H has been granted.",
+    "permitUsed": "The permit has already been used by concluding the sale of the dog under regulation 5H(5)."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. Whole completed months approximate the statutory 6-month period beginning on the grant date; exact calendar-day cut-offs and whether a sale is concluded so as to mark the permit as used under regulation 5H(5) require separate checks.",
+  "mode": "status",
+  "numbers": {
+    "monthsElapsed": "Number of completed months elapsed since the date the permit was granted."
+  },
+  "pinpoint": "reg. 5H(6)",
+  "quote": {
+    "en": "A one-off permit that is not used ceases to be valid on the expiry of the 6-month period beginning on the date on which the permit is granted.",
+    "zh": "未經使用的單次許可證，在自批給日期起計的6個月期間屆滿時不再有效。"
+  },
+  "reason": "Regulation 5H(6) provides that an unused one-off permit automatically loses validity when 6 months have elapsed since its grant date.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "permitUsed": false,
+        "scope": true
+      },
+      "note": "Boundary: unused permit reaches expiry of the 6-month validity period.",
+      "numbers": {
+        "monthsElapsed": 6
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "permitUsed": true,
+        "scope": true
+      },
+      "note": "Permit was already used by concluding the sale, so non-use expiry does not apply.",
+      "numbers": {
+        "monthsElapsed": 7
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "scope": true
+      },
+      "note": "Near miss: only 5 completed months have elapsed since grant.",
+      "numbers": {
+        "monthsElapsed": 5
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "oneOffPermitGranted": false,
+        "scope": true
+      },
+      "note": "No one-off permit has been granted.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the sale concluded (using the permit) is unchecked.",
+      "numbers": {
+        "monthsElapsed": 6
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "permitUsed": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: elapsed time since grant date is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "oneOffPermitGranted": true,
+        "permitUsed": false
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "monthsElapsed": 6
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": "permitUsed",
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "oneOffPermitGranted",
+    [
+      "atLeast",
+      "monthsElapsed",
+      6
+    ]
+  ]
+}
