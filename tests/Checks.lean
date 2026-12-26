@@ -246,4 +246,10 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : PairedReview.reviewed.length = 10 := by decide
+example : PairedReview.cap7HistoricalScreen ⟨true, none, some true⟩ = .unresolved := by decide
 end
+
+#print axioms HKLaw.PairedReview.reviewed_totals
+#print axioms HKLaw.PairedReview.glyph_direction_not_uniform
+#print axioms HKLaw.PairedReview.cap7_missing_1985_text_stays_unresolved
