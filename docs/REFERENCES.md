@@ -131,7 +131,7 @@ open HKLaw HKLaw.Incorporation HKLaw.Constitution
 #eval amount8A1 .consequence ⟨false, false, true⟩ 12345     -- some 12345
 #eval amount8A1 .ground ⟨false, false, true⟩ 12345          -- none
 #eval dissolutionRoute .ground ⟨true, 90, 60, true, true, true, true⟩  -- false
-#eval mustResign52 ⟨false, some .returnedBillTwiceRefused, 90, 60, true, false⟩  -- true
+#eval mustResign52 ⟨false, some .returnedBillTwiceRefused, true, 90, 60, true, false⟩  -- true
 #eval memberMayIntroduce74 ⟨true, false, false, false, true, false⟩  -- false
 #eval memberMayIntroduce74 ⟨true, false, false, false, true, true⟩   -- true
 #eval actingOffice .vacant false true false == some .finance  -- true

@@ -45,7 +45,13 @@ In particular, whether a parent had the required status at the legally
 relevant time (see the 26 June 1999 interpretation on category (3)),
 whether a non-Chinese applicant's seven-year continuous ordinary residence
 immediately precedes the application under category (4) (see Fateh Muhammad
-v Commissioner of Registration (2001) 4 HKCFAR 278), and whether
+v Commissioner of Registration (2001) 4 HKCFAR 278), when a parent first held
+category (4) permanent residence under category (5) (see Immigration Ordinance
+(Cap. 115), Schedule 1, paragraph 2(e) and Immigration Department guidance,
+https://www.immd.gov.hk/eng/residents/immigration/roa/eligible-position-non-chinese.html:
+at the child's birth (`some 0`) or at any later time before the child attains
+21 (`some k` with `k ≤ age < 21`), modeled in whole years so sub-year ordering
+within the same year of age is outside this model), and whether
 permanent-home intention is established are external inputs.
 -/
 
@@ -57,7 +63,7 @@ structure ResidenceFacts where
   parentIn1Or2AtQualifyingTime : Bool
   enteredWithValidDocument : Bool
   hongKongPermanentHome : Bool
-  parentIn4AtBirth : Bool
+  parentIn4SinceChildAge : Option Nat
   age : Nat
   pre1997HongKongOnlyAbode : Bool
   deriving Repr, DecidableEq
@@ -76,8 +82,13 @@ def cat24_4 (f : ResidenceFacts) : Bool :=
     f.sevenYearsContinuous && f.immediatelyPrecedingApplication &&
     f.hongKongPermanentHome
 
+def parentQualifiedFor24_5 (f : ResidenceFacts) : Bool :=
+  match f.parentIn4SinceChildAge with
+  | none => false
+  | some acquiredAge => decide (acquiredAge ≤ f.age)
+
 def cat24_5 (f : ResidenceFacts) : Bool :=
-  decide (f.age < 21) && f.bornInHongKong && f.parentIn4AtBirth
+  decide (f.age < 21) && f.bornInHongKong && parentQualifiedFor24_5 f
 
 /-- Category (6) expressly excludes persons listed in categories (1) to (5). -/
 def cat24_6 (f : ResidenceFacts) : Bool :=
@@ -120,7 +131,7 @@ theorem cat24_6_disjoint {f : ResidenceFacts} (h : cat24_6 f = true) :
 independent category such as category (4). -/
 theorem cat24_5_age_transition :
     let childAt20 : ResidenceFacts :=
-      ⟨false, true, false, false, false, false, false, true, 20, false⟩
+      ⟨false, true, false, false, false, false, false, some 0, 20, false⟩
     let adultWithout4 : ResidenceFacts := { childAt20 with age := 21 }
     let adultWith4 : ResidenceFacts :=
       { adultWithout4 with
@@ -138,7 +149,7 @@ continuous ordinary residence must immediately precede the application,
 unlike category (2) for Chinese citizens. -/
 theorem cat24_4_requires_immediate_precedence :
     let currentSevenYears : ResidenceFacts :=
-      ⟨false, false, true, true, false, true, true, false, 35, false⟩
+      ⟨false, false, true, true, false, true, true, none, 35, false⟩
     let earlierSevenYearsOnly : ResidenceFacts :=
       { currentSevenYears with immediatelyPrecedingApplication := false }
     let chineseEarlierSevenYears : ResidenceFacts :=
@@ -148,6 +159,30 @@ theorem cat24_4_requires_immediate_precedence :
     cat24_4 earlierSevenYearsOnly = false ∧
     permanentResident24 earlierSevenYearsOnly = false ∧
     cat24_2 chineseEarlierSevenYears = true := by
+  decide
+
+/-- Under Article 24(2)(5) (and Cap. 115, Schedule 1, para. 2(e)), a parent
+acquiring category (4) permanent residence after the child's birth and before
+the child turns 21 qualifies the child until age 21. -/
+theorem cat24_5_parent_after_birth :
+    let base : ResidenceFacts :=
+      ⟨false, true, false, false, false, false, false, some 10, 9, false⟩
+    let atAcquisition : ResidenceFacts := { base with age := 10 }
+    let beforeTwentyOne : ResidenceFacts := { base with age := 20 }
+    let atTwentyOne : ResidenceFacts := { base with age := 21 }
+    let parentAcquiresAt21 : ResidenceFacts :=
+      { base with parentIn4SinceChildAge := some 21, age := 20 }
+    let parentAcquiresAt21Now21 : ResidenceFacts :=
+      { parentAcquiresAt21 with age := 21 }
+    let noQualifiedParent : ResidenceFacts :=
+      { base with parentIn4SinceChildAge := none, age := 20 }
+    cat24_5 base = false ∧ permanentResident24 base = false ∧
+    cat24_5 atAcquisition = true ∧ permanentResident24 atAcquisition = true ∧
+    cat24_5 beforeTwentyOne = true ∧ permanentResident24 beforeTwentyOne = true ∧
+    cat24_5 atTwentyOne = false ∧ permanentResident24 atTwentyOne = false ∧
+    cat24_5 parentAcquiresAt21 = false ∧ permanentResident24 parentAcquiresAt21 = false ∧
+    cat24_5 parentAcquiresAt21Now21 = false ∧ permanentResident24 parentAcquiresAt21Now21 = false ∧
+    cat24_5 noQualifiedParent = false ∧ permanentResident24 noQualifiedParent = false := by
   decide
 
 /-! ## Articles 44, 55, 61 and 71 · office qualifications -/

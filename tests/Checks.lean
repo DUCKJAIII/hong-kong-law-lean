@@ -16,13 +16,23 @@ example : Constitution.actingOffice .vacant false true false = some .finance := 
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
 example : Constitution.permanentResident24
-    ⟨false, true, false, false, false, false, false, true, 20, false⟩ = true := by decide
+    ⟨false, true, false, false, false, false, false, some 0, 20, false⟩ = true := by decide
 example : Constitution.permanentResident24
-    ⟨false, true, false, false, false, false, false, true, 21, false⟩ = false := by decide
+    ⟨false, true, false, false, false, false, false, some 0, 21, false⟩ = false := by decide
+example : Constitution.cat24_5
+    ⟨false, true, false, false, false, false, false, some 10, 9, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 10, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 20, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 21, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 21, 20, false⟩ = false := by decide
 example : Constitution.cat24_4
-    ⟨false, false, true, false, false, true, true, false, 35, false⟩ = false := by decide
+    ⟨false, false, true, false, false, true, true, none, 35, false⟩ = false := by decide
 example : Constitution.cat24_4
-    ⟨false, false, true, true, false, true, true, false, 35, false⟩ = true := by decide
+    ⟨false, false, true, true, false, true, true, none, 35, false⟩ = true := by decide
 example : Constitution.mustResign52
     ⟨false, some .returnedBillTwiceRefused, false, 90, 60, true, false⟩ = false := by decide
 example : Constitution.mustResign52
@@ -47,6 +57,8 @@ example : Annex.governmentPass ⟨40, 50, 20, 50⟩ = true := by decide
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
 #print axioms HKLaw.Constitution.category24_domain
 #print axioms HKLaw.Constitution.cat24_6_disjoint
+#print axioms HKLaw.Constitution.cat24_5_age_transition
+#print axioms HKLaw.Constitution.cat24_5_parent_after_birth
 #print axioms HKLaw.Constitution.cat24_4_requires_immediate_precedence
 #print axioms HKLaw.Constitution.resignation_branch_contrasts
 #print axioms HKLaw.Constitution.no_second_dissolution_at_52_2
