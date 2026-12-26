@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : LocalScopeQueue.queued.length = 41 := by decide
+example : (LocalScopeQueue.queued.filter (·.caution)).length = 2 := by decide
 end
+
+#print axioms HKLaw.LocalScopeQueue.queue_totals
+#print axioms HKLaw.LocalScopeQueue.queue_by_type_and_route
+#print axioms HKLaw.LocalScopeQueue.all_queued_routes_are_queueable
+#print axioms HKLaw.LocalScopeQueue.surface_scope_words_cannot_decide_meaning
