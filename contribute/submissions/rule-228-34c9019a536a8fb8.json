@@ -1,0 +1,106 @@
+{
+  "action": "Persistently make telephone calls for the purpose of causing annoyance, inconvenience, or needless anxiety to another person.",
+  "actor": "Any person",
+  "anchor": "s20_c",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "nuisancePurpose": "The calls are made for the purpose of causing annoyance, inconvenience, or needless anxiety to another person (from s. 20(b)).",
+    "persistentTelephoneCalls": "The person persistently makes telephone calls.",
+    "reasonableCause": "The person has reasonable cause to make the telephone calls."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. The phrase 'any such purpose as aforesaid' imports 'causing annoyance, inconvenience or needless anxiety to any other person' from s. 20(b), and the penalty ('a fine at level 1 and to imprisonment for 2 months') sits in parent s. 20. Whether calls are 'persistent' or have 'reasonable cause' is evaluative.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 20(c)",
+  "quote": {
+    "en": "(c) persistently makes telephone calls without reasonable cause and for any such purpose as aforesaid,",
+    "zh": "(c) 無合理因由及旨在達致任何上述目的而不斷打電話。"
+  },
+  "reason": "Section 20(c) prohibits persistently making telephone calls for the purpose of causing annoyance, inconvenience, or needless anxiety to any other person, unless made with reasonable cause.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "nuisancePurpose": true,
+        "persistentTelephoneCalls": true,
+        "reasonableCause": false,
+        "scope": true
+      },
+      "note": "Repeated telephone calls made to annoy a recipient without reasonable cause.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "nuisancePurpose": true,
+        "persistentTelephoneCalls": true,
+        "reasonableCause": true,
+        "scope": true
+      },
+      "note": "Repeated calls made with reasonable cause despite causing inconvenience.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "nuisancePurpose": true,
+        "persistentTelephoneCalls": false,
+        "scope": true
+      },
+      "note": "Near miss: single isolated call rather than persistently making calls.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "nuisancePurpose": false,
+        "persistentTelephoneCalls": true,
+        "scope": true
+      },
+      "note": "Boundary: persistent calls made without any purpose to cause annoyance, inconvenience, or needless anxiety.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "nuisancePurpose": true,
+        "persistentTelephoneCalls": true,
+        "scope": true
+      },
+      "note": "Whether the caller had reasonable cause has not been determined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "persistentTelephoneCalls": true,
+        "reasonableCause": false,
+        "scope": true
+      },
+      "note": "Purpose behind the persistent calls is not yet established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "nuisancePurpose": true,
+        "persistentTelephoneCalls": true,
+        "reasonableCause": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "reasonableCause",
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "persistentTelephoneCalls",
+    "nuisancePurpose"
+  ]
+}
