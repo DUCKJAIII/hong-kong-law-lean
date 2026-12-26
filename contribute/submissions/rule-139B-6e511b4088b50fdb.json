@@ -1,0 +1,109 @@
+{
+  "action": "Possess for sale any quail together with any other bird (other than a quail) at the same premises.",
+  "actor": "Any person",
+  "anchor": "s4A",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "forSale": "The birds are possessed for sale.",
+    "possessesOtherBird": "The person possesses at least one bird that is not a quail.",
+    "possessesQuail": "The person possesses at least one quail.",
+    "samePremises": "Both the quail and the other bird are at the same premises."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and birds within regulation 3(b) (excluding poultry). Whether adjacent stalls constitute the same premises and whether birds kept purely as pets are possessed for sale require separate assessment. Criminal liability arises under regulation 13(1).",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 4A",
+  "quote": {
+    "en": "No person shall possess for sale any quail, with any other bird (other than a quail), at the same premises.",
+    "zh": "任何人不得在同一處所管有鵪鶉及其他並非鵪鶉的禽鳥以供出售。"
+  },
+  "reason": "Regulation 4A prohibits possessing a quail for sale alongside any non-quail bird at the same premises to reduce avian disease transmission risks.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "forSale": true,
+        "possessesOtherBird": true,
+        "possessesQuail": true,
+        "samePremises": true,
+        "scope": true
+      },
+      "note": "Seller keeps both quails and songbirds for sale at the same stall.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "possessesOtherBird": false,
+        "scope": true
+      },
+      "note": "Near miss: only quails are possessed, with no non-quail birds.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "samePremises": false,
+        "scope": true
+      },
+      "note": "Boundary: quails and other birds are kept at separate premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "forSale": false,
+        "scope": true
+      },
+      "note": "Birds are not possessed for sale.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "possessesOtherBird": true,
+        "possessesQuail": true,
+        "samePremises": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the birds are possessed for sale is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forSale": true,
+        "possessesOtherBird": true,
+        "possessesQuail": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether both are at the same premises is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forSale": true,
+        "possessesOtherBird": true,
+        "possessesQuail": true,
+        "samePremises": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "possessesQuail",
+    "possessesOtherBird",
+    "forSale",
+    "samePremises"
+  ]
+}
