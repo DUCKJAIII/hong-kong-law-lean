@@ -1,0 +1,103 @@
+{
+  "action": "Keep at the licensed premises a greater number of female dogs for breeding purposes than the number specified for those premises in the licence.",
+  "actor": "Holder of a dog breeder licence",
+  "anchor": "s4AAB",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "exceedsSpecifiedNumber": "The number of such female dogs kept at the premises exceeds the number specified in the licence.",
+    "holdsDogBreederLicence": "The person holds a dog breeder licence in respect of the premises.",
+    "keepsFemaleDogsForBreeding": "The person keeps female dogs at the licensed premises for breeding purposes."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and a subsisting dog breeder licence. Comparing the actual headcount against the dynamic licence limit is modelled as an external fact because each licence specifies its own cap. Whether a female dog is kept for breeding purposes and regulation 13(1) penalty require separate evaluation.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 4AAB",
+  "quote": {
+    "en": "A person holding a dog breeder licence in respect of any premises must not at any time keep at the premises a greater number of female dogs for breeding purposes than the number specified for the premises in the licence.",
+    "zh": "如某人就某處所持有繁育狗隻牌照，則在任何時間，該人不得為繁育狗隻，而在該處所飼養數目多於該牌照就該處所指明者的雌性狗隻。"
+  },
+  "reason": "Regulation 4AAB prohibits a licensed dog breeder from keeping more female dogs for breeding purposes at the licensed premises than the licence specifies for those premises at any time.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "exceedsSpecifiedNumber": true,
+        "holdsDogBreederLicence": true,
+        "keepsFemaleDogsForBreeding": true,
+        "scope": true
+      },
+      "note": "Licensed breeder keeps 5 female dogs for breeding on premises capped at 4.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "exceedsSpecifiedNumber": false,
+        "scope": true
+      },
+      "note": "Boundary: count of female dogs for breeding equals or is below the licence cap.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "keepsFemaleDogsForBreeding": false,
+        "scope": true
+      },
+      "note": "Near miss: excess female dogs are not kept for breeding purposes.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "holdsDogBreederLicence": false,
+        "scope": true
+      },
+      "note": "Person does not hold a dog breeder licence for the premises (see regulation 4AA instead).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "holdsDogBreederLicence": true,
+        "keepsFemaleDogsForBreeding": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: licence cap or actual headcount has not been verified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "exceedsSpecifiedNumber": true,
+        "holdsDogBreederLicence": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the dogs are kept for breeding purposes is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "exceedsSpecifiedNumber": true,
+        "holdsDogBreederLicence": true,
+        "keepsFemaleDogsForBreeding": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "holdsDogBreederLicence",
+    "keepsFemaleDogsForBreeding",
+    "exceedsSpecifiedNumber"
+  ]
+}
