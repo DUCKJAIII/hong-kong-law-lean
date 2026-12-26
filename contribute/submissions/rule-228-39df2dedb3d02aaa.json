@@ -1,0 +1,108 @@
+{
+  "action": "Wilfully cause a goods package in covered craft, wharf, or warehouse transit to be broken or injured with intent to spill or drop its contents.",
+  "actor": "Any person",
+  "anchor": "s15",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "coveredLocationOrTransit": "The package is on a barge, lighter, or craft, at an adjacent quay, creek, wharf, or landing-place, or on the way to or from a warehouse.",
+    "intentToSpillOrDrop": "The person intends that the contents of the package, or any part of them, may be spilled or dropped from the package.",
+    "wilfullyInjuresPackage": "The person wilfully causes a cask, chest, bag, or other package containing goods to be broken, pierced, started, cut, torn, or otherwise injured."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. XML spelling caveat (REPORT.md s. 5): the English XML prints 'level l' (lowercase letter L) where the Chinese opening chapeau prints '第1級罰款或監禁3個月' (numeral 1); quotes are preserved verbatim pending verified-copy check. Note the Chinese penalty sits at the start of s. 15 rather than after para. (d). Other limbs (a)-(c) are separate.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 15(d)",
+  "quote": {
+    "en": "(d) wilfully causes to be broken, pierced, started, cut, torn or otherwise injured any cask, chest, bag or other package containing any goods, while on board of any barge, lighter or other craft, or at any quay, creek, wharf or landing-place adjacent to the same, or on the way to or from any warehouse, with intent that the contents of such package or any part thereof may be spilled or dropped from such package, shall be liable to a fine at level l or to imprisonment for 3 months.",
+    "zh": "(d) 故意導致載有任何貨物的桶、箱、袋或其他包裹在駁船、駁艇或其他船艇上，或在任何埠頭、小灣、貨運碼頭或與其毗連的登岸處，或在往返任何倉庫的途中被破壞、刺穿、倒出、割破、戳破或因其他方式受損，意圖令上述包裹所載的東西或其任何部分可予潑出或掉下。"
+  },
+  "reason": "Section 15(d) prohibits wilfully causing any cask, chest, bag, or other package containing goods at a covered vessel, landing place, or warehouse transit to be injured with intent that its contents be spilled or dropped.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "coveredLocationOrTransit": true,
+        "intentToSpillOrDrop": true,
+        "scope": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Wilfully piercing a cargo sack on a lighter with intent that its contents spill out.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "coveredLocationOrTransit": true,
+        "intentToSpillOrDrop": false,
+        "scope": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Near miss: package deliberately cut open on a wharf without intent to spill or drop contents.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "coveredLocationOrTransit": false,
+        "intentToSpillOrDrop": true,
+        "scope": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Boundary: package damaged inside a retail shop not connected to covered craft, wharf, or warehouse transit.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "coveredLocationOrTransit": true,
+        "scope": true,
+        "wilfullyInjuresPackage": false
+      },
+      "note": "Package broke accidentally without being wilfully caused to be injured.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "coveredLocationOrTransit": true,
+        "scope": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Intent to cause contents to spill or drop has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "intentToSpillOrDrop": true,
+        "scope": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Whether the package was at a covered location or warehouse transit is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "coveredLocationOrTransit": true,
+        "intentToSpillOrDrop": true,
+        "wilfullyInjuresPackage": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "wilfullyInjuresPackage",
+    "coveredLocationOrTransit",
+    "intentToSpillOrDrop"
+  ]
+}
