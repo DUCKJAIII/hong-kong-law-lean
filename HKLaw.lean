@@ -20,13 +20,14 @@ import HKLaw.Corrections
 import HKLaw.Current
 import HKLaw.DatePairs
 import HKLaw.DefinitionChecks
-import HKLaw.DefinitionScopeData
 import HKLaw.Definitions
+import HKLaw.DefinitionScopeData
 import HKLaw.Dormancy
 import HKLaw.EditionData
 import HKLaw.Employment
 import HKLaw.ExchangeData
 import HKLaw.FineData
+import HKLaw.FundamentalRightsGates
 import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
@@ -34,8 +35,8 @@ import HKLaw.Legislation
 import HKLaw.Links
 import HKLaw.NormData
 import HKLaw.Paired
-import HKLaw.PublicOffice
 import HKLaw.Provisions
+import HKLaw.PublicOffice
 import HKLaw.Qualifications
 import HKLaw.Records
 import HKLaw.Registry

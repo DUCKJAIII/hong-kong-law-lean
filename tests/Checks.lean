@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : FundamentalRightsGates.restrictionPermitted39 ⟨true, false, true, true⟩ = false := by decide
+example : FundamentalRightsGates.mayVoteAndStand26 ⟨false, true⟩ = false := by decide
 end
+
+#print axioms HKLaw.FundamentalRightsGates.vote26_requires_permanent_resident
+#print axioms HKLaw.FundamentalRightsGates.art35_access_and_counsel_conjunction
+#print axioms HKLaw.FundamentalRightsGates.restriction39_requires_law_and_covenants
+#print axioms HKLaw.FundamentalRightsGates.art39_law_alone_insufficient
