@@ -1,0 +1,112 @@
+{
+  "action": "Sell a dog to a person who is under the age of 16 years.",
+  "actor": "Any person",
+  "anchor": "s4B_1",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "sellsDog": "The person sells a dog to a buyer."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. The statutory defence of reasonable belief as to age under regulation 4B(3)–(4) and the level 5 fine under regulation 4B(2) are separate provisions and not modelled inside this prohibition.",
+  "mode": "prohibition",
+  "numbers": {
+    "buyerAge": "Age of the buyer in completed years at the time of sale."
+  },
+  "pinpoint": "reg. 4B(1)",
+  "quote": {
+    "en": "No person may sell a dog to any person under the age of 16 years.",
+    "zh": "任何人不得出售狗隻予未滿16歲人士。"
+  },
+  "reason": "Regulation 4B(1) imposes a general prohibition on selling a dog to any buyer who has not yet attained the age of 16 years.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "scope": true,
+        "sellsDog": true
+      },
+      "note": "Near miss boundary: dog sold to a buyer aged 15 years.",
+      "numbers": {
+        "buyerAge": 15
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "sellsDog": true
+      },
+      "note": "Boundary: dog sold to a buyer who has turned 16 years old.",
+      "numbers": {
+        "buyerAge": 16
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "sellsDog": false
+      },
+      "note": "No dog sale occurs (e.g. a different animal or a gift).",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "scope": true,
+        "sellsDog": true
+      },
+      "note": "Dog sold to a 12-year-old buyer.",
+      "numbers": {
+        "buyerAge": 12
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true,
+        "sellsDog": true
+      },
+      "note": "Missing decisive input: buyer's age has not been verified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the transaction is a sale of a dog is unchecked.",
+      "numbers": {
+        "buyerAge": 14
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "sellsDog": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "buyerAge": 15
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "sellsDog",
+    [
+      "not",
+      [
+        "atLeast",
+        "buyerAge",
+        16
+      ]
+    ]
+  ]
+}
