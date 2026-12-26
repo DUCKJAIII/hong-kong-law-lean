@@ -1,0 +1,127 @@
+{
+  "action": "Smoke on board any vessel in a naval dock or naval dockyard or alongside any naval premises.",
+  "actor": "Any person on board a covered vessel",
+  "anchor": "s29_2",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "commanderExemption": "The senior naval commander of the Hong Kong Garrison has granted an exemption from s. 29(2).",
+    "plaNavalMember": "The person is a member of the naval forces of the Chinese People's Liberation Army.",
+    "smokesOnVessel": "The person smokes on board a vessel.",
+    "vesselInCoveredNavalLocation": "The vessel is in a naval dock or naval dockyard, or alongside naval premises."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Penalty under s. 29(3) is a fine at level 1. Note the wording contrast: para. (a) exempts PLA naval forces members from 'this section' (s. 29 as a whole), while para. (b) empowers exemptions from 'this subsection' (s. 29(2) only). Land-based smoking prohibitions are in s. 29(1).",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 29(2)",
+  "quote": {
+    "en": "(2) No person shall smoke on board any vessel whatsoever which is in any naval dock or naval dockyard or alongside any naval premises: Provided that— (a) this section shall not apply to any person who is a member of the naval forces of the Chinese People’s Liberation Army; and (b) it shall be lawful for the senior naval commander of the Hong Kong Garrison to grant such exemptions from the provisions of this subsection as he may think fit.",
+    "zh": "(2) 任何人均不得在停泊於海軍船塢或海軍船廠內，或停泊於任何海軍軍部處所旁邊的船隻上吸煙： 但 —— (a) 本條不適用於中國人民解放軍海軍人員；及 (b) 香港駐軍高級海軍指揮官可在其認為適當的情況下，豁免任何人遵守本款的條文。"
+  },
+  "reason": "Section 29(2) prohibits smoking on board any vessel in a naval dock or dockyard or alongside naval premises, subject to exemptions for members of the PLA naval forces and exemptions granted by the senior naval commander of the Hong Kong Garrison.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "commanderExemption": false,
+        "plaNavalMember": false,
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Civilian smoking on a vessel moored alongside naval premises without any exemption.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "plaNavalMember": true,
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Proviso (a): member of the naval forces of the Chinese People's Liberation Army.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "commanderExemption": true,
+        "plaNavalMember": false,
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Proviso (b): person exempted by the senior naval commander of the Hong Kong Garrison.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": false
+      },
+      "note": "Boundary: smoking on a vessel moored away from any naval dock, dockyard, or naval premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "smokesOnVessel": false,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Near miss: person present on a vessel in a naval dock without smoking.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "plaNavalMember": false,
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Non-member smoking in a naval dock; garrison commander exemption status is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "commanderExemption": false,
+        "scope": true,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "No commander exemption; whether the person is a PLA naval member is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "commanderExemption": false,
+        "plaNavalMember": false,
+        "smokesOnVessel": true,
+        "vesselInCoveredNavalLocation": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "any",
+    "plaNavalMember",
+    "commanderExemption"
+  ],
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "smokesOnVessel",
+    "vesselInCoveredNavalLocation"
+  ]
+}
