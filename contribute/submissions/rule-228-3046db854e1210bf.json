@@ -1,0 +1,90 @@
+{
+  "action": "Wander abroad or place oneself in a public place, street, or waterway to beg or gather alms, or cause, procure, or encourage any child to do so.",
+  "actor": "Any person",
+  "anchor": "s26A",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "involvesChildBegging": "The person causes, procures, or encourages a child or children to beg or gather alms in such a way.",
+    "wandersOrPlacesToBeg": "The person wanders abroad, or places themselves in a public place, street, or waterway, to beg or gather alms."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Penalty sentencing tiers depend on prior convictions under (a) (first/second offence: level 1 fine and 1 month) and (b) (third or subsequent offence: level 1 fine and 12 months), which are separate from liability under the main prohibition. Does not model statutory charitable fundraising permissions.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 26A",
+  "quote": {
+    "en": "Any person who wanders abroad, or places himself or herself in any public place, street or waterway to beg or gather alms, or causes or procures or encourages any child or children so to do, commits an offence and is liable on conviction— (a) for a first or second offence, to a fine at level 1 and to imprisonment for 1 month; and (b) for a third or subsequent offence, to a fine at level 1 and to imprisonment for 12 months.",
+    "zh": "任何人到處流浪，或在任何公眾地方、街道或水道乞取或收取施捨，或導致、促致或鼓勵任何兒童作上述事情，均屬犯罪，定罪後 —— (a) 如屬第一或第二次定罪，可處第1級罰款及監禁1個月；及 (b) 如屬第三次或其後定罪，可處第1級罰款及監禁12個月。"
+  },
+  "reason": "Section 26A prohibits wandering abroad or positioning oneself in a public place, street, or waterway to beg or gather alms, and also prohibits causing, procuring, or encouraging a child to do so.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "involvesChildBegging": false,
+        "scope": true,
+        "wandersOrPlacesToBeg": true
+      },
+      "note": "Person placing themselves on a public street to beg for alms.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "involvesChildBegging": true,
+        "scope": true,
+        "wandersOrPlacesToBeg": false
+      },
+      "note": "Person not begging personally but encouraging a child to beg in a public place.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "involvesChildBegging": false,
+        "scope": true,
+        "wandersOrPlacesToBeg": false
+      },
+      "note": "Near miss: person present in a public street without begging or encouraging a child to beg.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true,
+        "wandersOrPlacesToBeg": false
+      },
+      "note": "Adult not begging personally; whether they procured a child to beg is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "involvesChildBegging": false,
+        "scope": true
+      },
+      "note": "No child involved; whether the person placed themselves in a waterway to beg is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "involvesChildBegging": false,
+        "wandersOrPlacesToBeg": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "any",
+    "wandersOrPlacesToBeg",
+    "involvesChildBegging"
+  ]
+}
