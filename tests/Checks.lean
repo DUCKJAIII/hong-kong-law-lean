@@ -247,3 +247,24 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
 end
+
+#print axioms HKLaw.EditionMetadataAnomalies.metadata_totals
+#print axioms HKLaw.EditionMetadataAnomalies.cap61I_carries_61H_internally
+#print axioms HKLaw.EditionMetadataAnomalies.cap112CX_carries_112DA
+#print axioms HKLaw.EditionMetadataAnomalies.cap372C_zh_dual_contrast
+#print axioms HKLaw.EditionMetadataAnomalies.docNumber_observed_ne_comparison
+#print axioms HKLaw.EditionMetadataAnomalies.embedded_doc_number_cannot_identify_chapter
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_unconfirmed
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_unreviewed_contrast
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_iff
+
+section
+open EditionMetadataAnomalies
+
+example : editionJoinGate "61I" "en" false = none := by decide +kernel
+example : editionJoinGate "61I" "en" true = none := by decide +kernel
+example : editionJoinGate "61I" "en" true true = some "61I" := by decide +kernel
+example : editionJoinGate "372C" "zh-Hant" true = none := by decide +kernel
+example : editionJoinGate "1" "en" false = none := by decide +kernel
+example : editionJoinGate "1" "en" true = some "1" := by decide +kernel
+end
