@@ -217,6 +217,26 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.TemporalPeriods.calendarEndValid
 #print axioms HKLaw.TemporalPeriods.countedBounds
 #print axioms HKLaw.TemporalPeriods.withheld
+#print axioms HKLaw.TemporalPeriodGaps.temporal_partition_totals
+#print axioms HKLaw.TemporalPeriodGaps.unresolved_day_profile_blocks_deadline
+#print axioms HKLaw.TemporalPeriodGaps.held_route_blocks_limits
+#print axioms HKLaw.TemporalPeriodGaps.cap20_s8_is_held
+
+section
+open TemporalPeriodGaps
+
+example : profileCounts.total = 2785 ∧ routeCounts.total = 2785 ∧
+    englishUnitCounts.total = 2785 := by decide
+
+example : heldLocations.length = 13 ∧ profileCounts.unresolved = 75 ∧
+    unconditionalDeadlines = 0 := by decide
+
+example : evaluateDayPeriodDeadline .business none = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .working none = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .business (some .unresolved) = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .working (some .weather) = .eligible .weather ∧
+    evaluateDayPeriodDeadline .day none = .notBusinessOrWorkingDay := by decide
+end
 
 section
 open TemporalPeriods TemporalPeriods.Snapshot

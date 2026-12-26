@@ -48,6 +48,7 @@ import HKLaw.Societies
 import HKLaw.SourceText
 import HKLaw.Stale
 import HKLaw.SubsectionChecks
+import HKLaw.TemporalPeriodGaps
 import HKLaw.TemporalPeriodsData
 import HKLaw.Training
 import HKLaw.Transitions
