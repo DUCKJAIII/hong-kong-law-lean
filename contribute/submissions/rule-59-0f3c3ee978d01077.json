@@ -1,0 +1,102 @@
+{
+  "action": "Expire on the expiration of 3 years after the day on which the certificate was issued.",
+  "actor": "Certificate issued under section 6BA(2) for attendance at a safety training course",
+  "anchor": "s6BA_6",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "certificateIssued": "A certificate within the meaning of section 6BA(1) and (2) was issued for attendance at a recognized safety training course.",
+    "expiryDaySpecified": "An expiry day (between 1 and 3 years after issue) is specified in the certificate."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and a valid certificate under subsection (2) (whether recognized by Gazette notice or by written notice published in such other manner as the Commissioner thinks fit). Does not compute calendar dates under Cap. 1 s. 71 or verify whether a specified day falls within the 1-to-3-year range under paragraph (a).",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(6)(b)",
+  "quote": {
+    "en": "if no such day is specified, on the expiration of 3 years after the day on which the certificate was issued.",
+    "zh": "如沒有指明屆滿日期，則其有效期在其發出當日後3年屆滿之時屆滿。"
+  },
+  "reason": "Paragraph (b) sets a default 3-year expiry period only where a valid certificate specifies no expiry day; leaving expiryDaySpecified omitted keeps an unchecked certificate unknown rather than defaulting to 3 years.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "expiry",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "certificateIssued": true,
+        "expiryDaySpecified": false,
+        "scope": true
+      },
+      "note": "Certificate issued with confirmed absence of specified expiry day defaults to 3 years.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "certificateIssued": true,
+        "scope": true
+      },
+      "note": "Reviewer has not checked whether an expiry day is specified; must stay unknown rather than defaulting.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "certificateIssued": true,
+        "expiryDaySpecified": true,
+        "scope": true
+      },
+      "note": "Boundary: expiry day is specified, so paragraph (a) governs instead of paragraph (b).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "certificateIssued": false,
+        "scope": true
+      },
+      "note": "Near miss: no certificate was issued under subsection (2).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "expiryDaySpecified": false,
+        "scope": true
+      },
+      "note": "Whether a certificate was issued is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "certificateIssued": true,
+        "expiryDaySpecified": false,
+        "scope": false
+      },
+      "note": "Outside the operative version or scenario scope.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "certificateIssued": true,
+        "expiryDaySpecified": false
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "certificateIssued",
+    [
+      "not",
+      "expiryDaySpecified"
+    ]
+  ]
+}
