@@ -21,6 +21,8 @@ example : MissingReview.screenCap541B_2A_4 true true true (some 20260504) = .pos
 example : MissingReview.screenCap541B_2A_4 true false true (some 20260504) = .outsideTable1OrDifferentDates := by decide
 example : MissingReview.selectSbmFormula false .group2aCryptoAsset .deltaBucketCapital_281I_2_e = none := by decide
 example : MissingReview.selectSbmFormula true .group2aCryptoAsset .deltaBucketCapital_281I_2_e = some .formula32 := by decide
+example : MissingReview.bilingualSplitItems.length = 3 := by decide +kernel
+example : MissingReview.corruptedS2_3Items.length = 4 := by decide +kernel
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -118,6 +120,7 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.MissingReview.cap112_schedule16E_paths
 #print axioms HKLaw.MissingReview.schedule_scope_required_for_cap112_80_2Z
 #print axioms HKLaw.MissingReview.printedPath_xml_anomalies
+#print axioms HKLaw.MissingReview.no_single_xml_key_for_cap514_s113
 #print axioms HKLaw.MissingReview.no_single_xml_key_for_cap514_s113
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey

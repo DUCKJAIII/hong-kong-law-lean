@@ -3,7 +3,7 @@ import HKLaw.EditionData
 import HKLaw.Provisions
 
 /-!
-# Four hundred `.noExactKey` same-file reference groups (`results/missing-review.tsv`)
+# Four hundred `.noExactKey` same-file reference groups (`results/missing-review.tsv`) · 四百組查無對應條文的同檔提述與結構分類
 
 Verifies the 1-to-1 order-preserving bijection between all `400` reviewed rows
 (`415` matched bilingual occurrences across `86` chapters) of
@@ -24,6 +24,15 @@ structural categories:
   XML key splits in `Cap. 514 s. 113(1A)(b)(i)–(iii)` (`s113_1A_b_1..3` vs.
   `s113_1_b_i..iii`) and the `4` `Cap. 159 s. 7AC(1)` citations colliding on
   duplicated `temporalId = "s2_3"`.
+
+找不到完全相符的目標或層級時，核查結果仍須區分不同 XML 識別碼、排版結構、附表範圍及舊條文沿革。
+Official bilingual texts (HKeL / 電子版香港法例, no verbatim quotations reproduced
+here because these chapters are outside `contribute/sample/`):
+* Cap. 112: https://www.elegislation.gov.hk/hk/cap112!en · https://www.elegislation.gov.hk/hk/cap112!zh-Hant-HK
+* Cap. 155L: https://www.elegislation.gov.hk/hk/cap155L!en · https://www.elegislation.gov.hk/hk/cap155L!zh-Hant-HK
+* Cap. 159: https://www.elegislation.gov.hk/hk/cap159!en · https://www.elegislation.gov.hk/hk/cap159!zh-Hant-HK
+* Cap. 514: https://www.elegislation.gov.hk/hk/cap514!en · https://www.elegislation.gov.hk/hk/cap514!zh-Hant-HK
+* Cap. 541B: https://www.elegislation.gov.hk/hk/cap541B!en · https://www.elegislation.gov.hk/hk/cap541B!zh-Hant-HK
 -/
 
 namespace HKLaw.MissingReview
@@ -480,7 +489,7 @@ def noExactKeyBlocks : List Addresses.Block :=
 def blockProjection (bs : List Addresses.Block) : List (State × State × List Hit) :=
   bs.map fun b => (b.en, b.tc, b.rows)
 
-/-! ## 1. Five-batch `.noExactKey` bijection and route distribution -/
+/-! ## 1. Five-batch `.noExactKey` bijection and route distribution · 五批查無對應條文配對及核查分類 -/
 
 theorem noExactKey_block_partition :
     blockProjection
@@ -522,7 +531,7 @@ private def replayDoc (docOpt : Option Document) (marks : List Mark) :
     Option (String × Scope) :=
   docOpt.map fun doc => (doc.digest.sha256, marks.foldl descend (start doc.edition))
 
-/-! ## 2. `layout` route screens · Cap. 541B s. 2A(4) and Cap. 155L s. 382(1)–(7) -/
+/-! ## 2. `layout` route screens · Cap. 541B s. 2A(4) and Cap. 155L s. 382(1)–(7) · 排版層級異常篩查（第 541B 章及第 155L 章） -/
 
 def layoutItems : List Item :=
   reviewed.filter (·.route == .layout)
@@ -569,7 +578,9 @@ theorem layout_edition_paths :
 Table 1 electoral-registration deadlines (including the 8 sibling-flattened
 `s. 26(4A)` rows): postponement applies only when the provision pair appears
 opposite in Column 1 and Column 2 of Table 1, both prescribe the same date, and
-that date falls on an inclement weather warning day. -/
+that date falls on an inclement weather warning day. `nextNonWarningWorkingDay`,
+when present, is assumed to be a caller-supplied valid working day outside any
+inclement weather warning day. -/
 inductive WeatherRollover541B where
   | outsideTable1OrDifferentDates
   | keepPrescribedDate
@@ -643,7 +654,7 @@ theorem crypto2a_trading_book_substitutes_and_banking_book_excluded
   refine ⟨rfl, ?_⟩
   cases t <;> decide
 
-/-! ## 3. `schedule` route screen · Cap. 112 s. 80(2Z) → Schedule 16E vs. main-body collision -/
+/-! ## 3. `schedule` route screen · Cap. 112 s. 80(2Z) → Schedule 16E vs. main-body collision · 附表範圍與正文碰撞篩查（第 112 章附表 16E） -/
 
 def scheduleItems : List Item :=
   reviewed.filter (·.route == .schedule)
@@ -719,7 +730,7 @@ theorem schedule_scope_required_for_cap112_80_2Z :
     Cap112Namespace.schedule16EFamilyVehicles ≠ .ordinanceBodyAllowances)
     (hSch.symm.trans hBody)
 
-/-! ## 4. `printedPath` XML-defect anomalies · Cap. 514 bilingual split and Cap. 159 `s2_3` collision -/
+/-! ## 4. `printedPath` XML-defect anomalies · Cap. 514 bilingual split and Cap. 159 `s2_3` collision · 印刷層級雙語識別碼異常（第 514 章及第 159 章） -/
 
 def bilingualSplitItems : List Item :=
   reviewed.filter fun i => i.route == .printedPath && i.printedEn != i.printedTc
