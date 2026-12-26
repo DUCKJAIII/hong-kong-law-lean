@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : RenumberingControls.controlsOutsideMoves.length = 5 := by decide
+example : (RenumberingControls.hostNotesByChapter.map Prod.snd).sum = 34 := by decide
 end
+
+#print axioms HKLaw.RenumberingControls.controls_outside_moves
+#print axioms HKLaw.RenumberingControls.host_notes_match_move_pairs
+#print axioms HKLaw.RenumberingControls.reused_additions_match_operational_former
+#print axioms HKLaw.RenumberingControls.amendment_counts_match_moves
