@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : ExternalAffairs.passportEligible154 ⟨true, true, true, false⟩ = false := by decide
+example : ExternalAffairs.orgParticipation152 ⟨.stateOnly, true, false, false⟩ = .outsideRoute := by decide
 end
+
+#print axioms HKLaw.ExternalAffairs.org152_state_only_requires_cpg_delegation
+#print axioms HKLaw.ExternalAffairs.agreement153_views_required_for_extension
+#print axioms HKLaw.ExternalAffairs.passport154_requires_all_three
+#print axioms HKLaw.ExternalAffairs.consular157_distinguishes_diplomatic_ties
