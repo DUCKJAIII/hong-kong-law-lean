@@ -1,0 +1,117 @@
+{
+  "action": "Resist or obstruct a public officer or other person lawfully performing a public duty, or a person lawfully assisting them.",
+  "actor": "Any person",
+  "anchor": "s23",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "resistsOrObstructs": "The person resists or obstructs the target.",
+    "targetLawfulAssistant": "The target is a person lawfully assisting such an officer or authorized person in performing that public duty.",
+    "targetOtherAuthorizedPerson": "The target is another person lawfully engaged, authorized, or employed in performing a public duty.",
+    "targetPublicOfficerOnDuty": "The target is a public officer lawfully engaged, authorized, or employed in performing a public duty."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Lawfulness of the underlying public duty or assistance must be established separately; resistance to an unlawful exercise of power falls outside the section. Does not model mens rea or whether passive non-cooperation amounts to 'obstruction' under case law.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 23",
+  "quote": {
+    "en": "Any person who resists or obstructs a public officer or other person lawfully engaged, authorized or employed in the performance of any public duty or any person lawfully assisting such public officer or person therein shall be liable to a fine at level 1 and to imprisonment for 6 months.",
+    "zh": "任何人抗拒或阻礙依法執行公務，或獲合法授權或合法受僱執行公務的公職人員或其他人執行任何公務，或抗拒或阻礙他人合法地協助上述公職人員或其他人執行任何公務，均可處第1級罰款及監禁6個月。"
+  },
+  "reason": "Section 23 prohibits resisting or obstructing a public officer or other person lawfully engaged, authorized, or employed in performing a public duty, or anyone lawfully assisting them in that duty.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "resistsOrObstructs": true,
+        "scope": true,
+        "targetLawfulAssistant": false,
+        "targetOtherAuthorizedPerson": false,
+        "targetPublicOfficerOnDuty": true
+      },
+      "note": "Obstructing a public officer who is lawfully performing a public duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "resistsOrObstructs": true,
+        "scope": true,
+        "targetLawfulAssistant": true,
+        "targetOtherAuthorizedPerson": false,
+        "targetPublicOfficerOnDuty": false
+      },
+      "note": "Resisting a civilian who is lawfully assisting a public officer in a public duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "resistsOrObstructs": true,
+        "scope": true,
+        "targetLawfulAssistant": false,
+        "targetOtherAuthorizedPerson": false,
+        "targetPublicOfficerOnDuty": false
+      },
+      "note": "Boundary: officer or assistant was not lawfully engaged in performing a public duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "resistsOrObstructs": false,
+        "scope": true,
+        "targetPublicOfficerOnDuty": true
+      },
+      "note": "Near miss: no act of resistance or obstruction toward the officer.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "resistsOrObstructs": true,
+        "scope": true,
+        "targetOtherAuthorizedPerson": false,
+        "targetPublicOfficerOnDuty": false
+      },
+      "note": "Target is neither officer nor authorized person; lawful assistant status is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true,
+        "targetPublicOfficerOnDuty": true
+      },
+      "note": "Officer was lawfully on duty, but whether the conduct resisted or obstructed is undetermined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "resistsOrObstructs": true,
+        "targetLawfulAssistant": false,
+        "targetOtherAuthorizedPerson": false,
+        "targetPublicOfficerOnDuty": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "resistsOrObstructs",
+    [
+      "any",
+      "targetPublicOfficerOnDuty",
+      "targetOtherAuthorizedPerson",
+      "targetLawfulAssistant"
+    ]
+  ]
+}

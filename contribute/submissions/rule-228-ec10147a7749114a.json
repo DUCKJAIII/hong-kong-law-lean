@@ -1,0 +1,109 @@
+{
+  "action": "Falsely pretend to be a public officer or able to procure a public officer to act or refrain in connection with official duty.",
+  "actor": "Any person",
+  "anchor": "s22_1",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "byActOrOmission": "The representation occurs by an act or omission.",
+    "pretendsCanProcureOfficer": "The person falsely pretends to be able to procure a public officer to do or refrain from doing an act in connection with official duty.",
+    "pretendsPublicOfficer": "The person falsely pretends to be a public officer."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. XML spelling caveat (REPORT.md s. 5): the English XML prints 'level l' (lowercase letter L) where the Chinese text prints '第1級罰款' (numeral 1); the statutory quote is preserved verbatim pending verified-copy check. Intent to procure a valuable thing is expressly immaterial. Subsection (2) on evidence is separate.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 22(1)",
+  "quote": {
+    "en": "(1) Any person who, by any act or omission and whether or not with intent to procure any valuable thing, falsely pretends that he is a public officer or is able to procure any public officer to do or refrain from doing any act or thing in connection with the duty of such public officer shall be liable to a fine at level l or to imprisonment for 6 months.",
+    "zh": "(1) 任何人藉任何作為或不作為假冒公職人員，或假裝能促致公職人員作出或不作出與其職責有關的任何作為或事情，不論是否意圖取得任何有價值的東西，均可處第1級罰款或監禁6個月。"
+  },
+  "reason": "Section 22(1) prohibits falsely pretending, by any act or omission and regardless of intent to procure anything of value, to be a public officer or to be able to procure a public officer to act or refrain in connection with that officer's duty.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "byActOrOmission": true,
+        "pretendsCanProcureOfficer": false,
+        "pretendsPublicOfficer": true,
+        "scope": true
+      },
+      "note": "Falsely pretending by conduct to be a public officer, even without intent to obtain anything valuable.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "byActOrOmission": true,
+        "pretendsCanProcureOfficer": true,
+        "pretendsPublicOfficer": false,
+        "scope": true
+      },
+      "note": "Falsely claiming ability to procure a public officer to refrain from enforcing a duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "byActOrOmission": true,
+        "pretendsCanProcureOfficer": false,
+        "pretendsPublicOfficer": false,
+        "scope": true
+      },
+      "note": "Boundary: person genuinely is a public officer and makes no false pretence of influence.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "byActOrOmission": false,
+        "scope": true
+      },
+      "note": "Near miss: no act or omission conveying a pretence occurred.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "byActOrOmission": true,
+        "pretendsPublicOfficer": false,
+        "scope": true
+      },
+      "note": "Not claiming to be an officer, but whether the person pretended to procure one is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "pretendsPublicOfficer": true,
+        "scope": true
+      },
+      "note": "Whether the pretence occurred by an act or omission is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "byActOrOmission": true,
+        "pretendsCanProcureOfficer": false,
+        "pretendsPublicOfficer": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "byActOrOmission",
+    [
+      "any",
+      "pretendsPublicOfficer",
+      "pretendsCanProcureOfficer"
+    ]
+  ]
+}

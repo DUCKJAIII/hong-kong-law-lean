@@ -1,0 +1,103 @@
+{
+  "action": "Provide such information, instruction, training and supervision as is necessary to ensure, so far as is reasonably practicable, the health and safety at work of all persons employed at the industrial undertaking.",
+  "actor": "Proprietor of an industrial undertaking",
+  "anchor": "s6A_2_c",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "employsPersons": "The proprietor employs persons at that industrial undertaking.",
+    "guidanceNecessary": "Information, instruction, training or supervision is necessary to ensure employed persons' health and safety at work so far as is reasonably practicable.",
+    "industrialUndertaking": "The undertaking is an industrial undertaking within the meaning of Cap. 59.",
+    "isProprietor": "The person is a proprietor of the undertaking within the meaning of section 2 of Cap. 59."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text and section 6A(2)'s non-exhaustive lead-in tying paragraph (c) to subsection (1). Does not decide what form or frequency of training is necessary in a given trade, nor whether mandatory safety training certificate duties under section 6BA also apply.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6A(2)(c)",
+  "quote": {
+    "en": "(c) the provision of such information, instruction, training and supervision as is necessary to ensure, so far as is reasonably practicable, the health and safety at work of all persons employed by the proprietor at the industrial undertaking;",
+    "zh": "(c) 提供所需的資料、指導、訓練及監督，以在合理切實可行範圍內盡量確保其在工業經營中僱用的所有的人健康及工作安全；"
+  },
+  "reason": "Section 6A(2)(c) elaborates the proprietor's general duty under subsection (1) to cover necessary information, instruction, training and supervision. Necessity and reasonable practicability remain fact-sensitive conditions of the duty.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "employsPersons": true,
+        "guidanceNecessary": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Necessary information, instruction, training or supervision engages s. 6A(2)(c).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employsPersons": true,
+        "guidanceNecessary": false,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Boundary: no information, instruction, training or supervision is necessary.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "industrialUndertaking": false,
+        "scope": true
+      },
+      "note": "Near miss: undertaking is not an industrial undertaking under Cap. 59.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether guidance or training is necessary is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "guidanceNecessary": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the undertaking is an industrial undertaking is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "guidanceNecessary": true,
+        "industrialUndertaking": true,
+        "isProprietor": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "isProprietor",
+    "industrialUndertaking",
+    "employsPersons",
+    "guidanceNecessary"
+  ]
+}

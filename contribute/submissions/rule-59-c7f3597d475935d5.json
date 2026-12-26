@@ -1,0 +1,121 @@
+{
+  "action": "Be guilty of an offence and liable on conviction to a fine of $150,000 and to imprisonment for 6 months.",
+  "actor": "Person employed at an industrial undertaking",
+  "anchor": "s6B_3",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "employedAtUndertaking": "The person is employed at an industrial undertaking within the meaning of Cap. 59.",
+    "likelyToEndanger": "The act is likely to endanger the person or others.",
+    "reasonableExcuse": "The person has a reasonable excuse for doing the act.",
+    "whileAtWork": "The person is at work, meaning in the course of employment under section 6C.",
+    "wilfulAct": "The person wilfully does the act."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text, where the stated maximum fine remains $150,000 alongside 6 months' imprisonment (amended by 81 of 1993 s. 4 and E.R. 2 of 2019). 'While at work' depends on section 6C. Whether an act is 'wilful', 'likely to endanger', or backed by 'reasonable excuse' involves fact-finding and evaluative judgement. Unlike subsection (2), subsection (3) does not depend on breaching subsection (1).",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6B(3)",
+  "quote": {
+    "en": "(3) A person employed at an industrial undertaking who wilfully and without reasonable excuse does anything while at work likely to endanger the person or others commits an offence and is liable on conviction to a fine of $150,000 and to imprisonment for 6 months.",
+    "zh": "(3) 在工業經營中受僱的人無合理辯解而故意於工作時作出任何相當可能危及其本人或他人的事情，即屬犯罪，一經定罪，可處罰款$150,000及監禁6個月。"
+  },
+  "reason": "Section 6B(3) creates a distinct, more serious offence carrying both a fine and imprisonment where an employed person wilfully and without reasonable excuse does anything at work likely to endanger themselves or others.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "employedAtUndertaking": true,
+        "likelyToEndanger": true,
+        "reasonableExcuse": false,
+        "scope": true,
+        "whileAtWork": true,
+        "wilfulAct": true
+      },
+      "note": "Wilful dangerous act at work without reasonable excuse engages subsection (3).",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "employedAtUndertaking": true,
+        "likelyToEndanger": true,
+        "reasonableExcuse": true,
+        "scope": true,
+        "whileAtWork": true,
+        "wilfulAct": true
+      },
+      "note": "Reasonable excuse excludes liability under subsection (3).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "likelyToEndanger": false,
+        "scope": true,
+        "whileAtWork": true,
+        "wilfulAct": true
+      },
+      "note": "Boundary: act is not likely to endanger the person or others.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "whileAtWork": true,
+        "wilfulAct": false
+      },
+      "note": "Near miss: act was not done wilfully.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "whileAtWork": false
+      },
+      "note": "Near miss: person was not at work under section 6C.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "likelyToEndanger": true,
+        "scope": true,
+        "whileAtWork": true,
+        "wilfulAct": true
+      },
+      "note": "Missing decisive observation: whether a reasonable excuse exists is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "likelyToEndanger": true,
+        "reasonableExcuse": false,
+        "whileAtWork": true,
+        "wilfulAct": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "reasonableExcuse",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "employedAtUndertaking",
+    "whileAtWork",
+    "wilfulAct",
+    "likelyToEndanger"
+  ]
+}

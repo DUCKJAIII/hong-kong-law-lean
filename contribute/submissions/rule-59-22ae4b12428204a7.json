@@ -1,0 +1,104 @@
+{
+  "action": "Satisfy the statutory precondition for an offence under subsection (15), punishable by a fine at level 3.",
+  "actor": "Relevant person who contravenes subsection (7)(d)",
+  "anchor": "s6BA_15",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "contravenedSub7d": "The person contravened the later-production duty under subsection (7)(d).",
+    "reasonableExcuse": "The person had a reasonable excuse for contravening subsection (7)(d).",
+    "relevantPerson": "The person is a relevant person as defined in subsection (1)."
+  },
+  "limit": "Models a statutory precondition only under the 28 April 2023 Cap. 59 text. Does not decide whether a subsection (7)(d) duty arose (check subsection (7)(d) and Cap. 59AH appointed day 1 May 2001 separately), what constitutes a reasonable excuse on the facts, burden or standard of proof, conviction, or sentencing.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(15)",
+  "quote": {
+    "en": "A relevant person who, without reasonable excuse, contravenes subsection (7)(d) commits an offence and is liable to a fine at level 3.",
+    "zh": "任何有關人士無合理辯解而違反第(7)(d)款，即屬犯罪，可處第3級罰款。"
+  },
+  "reason": "Subsection (15) sets out an offence precondition triggered when a relevant person contravenes subsection (7)(d), excluded where the person has a reasonable excuse. Breach and reasonable excuse are separated so contravention does not pre-judge the excuse.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "excuse",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenedSub7d": true,
+        "reasonableExcuse": false,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Relevant person contravened subsection (7)(d) without reasonable excuse.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "contravenedSub7d": true,
+        "reasonableExcuse": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Exception: contravention occurred, but the person had a reasonable excuse.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "relevantPerson": false,
+        "scope": true
+      },
+      "note": "The person is not a relevant person under subsection (1).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contravenedSub7d": false,
+        "scope": true
+      },
+      "note": "Near miss: no contravention of subsection (7)(d) occurred.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSub7d": true,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Contravention is established, but whether there was a reasonable excuse is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "reasonableExcuse": false,
+        "relevantPerson": true,
+        "scope": true
+      },
+      "note": "Whether subsection (7)(d) was contravened has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSub7d": true,
+        "reasonableExcuse": false,
+        "relevantPerson": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "reasonableExcuse",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "relevantPerson",
+    "contravenedSub7d"
+  ]
+}

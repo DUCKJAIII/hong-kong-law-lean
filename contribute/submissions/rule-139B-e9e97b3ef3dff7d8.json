@@ -1,0 +1,104 @@
+{
+  "action": "Grant or renew an animal trader licence for premises where animals or birds are intended to be kept.",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5_2",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "licenceDecision": "The Director is deciding whether to grant or renew an animal trader licence.",
+    "premisesForKeeping": "The applicant intends to keep regulated animals or birds, or both, at the premises.",
+    "satisfiedReg6Standards": "The Director is satisfied that the primary enclosures, housing facilities and outdoor areas conform to regulation 6 standards."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. Satisfaction with regulation 6 standards is an evaluative administrative judgment and must be assessed separately against regulation 6(1)–(3). Application formalities and suitability requirements under regulations 5(1), 5E and 5F also apply independently.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 5(2)",
+  "quote": {
+    "en": "The Director must not grant or renew an animal trader licence unless the Director is satisfied that the primary enclosures, housing facilities and outdoor areas of the premises in which the applicant intends to keep the animals or birds, or both, conform to the standards specified in regulation 6.",
+    "zh": "除非署長信納申請人擬用以飼養動物或禽鳥(或同時飼養兩者)的有關處所的基本圍封物、畜舍設施及户外範圍，均符合第6條指明的標準，否則不得批給動物售賣商牌照，或將該牌照續期。"
+  },
+  "reason": "Regulation 5(2) prohibits the Director from granting or renewing an animal trader licence unless satisfied that the premises' primary enclosures, housing facilities and outdoor areas conform to the regulation 6 standards.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "licenceDecision": true,
+        "premisesForKeeping": true,
+        "satisfiedReg6Standards": false,
+        "scope": true
+      },
+      "note": "Grant or renewal barred because the Director is not satisfied the premises meet regulation 6 standards.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "licenceDecision": true,
+        "premisesForKeeping": true,
+        "satisfiedReg6Standards": true,
+        "scope": true
+      },
+      "note": "Prohibition lifted once the Director is satisfied all three regulated facility areas meet regulation 6.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "licenceDecision": false,
+        "scope": true
+      },
+      "note": "No animal trader licence grant or renewal decision is being made.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "premisesForKeeping": false,
+        "scope": true
+      },
+      "note": "Near miss: premises are not intended for keeping regulated animals or birds.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "licenceDecision": true,
+        "premisesForKeeping": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: Director's satisfaction on regulation 6 compliance is unrecorded.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "licenceDecision": true,
+        "satisfiedReg6Standards": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether animals or birds will be kept at the premises is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "licenceDecision": true,
+        "premisesForKeeping": true,
+        "satisfiedReg6Standards": false
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "satisfiedReg6Standards",
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "licenceDecision",
+    "premisesForKeeping"
+  ]
+}

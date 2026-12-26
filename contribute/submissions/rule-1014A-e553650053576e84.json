@@ -1,0 +1,112 @@
+{
+  "action": "Erect or remove any monument, tablet or other memorial in the church or its precincts.",
+  "actor": "Church council or person carrying out the work",
+  "anchor": "s13",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "erectOrRemove": "The proposed act is erecting or removing the object.",
+    "inChurchOrPrecincts": "The monument, tablet or other memorial is in the church or in its precincts.",
+    "isMemorial": "The object is a monument, tablet or other memorial.",
+    "priorBishopConsent": "The Bishop gave previous written consent before the erection or removal."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Models the closing prohibition only; the permissive opening clause also requires trustee authorization in the letter of delegation and compliance with any regulations laid down by the Bishop. Boundary questions over what counts as 'precincts' or a 'memorial' require separate factual inquiry.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 13",
+  "quote": {
+    "en": "A church council may, if so authorized by the trustees in the letter of delegation, and in accordance with any regulations laid down by the Bishop, permit the erection or order the removal of any monument, tablet or other memorial in the church or in the precincts thereof, but no such monument, tablet or other memorial shall be erected or removed without the previous written consent of the Bishop.",
+    "zh": "如獲受託人在權力轉授書中如此授權，則堂議會可按照主教所訂立的規例，准許在教堂或其範圍內豎立任何紀念碑像、石碑或其他紀念物，或命令將其移走，但如事先未獲主教書面同意，則不得豎立或移走該等紀念碑像、石碑或其他紀念物。"
+  },
+  "reason": "The closing clause of regulation 13 prohibits erecting or removing any monument, tablet or other memorial in the church or its precincts without the previous written consent of the Bishop. Oral or retrospective consent does not satisfy the exception.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "erectOrRemove": true,
+        "inChurchOrPrecincts": true,
+        "isMemorial": true,
+        "priorBishopConsent": false,
+        "scope": true
+      },
+      "note": "Erecting or removing a memorial tablet inside the church without prior written Bishop consent (including oral-only approval).",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "erectOrRemove": true,
+        "inChurchOrPrecincts": true,
+        "isMemorial": true,
+        "priorBishopConsent": true,
+        "scope": true
+      },
+      "note": "Prior written consent obtained from the Bishop removes the prohibition.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inChurchOrPrecincts": true,
+        "isMemorial": false,
+        "scope": true
+      },
+      "note": "Near miss: non-memorial fixture such as a noticeboard; act and consent left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inChurchOrPrecincts": false,
+        "scope": true
+      },
+      "note": "Boundary: memorial located outside the church and its precincts; other facts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "erectOrRemove": false,
+        "inChurchOrPrecincts": true,
+        "isMemorial": true,
+        "scope": true
+      },
+      "note": "Routine cleaning of an existing memorial without erection or removal; consent left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "erectOrRemove": true,
+        "inChurchOrPrecincts": true,
+        "isMemorial": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether prior written consent was obtained is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "erectOrRemove": true,
+        "inChurchOrPrecincts": true,
+        "isMemorial": true,
+        "priorBishopConsent": false
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "priorBishopConsent",
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "inChurchOrPrecincts",
+    "isMemorial",
+    "erectOrRemove"
+  ]
+}

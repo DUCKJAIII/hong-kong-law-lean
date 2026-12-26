@@ -1,0 +1,89 @@
+{
+  "action": "Take reasonable care for the health and safety of the person and of other persons who may be affected by the person's acts or omissions at work.",
+  "actor": "Person employed at an industrial undertaking",
+  "anchor": "s6B_1_a",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "employedAtUndertaking": "The person is employed at an industrial undertaking within the meaning of Cap. 59.",
+    "whileAtWork": "The person is at work, meaning in the course of employment under section 6C."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text (gender-neutral wording substituted by 5 of 2023 s. 4; note the ZH text carries the amendment tag directly on paragraph (a) while EN lists it at the section tail). Whether conduct amounted to 'reasonable care' is evaluative and external. 'At work' is governed by section 6C. Criminal liability arises under subsection (2).",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6B(1)(a)",
+  "quote": {
+    "en": "(a) to take reasonable care for the health and safety of the person and of other persons who may be affected by the person’s acts or omissions at work; and",
+    "zh": "(a) 為其本人及其他人(可能受到該受僱的人工作時的作為或不作為所影響者)的健康及安全，採取合理的謹慎措施；及"
+  },
+  "reason": "Section 6B(1)(a) imposes a duty of reasonable care on every person employed at an industrial undertaking while at work, protecting both the worker and others who may be affected by acts or omissions at work.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "whileAtWork": true
+      },
+      "note": "Employed person at work at an industrial undertaking owes the duty of reasonable care.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "whileAtWork": false
+      },
+      "note": "Boundary: employed person is not at work (outside the course of employment under s. 6C).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": false,
+        "scope": true
+      },
+      "note": "Near miss: person is not employed at an industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the person was at work under s. 6C is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true,
+        "whileAtWork": true
+      },
+      "note": "Missing decisive observation: whether the person is employed at an industrial undertaking is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "whileAtWork": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "employedAtUndertaking",
+    "whileAtWork"
+  ]
+}

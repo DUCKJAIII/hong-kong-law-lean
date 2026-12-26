@@ -1,0 +1,89 @@
+{
+  "action": "Report to the Bishop the number of qualified persons on the electoral roll within one month after the annual church meeting.",
+  "actor": "Body or officer responsible for the church's electoral roll",
+  "anchor": "s16_6",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "annualMeetingHeld": "The annual church meeting for the year has been held.",
+    "rollExists": "The church has an electoral roll containing qualified persons under regulation 16."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A (31 of 2025 s. 221). The regulation uses passive voice ('shall be reported') and does not name whether the church council, secretary, or incumbent bears the reporting duty; check local delegation. Day/month counting follows Interpretation and General Clauses Ordinance (Cap. 1). Qualification criteria for electors live in regulation 16(5).",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 16(6)",
+  "quote": {
+    "en": "The number of qualified persons on the electoral roll shall be reported each year to the Bishop within one month after the annual church meeting.",
+    "zh": "投票人名冊上合資格人士的數目，須每年在教堂周年會議後一個月內向主教報告。"
+  },
+  "reason": "Regulation 16(6) imposes an annual obligation to report the number of qualified persons on the electoral roll to the Bishop within one month after the annual church meeting.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "annualMeetingHeld": true,
+        "rollExists": true,
+        "scope": true
+      },
+      "note": "Annual church meeting has been held and the church maintains an electoral roll.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeetingHeld": false,
+        "scope": true
+      },
+      "note": "Near miss: annual church meeting has not yet been held for the year; roll fact left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeetingHeld": true,
+        "rollExists": false,
+        "scope": true
+      },
+      "note": "No electoral roll exists for the church under regulation 16.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeetingHeld": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: existence of the church's electoral roll is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "rollExists": true,
+        "scope": true
+      },
+      "note": "Whether the annual church meeting has taken place is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeetingHeld": true,
+        "rollExists": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "annualMeetingHeld",
+    "rollExists"
+  ]
+}

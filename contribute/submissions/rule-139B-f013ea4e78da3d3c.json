@@ -1,0 +1,117 @@
+{
+  "action": "Grant a one-off permit to an individual within the applicable 4-year period without exceeding the maximum of 2 permits.",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5H_8",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "individualApplicant": "The recipient of the proposed permit is an individual.",
+    "withinFourYearPeriod": "The proposed grant falls within the active 4-year period starting from the first counted permit."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. Fresh 4-year period resets under regulation 5H(9) and exclusion of surrendered unused permits under regulation 5H(10)–(11) must be accounted for externally when supplying countedPermitsInPeriod.",
+  "mode": "power",
+  "numbers": {
+    "countedPermitsInPeriod": "Total non-surrendered one-off permits in the active 4-year period, including the proposed permit."
+  },
+  "pinpoint": "reg. 5H(8)",
+  "quote": {
+    "en": "The Director may grant a maximum of 2 one-off permits to an individual within a period of 4 years beginning on the date the first of the permits for the period is granted.",
+    "zh": "署長於每段4年期間內，最多可向某名個人批給2張單次許可證，而該4年期間，自就該期間批給的第一張許可證當日起計。"
+  },
+  "reason": "Regulation 5H(8) caps the number of one-off permits the Director may grant to an individual at 2 within any 4-year period running from the grant date of the first permit in that period.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "individualApplicant": true,
+        "scope": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Boundary: granting a second counted permit within the 4-year period is permitted.",
+      "numbers": {
+        "countedPermitsInPeriod": 2
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "individualApplicant": true,
+        "scope": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Granting the first permit in the 4-year period is within the cap.",
+      "numbers": {
+        "countedPermitsInPeriod": 1
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "individualApplicant": true,
+        "scope": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Near miss: a third counted permit within the same 4-year period exceeds the cap of 2.",
+      "numbers": {
+        "countedPermitsInPeriod": 3
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "withinFourYearPeriod": false
+      },
+      "note": "Proposed grant falls outside an existing active 4-year period.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "individualApplicant": true,
+        "scope": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Missing decisive input: number of non-surrendered permits in the period is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Missing decisive input: whether the applicant is an individual is unverified.",
+      "numbers": {
+        "countedPermitsInPeriod": 2
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "individualApplicant": true,
+        "withinFourYearPeriod": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "countedPermitsInPeriod": 2
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "individualApplicant",
+    "withinFourYearPeriod",
+    [
+      "atMost",
+      "countedPermitsInPeriod",
+      2
+    ]
+  ]
+}

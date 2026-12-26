@@ -1,0 +1,138 @@
+{
+  "action": "Possess a listed restraint, offensive weapon, or instrument fit for unlawful purposes with intent to use it for an unlawful purpose.",
+  "actor": "Any person",
+  "anchor": "s17",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "inPossession": "The person has the article in their possession.",
+    "intentForUnlawfulPurpose": "The person intends to use the article for an unlawful purpose.",
+    "offensiveWeapon": "The article is an offensive weapon.",
+    "restraintArticle": "The article is a wrist restraint, other instrument manufactured to physically restrain a person, handcuffs, or thumbcuffs.",
+    "unlawfulPurposeInstrument": "The article is a crowbar, picklock, skeleton-key, or other instrument fit for unlawful purposes."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Whether an unlisted item qualifies as an 'offensive weapon' or an 'instrument fit for unlawful purposes', as well as proof of possession and unlawful-purpose intent, depends on case law and evidence. Does not address whether 'unlawful purpose' must be distinct from the act of carrying.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 17",
+  "quote": {
+    "en": "Any person who has in his possession any wrist restraint or other instrument or article manufactured for the purpose of physically restraining a person, any handcuffs or thumbcuffs, any offensive weapon, or any crowbar, picklock, skeleton-key or other instrument fit for unlawful purposes, with intent to use the same for any unlawful purpose, shall be liable to a fine at level 2 or to imprisonment for 2 years.",
+    "zh": "任何人管有任何腕銬或其他為束縛人身而製造的工具或物件，或管有任何手銬、指銬、攻擊性武器、撬棍、撬鎖工具、百合匙或其他適合作非法用途的工具，意圖將其作任何非法用途使用，可處第2級罰款或監禁2年。"
+  },
+  "reason": "Section 17 prohibits possessing any listed restraint article, handcuffs, thumbcuffs, offensive weapon, crowbar, picklock, skeleton-key, or other instrument fit for unlawful purposes with intent to use it for any unlawful purpose.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": true,
+        "offensiveWeapon": true,
+        "restraintArticle": false,
+        "scope": true,
+        "unlawfulPurposeInstrument": false
+      },
+      "note": "Possession of an offensive weapon with intent to use it for an unlawful purpose.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": true,
+        "offensiveWeapon": false,
+        "restraintArticle": false,
+        "scope": true,
+        "unlawfulPurposeInstrument": true
+      },
+      "note": "Possession of a picklock with intent to use it for an unlawful purpose.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": false,
+        "offensiveWeapon": false,
+        "restraintArticle": false,
+        "scope": true,
+        "unlawfulPurposeInstrument": true
+      },
+      "note": "Near miss: locksmith possessing a picklock solely for lawful work without unlawful intent.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": true,
+        "offensiveWeapon": false,
+        "restraintArticle": false,
+        "scope": true,
+        "unlawfulPurposeInstrument": false
+      },
+      "note": "Boundary: article is neither a restraint, an offensive weapon, nor an instrument fit for unlawful purposes.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inPossession": false,
+        "intentForUnlawfulPurpose": true,
+        "scope": true
+      },
+      "note": "No possession of the article established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "inPossession": true,
+        "offensiveWeapon": false,
+        "restraintArticle": true,
+        "scope": true,
+        "unlawfulPurposeInstrument": false
+      },
+      "note": "Possession of handcuffs established, but intent to use them unlawfully is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": true,
+        "scope": true
+      },
+      "note": "Whether the seized object falls into a listed category is not yet determined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "inPossession": true,
+        "intentForUnlawfulPurpose": true,
+        "offensiveWeapon": true,
+        "restraintArticle": false,
+        "unlawfulPurposeInstrument": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "inPossession",
+    [
+      "any",
+      "restraintArticle",
+      "offensiveWeapon",
+      "unlawfulPurposeInstrument"
+    ],
+    "intentForUnlawfulPurpose"
+  ]
+}

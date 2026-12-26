@@ -1,0 +1,127 @@
+{
+  "action": "Spit in or into a public place, vehicle, ferry, or building to which the public have access.",
+  "actor": "Any person",
+  "anchor": "s4_0_2",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "coveredPublicPlace": "The spitting is in or into a public place, vehicle, ferry, or building to which the public have access.",
+    "lawfulAuthorityOrExcuse": "The person acts with lawful authority or excuse under the parent s. 4 chapeau.",
+    "spits": "The person spits.",
+    "wasteReceptacleOrChannel": "The spitting is into a receptacle or channel for sewage, sullage, or waste water."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text and parent s. 4 context. The opening qualification 'without lawful authority or excuse' and the penalty ('a fine at level 1 or to imprisonment for 3 months') appear in parent s. 4 outside anchor s4_0_2. Whether a given location has public access requires separate factual assessment.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 4(2)",
+  "quote": {
+    "en": "(2) in or into a public place or vehicle or ferry or any building to which the public have access, spits except into a receptacle or channel for sewage, sullage or waste water;",
+    "zh": "(2) 將痰吐在或吐入公眾可進入的公眾地方、車輛、渡輪或任何建築物內；但將痰吐入供污物、污水或廢水用的容器或溝渠中，則屬例外；"
+  },
+  "reason": "Section 4(2) prohibits spitting in or into any public-access place, vehicle, ferry, or building, except into a receptacle or channel for sewage, sullage, or waste water.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "coveredPublicPlace": true,
+        "lawfulAuthorityOrExcuse": false,
+        "scope": true,
+        "spits": true,
+        "wasteReceptacleOrChannel": false
+      },
+      "note": "Spitting onto a public-access street pavement without lawful authority or excuse.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "coveredPublicPlace": true,
+        "scope": true,
+        "spits": true,
+        "wasteReceptacleOrChannel": true
+      },
+      "note": "Spitting into a sewage or waste water receptacle inside a public building.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "coveredPublicPlace": true,
+        "lawfulAuthorityOrExcuse": true,
+        "scope": true,
+        "spits": true,
+        "wasteReceptacleOrChannel": false
+      },
+      "note": "Parent s. 4 chapeau: person acts with lawful authority or excuse.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "coveredPublicPlace": false,
+        "scope": true,
+        "spits": true
+      },
+      "note": "Boundary: spitting inside private premises to which the public do not have access.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "coveredPublicPlace": true,
+        "scope": true,
+        "spits": false
+      },
+      "note": "Near miss: no act of spitting occurred at the public place.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "coveredPublicPlace": true,
+        "lawfulAuthorityOrExcuse": false,
+        "scope": true,
+        "spits": true
+      },
+      "note": "Whether the person spat into a waste water receptacle or channel is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "coveredPublicPlace": true,
+        "scope": true,
+        "spits": true,
+        "wasteReceptacleOrChannel": false
+      },
+      "note": "Whether lawful authority or excuse under parent s. 4 applies is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "coveredPublicPlace": true,
+        "lawfulAuthorityOrExcuse": false,
+        "spits": true,
+        "wasteReceptacleOrChannel": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "any",
+    "wasteReceptacleOrChannel",
+    "lawfulAuthorityOrExcuse"
+  ],
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "spits",
+    "coveredPublicPlace"
+  ]
+}

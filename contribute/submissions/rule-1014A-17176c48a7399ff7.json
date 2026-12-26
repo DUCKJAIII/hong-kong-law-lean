@@ -1,0 +1,89 @@
+{
+  "action": "Appoint a secretary and treasurer as provided for in the rules of procedure.",
+  "actor": "Church council",
+  "anchor": "s7",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "churchCouncil": "The body is a church council under regulation 1.",
+    "officeUnfilled": "The council does not currently have an appointed secretary and treasurer in post."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Note the drafting contrast: English states 'a secretary and treasurer' while Chinese states '一名秘書兼司庫' (one combined secretary-and-treasurer). Whether two separate individuals may hold those roles, and the exact deadline for replacing an outgoing officer, must be checked in the Appendix rules of procedure.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 7",
+  "quote": {
+    "en": "Every church council shall appoint a secretary and treasurer as provided for in the rules of procedure.",
+    "zh": "每個堂議會須依照程序規則的規定，委任一名秘書兼司庫。"
+  },
+  "reason": "Regulation 7 requires every church council to appoint a secretary and treasurer as provided in the Appendix rules of procedure whenever the office is unfilled.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "churchCouncil": true,
+        "officeUnfilled": true,
+        "scope": true
+      },
+      "note": "Church council currently lacks an appointed secretary and treasurer.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": true,
+        "officeUnfilled": false,
+        "scope": true
+      },
+      "note": "Near miss: council already has a duly appointed secretary and treasurer in post.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": false,
+        "scope": true
+      },
+      "note": "Body is not a church council under regulation 1; office status left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the office is currently filled is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "officeUnfilled": true,
+        "scope": true
+      },
+      "note": "Whether the body is a church council under regulation 1 is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "officeUnfilled": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "churchCouncil",
+    "officeUnfilled"
+  ]
+}

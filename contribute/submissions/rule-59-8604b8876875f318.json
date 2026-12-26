@@ -1,0 +1,89 @@
+{
+  "action": "Be regarded as at work throughout the time when the person is in the course of employment, and not otherwise.",
+  "actor": "Person whose status is assessed under section 6A, 6B or 6BA",
+  "anchor": "s6C",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "inCourseOfEmployment": "The person is in the course of employment at the relevant time.",
+    "relevantProvision": "The issue arises for the purposes of section 6A, 6B or 6BA of Cap. 59."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text (amended by 53 of 1999 s. 4 to add section 6BA). Does not supply a statutory test for 'in the course of employment', which relies on employment law and case law regarding breaks, commuting or authorised acts. Does not govern provisions outside sections 6A, 6B and 6BA.",
+  "mode": "definition",
+  "numbers": {},
+  "pinpoint": "s. 6C",
+  "quote": {
+    "en": "For the purposes of sections 6A, 6B and 6BA, a person is at work throughout the time when he is in the course of employment, but not otherwise.",
+    "zh": "就第6A、6B及6BA條而言，任何人在受僱工作期間的整段時間，即為在工作時，此外則並非在工作時。"
+  },
+  "reason": "Section 6C defines 'at work' exclusively for sections 6A, 6B and 6BA by equating it with the course of employment and expressly rejecting any broader period ('but not otherwise').",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "inCourseOfEmployment": true,
+        "relevantProvision": true,
+        "scope": true
+      },
+      "note": "Person in the course of employment for s. 6A, 6B or 6BA is 'at work'.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "inCourseOfEmployment": false,
+        "relevantProvision": true,
+        "scope": true
+      },
+      "note": "Boundary: outside the course of employment, so 'not otherwise' excludes being at work.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "relevantProvision": false,
+        "scope": true
+      },
+      "note": "Near miss: question arises outside sections 6A, 6B and 6BA.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "relevantProvision": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the person is in the course of employment is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "inCourseOfEmployment": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the provision is section 6A, 6B or 6BA is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "inCourseOfEmployment": true,
+        "relevantProvision": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "relevantProvision",
+    "inCourseOfEmployment"
+  ]
+}

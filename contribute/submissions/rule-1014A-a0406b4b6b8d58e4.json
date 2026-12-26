@@ -1,0 +1,102 @@
+{
+  "action": "Make an alteration in the church or its furniture, or add to or renew ornaments to or in the church.",
+  "actor": "Church council or person carrying out the work",
+  "anchor": "s14",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "addOrRenewOrnaments": "The act is adding to or renewing ornaments to or in the church.",
+    "alterChurchOrFurniture": "The act is making an alteration in the church or its furniture.",
+    "priorBishopConsent": "The Bishop gave previous written consent before the alteration, addition or renewal."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Models the closing prohibition only; the opening permissive clause additionally requires trustee authorization in the letter of delegation. Note the bilingual phrasing: English uses 'ornaments' while Chinese uses '禮拜用品' (worship articles/furnishings); borderline decorative versus liturgical items should be reviewed carefully.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 14",
+  "quote": {
+    "en": "A church council may, if so authorized by the trustees in the letter of delegation, make alterations in the church or its furniture, and may add to or renew ornaments to or in the church, but no such alteration, addition or renewal shall be made without the previous written consent of the Bishop.",
+    "zh": "如獲受託人在權力轉授書中如此授權，則堂議會可對教堂或教堂內的家具作出改動，並可增補或更新附於教堂或在教堂內的禮拜用品，但如事先未獲主教書面同意，則不得作出此等改動、增補或更新。"
+  },
+  "reason": "The closing clause of regulation 14 prohibits making alterations in the church or its furniture, or adding to or renewing ornaments to or in the church, without the previous written consent of the Bishop.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "alterChurchOrFurniture": true,
+        "priorBishopConsent": false,
+        "scope": true
+      },
+      "note": "Alteration to church furniture without previous written consent of the Bishop; ornaments fact non-decisive.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "addOrRenewOrnaments": true,
+        "priorBishopConsent": false,
+        "scope": true
+      },
+      "note": "Renewal of ornaments in the church without prior written Bishop consent; alteration fact non-decisive.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "alterChurchOrFurniture": true,
+        "priorBishopConsent": true,
+        "scope": true
+      },
+      "note": "Alteration carried out with the Bishop's previous written consent.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "addOrRenewOrnaments": false,
+        "alterChurchOrFurniture": false,
+        "scope": true
+      },
+      "note": "Near miss: like-for-like cleaning or minor maintenance that is neither alteration nor ornament addition/renewal; consent left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "alterChurchOrFurniture": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether prior written consent was given is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "alterChurchOrFurniture": false,
+        "priorBishopConsent": false,
+        "scope": true
+      },
+      "note": "Whether the work adds to or renews ornaments is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "alterChurchOrFurniture": true,
+        "priorBishopConsent": false
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "priorBishopConsent",
+  "version": "2025-08-24",
+  "when": [
+    "any",
+    "alterChurchOrFurniture",
+    "addOrRenewOrnaments"
+  ]
+}

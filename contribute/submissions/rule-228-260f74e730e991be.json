@@ -1,0 +1,107 @@
+{
+  "action": "Exercise the power to permit or consent to the doing of any thing or to issue any licence in respect thereof.",
+  "actor": "Public officer in the same department as the officer granted the statutory power under Cap. 228",
+  "anchor": "s3",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "powerUnderCap228": "Under a provision of Cap. 228, a public officer is empowered to permit or consent to an act or issue a licence.",
+    "sameDepartment": "The delegate is a public officer in the same department as the empowered officer.",
+    "writtenAuthorization": "The delegate is authorized in writing by the empowered officer to exercise that power."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text and that the delegating officer validly holds a power under Cap. 228 to permit, consent, or issue a licence. Does not cover powers of a different kind, implied or oral delegations, officers in other departments, or any section-specific bar on delegation.",
+  "mode": "power",
+  "numbers": {},
+  "pinpoint": "s. 3",
+  "quote": {
+    "en": "Where under any provision of this Ordinance any public officer is empowered to permit or consent to the doing of any thing or to issue any licence in respect thereof, such power may be exercised by any public officer in the same department as that of the officer to whom the power is granted who is authorized in writing in that behalf by such officer.",
+    "zh": "凡任何公職人員根據本條例的條文，獲得權力以准許或同意進行任何事情，或獲得權力以發出進行任何事情的牌照，則該人員所屬機關的任何公職人員，如獲該人員書面授權代其行使上述權力，均可行使上述權力。"
+  },
+  "reason": "Section 3 allows a public officer who holds a Cap. 228 permission, consent, or licensing power to delegate its exercise in writing to another public officer within the same department.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "powerUnderCap228": true,
+        "sameDepartment": true,
+        "scope": true,
+        "writtenAuthorization": true
+      },
+      "note": "Same-department officer holding written authorization to exercise a Cap. 228 licensing power.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "powerUnderCap228": true,
+        "sameDepartment": true,
+        "scope": true,
+        "writtenAuthorization": false
+      },
+      "note": "Near miss: same-department officer acting only on oral instruction without written authorization.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "powerUnderCap228": true,
+        "sameDepartment": false,
+        "scope": true,
+        "writtenAuthorization": true
+      },
+      "note": "Boundary: officer given written authorization but belonging to a different department.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "powerUnderCap228": false,
+        "scope": true
+      },
+      "note": "Power concerned does not arise under Cap. 228 as a permission, consent, or licence power.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "powerUnderCap228": true,
+        "sameDepartment": true,
+        "scope": true
+      },
+      "note": "Whether written authorization was issued by the empowered officer has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "powerUnderCap228": true,
+        "scope": true,
+        "writtenAuthorization": true
+      },
+      "note": "Whether the delegate belongs to the same department is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "powerUnderCap228": true,
+        "sameDepartment": true,
+        "writtenAuthorization": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "powerUnderCap228",
+    "sameDepartment",
+    "writtenAuthorization"
+  ]
+}

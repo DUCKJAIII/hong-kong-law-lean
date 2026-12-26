@@ -247,3 +247,306 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
 end
+
+-- [alignment-review]
+section
+example : AlignmentReview.auditSalaryScreen ⟨true, some true, true⟩ = .rejectCurrentSubstitution := by decide
+example : AlignmentReview.auditSalaryScreen ⟨true, none, false⟩ = .needsPriorText := by decide
+
+#print axioms HKLaw.AlignmentReview.alignment_partition
+#print axioms HKLaw.AlignmentReview.review_covers_snapshot
+#print axioms HKLaw.AlignmentReview.route_totals
+#print axioms HKLaw.AlignmentReview.lookup_states_cannot_route
+#print axioms HKLaw.AlignmentReview.cap122_current_substitution_rejected
+end
+
+-- [paired-review]
+section
+example : PairedReview.reviewed.length = 10 := by decide
+example : PairedReview.cap7HistoricalScreen ⟨true, none, some true⟩ = .unresolved := by decide
+
+#print axioms HKLaw.PairedReview.reviewed_totals
+#print axioms HKLaw.PairedReview.glyph_direction_not_uniform
+#print axioms HKLaw.PairedReview.cap7_missing_1985_text_stays_unresolved
+end
+
+-- [fine-anomalies]
+section
+example : FineAnomalies.withheldBothNonempty.length = 15 := by decide
+example : FineAnomalies.verifiedSpellingAmount ⟨"602", "s42_5", "leve1 4", 4⟩ none = none := by decide
+
+#print axioms HKLaw.FineAnomalies.withheld_totals
+#print axioms HKLaw.FineAnomalies.every_withheld_pair_is_same_numeral_repetition
+#print axioms HKLaw.FineAnomalies.cap155_double_cap221_1_to_6
+#print axioms HKLaw.FineAnomalies.cap155_tiers_7_to_9_outside_cap221
+#print axioms HKLaw.FineAnomalies.spelling_controls_totals
+#print axioms HKLaw.FineAnomalies.unverified_spelling_withheld
+end
+
+-- [basic-law-batch5-external]
+section
+example : ExternalAffairs.passportEligible154 ⟨true, true, true, false⟩ = false := by decide
+example : ExternalAffairs.orgParticipation152 ⟨.stateOnly, true, false, false⟩ = .outsideRoute := by decide
+
+#print axioms HKLaw.ExternalAffairs.org152_state_only_requires_cpg_delegation
+#print axioms HKLaw.ExternalAffairs.agreement153_views_required_for_extension
+#print axioms HKLaw.ExternalAffairs.passport154_requires_all_three
+#print axioms HKLaw.ExternalAffairs.consular157_distinguishes_diplomatic_ties
+end
+
+-- [basic-law-batch5-judicial]
+section
+example : JudicialGates.mayRemoveJudge89 ⟨.chiefJustice, .misbehaviour, 3, true, true⟩ = false := by decide
+example : JudicialGates.mayRemoveJudge89 ⟨.chiefJustice, .misbehaviour, 5, true, true⟩ = true := by decide
+
+#print axioms HKLaw.JudicialGates.criminal87_presumption_until_convicted
+#print axioms HKLaw.JudicialGates.removal89_tribunal_size_distinction
+#print axioms HKLaw.JudicialGates.appointment90_requires_endorsement_and_report
+#print axioms HKLaw.JudicialGates.judicial_gates_non_collapsible
+end
+
+-- [basic-law-batch5-rights]
+section
+example : FundamentalRightsGates.restrictionPermitted39 ⟨true, false, true, true⟩ = false := by decide
+example : FundamentalRightsGates.mayVoteAndStand26 ⟨false, true⟩ = false := by decide
+
+#print axioms HKLaw.FundamentalRightsGates.vote26_requires_permanent_resident
+#print axioms HKLaw.FundamentalRightsGates.art35_access_and_counsel_conjunction
+#print axioms HKLaw.FundamentalRightsGates.restriction39_requires_law_and_covenants
+#print axioms HKLaw.FundamentalRightsGates.art39_law_alone_insufficient
+end
+
+-- [cap57-employment-termination]
+section
+example : EmploymentTermination.lawfulTermination57 ⟨true, false, 12, none, none⟩ .cap59Subsection5bAlone = false := by decide
+example : EmploymentTermination.statutoryPayment ⟨60, true, true, true⟩ = .none := by decide
+
+#print axioms HKLaw.EmploymentTermination.cap59_6ba19_requires_cap57_route
+#print axioms HKLaw.EmploymentTermination.probation_and_continuous_boundaries
+#print axioms HKLaw.EmploymentTermination.no_double_recovery_and_s9_bar
+#print axioms HKLaw.EmploymentTermination.severance_lsp_thresholds
+end
+
+-- [cap59-safety-training]
+section
+example : Cap59SafetyTraining.resolveExpiry6BA6 true none = .unknownUnchecked := by decide
+example : Cap59SafetyTraining.mayEmploy6BA5 ⟨20010501, .newHireOnOrAfterAppointedDay, false, true⟩ = false := by decide
+
+#print axioms HKLaw.Cap59SafetyTraining.unchecked_expiry_not_defaulted
+#print axioms HKLaw.Cap59SafetyTraining.appointed_day_and_grace_boundaries
+#print axioms HKLaw.Cap59SafetyTraining.replacement_preserves_original_expiry
+#print axioms HKLaw.Cap59SafetyTraining.termination19_guards_cap57_employees
+end
+
+-- [cap1-subleg-vetting]
+section
+example : Cap1SublegVetting.amendableUnder34 ⟨true, 49, true, 0⟩ = true := by decide
+example : Cap1SublegVetting.delegableUnder43 ⟨.hearAppeal, false⟩ = false := by decide
+
+#print axioms HKLaw.Cap1SublegVetting.vetting34_extension_window
+#print axioms HKLaw.Cap1SublegVetting.positive35_blocks_without_approval
+#print axioms HKLaw.Cap1SublegVetting.repeal23_preserves_accrued_rights
+#print axioms HKLaw.Cap1SublegVetting.delegation43_excludes_subleg_and_appeals
+end
+
+-- [renumbering-controls]
+section
+example : RenumberingControls.controlsOutsideMoves.length = 5 := by decide
+example : (RenumberingControls.hostNotesByChapter.map Prod.snd).sum = 34 := by decide
+
+#print axioms HKLaw.RenumberingControls.controls_outside_moves
+#print axioms HKLaw.RenumberingControls.host_notes_match_move_pairs
+#print axioms HKLaw.RenumberingControls.reused_additions_match_operational_former
+#print axioms HKLaw.RenumberingControls.amendment_counts_match_moves
+end
+
+-- [local-scope-queue]
+section
+example : LocalScopeQueue.queued.length = 41 := by decide
+example : (LocalScopeQueue.queued.filter (·.caution)).length = 2 := by decide
+
+#print axioms HKLaw.LocalScopeQueue.queue_totals
+#print axioms HKLaw.LocalScopeQueue.queue_by_type_and_route
+#print axioms HKLaw.LocalScopeQueue.all_queued_routes_are_queueable
+#print axioms HKLaw.LocalScopeQueue.surface_scope_words_cannot_decide_meaning
+end
+
+-- [wave2-edition-metadata]
+section
+#print axioms HKLaw.EditionMetadataAnomalies.metadata_totals
+#print axioms HKLaw.EditionMetadataAnomalies.cap61I_carries_61H_internally
+#print axioms HKLaw.EditionMetadataAnomalies.cap112CX_carries_112DA
+#print axioms HKLaw.EditionMetadataAnomalies.cap372C_zh_dual_contrast
+#print axioms HKLaw.EditionMetadataAnomalies.docNumber_observed_ne_comparison
+#print axioms HKLaw.EditionMetadataAnomalies.embedded_doc_number_cannot_identify_chapter
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_unconfirmed
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_unreviewed_contrast
+#print axioms HKLaw.EditionMetadataAnomalies.editionJoinGate_iff
+
+section
+open EditionMetadataAnomalies
+
+example : editionJoinGate "61I" "en" false = none := by decide +kernel
+example : editionJoinGate "61I" "en" true = none := by decide +kernel
+example : editionJoinGate "61I" "en" true true = some "61I" := by decide +kernel
+example : editionJoinGate "372C" "zh-Hant" true = none := by decide +kernel
+example : editionJoinGate "1" "en" false = none := by decide +kernel
+example : editionJoinGate "1" "en" true = some "1" := by decide +kernel
+end
+end
+
+-- [wave2-date-pairs-unshared]
+section
+#print axioms HKLaw.DatePairsUnshared.date_comparison_totals
+#print axioms HKLaw.DatePairsUnshared.contextual_review_totals
+#print axioms HKLaw.DatePairsUnshared.unmatched_date_requires_verified_source
+#print axioms HKLaw.DatePairsUnshared.verified_source_still_requires_side
+
+section
+open DatePairsUnshared
+
+example : bodyCounts.total = 2310 ∧ noteCounts.total = 1154 ∧
+    bodyCounts.total + noteCounts.total = 3464 := by decide
+
+example : contextualReview.length = 7 ∧
+    (contextualReview.filter (fun r => r.channel == .body)).length = 4 ∧
+    (contextualReview.filter (fun r => r.channel == .note)).length = 3 := by decide
+
+private def sampleUnshared : UnsharedCase :=
+  { chapter := "50A", address := "s38_4", source := "s38_4", channel := .body,
+    control := "readWith38_3", question := .body,
+    enUnmatched := [20020101], tcUnmatched := [20010101] }
+
+example : selectEnactedDate sampleUnshared none (some .en) = .withheldUnverifiedSource ∧
+    selectEnactedDate sampleUnshared (some false) (some .tc) = .withheldUnverifiedSource ∧
+    selectEnactedDate sampleUnshared (some true) none = .withheldNoVerifiedSide ∧
+    selectEnactedDate sampleUnshared (some true) (some .en) = .selectedEn 20020101 ∧
+    selectEnactedDate sampleUnshared (some true) (some .tc) = .selectedTc 20010101 := by decide
+end
+end
+
+-- [wave2-temporal-gaps]
+section
+#print axioms HKLaw.TemporalPeriodGaps.temporal_partition_totals
+#print axioms HKLaw.TemporalPeriodGaps.unresolved_day_profile_blocks_deadline
+#print axioms HKLaw.TemporalPeriodGaps.held_route_blocks_limits
+#print axioms HKLaw.TemporalPeriodGaps.cap20_s8_is_held
+
+section
+open TemporalPeriodGaps
+
+example : profileCounts.total = 2785 ∧ routeCounts.total = 2785 ∧
+    englishUnitCounts.total = 2785 := by decide
+
+example : heldLocations.length = 13 ∧ profileCounts.unresolved = 75 ∧
+    unconditionalDeadlines = 0 := by decide
+
+example : evaluateDayPeriodDeadline .business none = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .working none = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .business (some .unresolved) = .withheldNoDayDefinition ∧
+    evaluateDayPeriodDeadline .working (some .weather) = .eligible .weather ∧
+    evaluateDayPeriodDeadline .day none = .notBusinessOrWorkingDay := by decide
+end
+end
+
+-- [wave2-corporate-withheld]
+section
+example : CorporateWithheld.matchedCount = 52 := by decide +kernel
+example : CorporateWithheld.withheldCount = 148 := by decide +kernel
+example : CorporateWithheld.classifyPair .match .match = .paired := by decide
+example : CorporateWithheld.classifyPair .qualification .absent = .requiresManualReading := by decide
+example : CorporateWithheld.classifyPair .wording .wording = .requiresManualReading := by decide
+#print axioms HKLaw.CorporateWithheld.corporate_screen_partition
+#print axioms HKLaw.CorporateWithheld.rules_match_summary
+#print axioms HKLaw.CorporateWithheld.withheld_key_is_not_acquittal
+#print axioms HKLaw.CorporateWithheld.no_bucket_is_acquittal
+#print axioms HKLaw.CorporateWithheld.all_withheld_buckets_manual
+#print axioms HKLaw.CorporateWithheld.rare_witnesses_manual
+end
+
+-- [wave2-release-triage]
+section
+example : ReleaseReviewTriage.totalRows = 719 := by decide
+example : ReleaseReviewTriage.cap594BUnlisted.chapter = "594B" := by decide
+example : ReleaseReviewTriage.cap594BUnlisted.target = "594D" := by decide
+example : ReleaseReviewTriage.routeForRedirect "594B" "594D" .chapterUnlisted =
+    .manualHistoricCheck "594B" "594D" := by decide
+#print axioms HKLaw.ReleaseReviewTriage.release_review_totals
+#print axioms HKLaw.ReleaseReviewTriage.unlisted_chapter_not_auto_redirected
+#print axioms HKLaw.ReleaseReviewTriage.cap594B_not_auto_redirected
+#print axioms HKLaw.ReleaseReviewTriage.suspended_distinct_from_repeal
+#print axioms HKLaw.ReleaseReviewTriage.suspended_pairs_checked
+end
+
+-- [wave3-bl-foundations]
+section
+example : HKLaw.ConstitutionalFoundations.responsibleAuthority .foreignAffairs = .cpg ∧
+    HKLaw.ConstitutionalFoundations.responsibleAuthority .publicOrder = .hksar := by decide
+example : HKLaw.ConstitutionalFoundations.lawInForce18 .nationalLaw
+    (some ⟨true, .withinAutonomyLimits, some .legislation, .none, false⟩) = false := by decide
+example : HKLaw.ConstitutionalFoundations.actOfStateCertificateStatus19
+    ⟨true, false, true⟩ = .missingCPGCertifyingDocument := by decide
+example : HKLaw.ConstitutionalFoundations.satisfiesArticle23
+    ⟨true, true, true, true, true, true, true, true⟩ = true ∧
+    HKLaw.ConstitutionalFoundations.satisfiesArticle23
+    ⟨false, true, true, true, true, true, true, true⟩ = false := by decide
+
+#print axioms HKLaw.ConstitutionalFoundations.autonomy_and_cpg_boundary
+#print axioms HKLaw.ConstitutionalFoundations.annexIII_and_emergency18
+#print axioms HKLaw.ConstitutionalFoundations.act_of_state_certificate19
+#print axioms HKLaw.ConstitutionalFoundations.local_security_legislation23
+end
+
+-- [wave3-bl-social]
+section
+example :
+    HKLaw.EducationCultureSocial.educationAutonomyComplies136_137
+      ⟨.languageOfInstruction, true, true, true, true, true, true, false, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.religiousSchoolProtected137
+      ⟨.systemAndAdministration, true, true, true, true, true, true, true, false, true, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.religiousNonSubordinationComplies141_148
+      ⟨true, true, false, true, true, true, true, true⟩
+      ⟨.religiousOrganization, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.religiousNonSubordinationComplies141_148
+      ⟨true, true, false, true, true, true, true, true⟩
+      ⟨.religiousOrganization, false, true, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.socialWelfarePolicyComplies145 ⟨true, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.socialWelfarePolicyComplies145 ⟨true, true, false, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.ngoOverseasTie149
+      ⟨.sports, true, .internationalOrganization, true, true⟩ = .mayMaintainAndDevelopAsHKChina ∧
+    HKLaw.EducationCultureSocial.ngoOverseasTie149
+      ⟨.science, false, .foreignRegion, true, true⟩ = .outsideNgoScope := by
+  decide
+
+#print axioms HKLaw.EducationCultureSocial.education_autonomy136_137
+#print axioms HKLaw.EducationCultureSocial.religious_non_subordination141_148
+#print axioms HKLaw.EducationCultureSocial.social_welfare145
+#print axioms HKLaw.EducationCultureSocial.ngo_overseas_ties149
+end
+
+-- [wave3-bl-amendment]
+section
+#print axioms HKLaw.AmendmentAndAnnexes.amendment_power_and_initiative159
+#print axioms HKLaw.AmendmentAndAnnexes.amendment_basic_policies_floor159_4
+#print axioms HKLaw.AmendmentAndAnnexes.annexIII_scope_and_consultation18_3
+#print axioms HKLaw.AmendmentAndAnnexes.npc_vs_npcsc_competence_split
+
+example :
+    HKLaw.AmendmentAndAnnexes.hksarBillSubmissionMet159 ⟨36, 24, 90, 60, true, true⟩ = true ∧
+    HKLaw.AmendmentAndAnnexes.hksarBillSubmissionMet159 ⟨36, 23, 90, 60, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.amendmentPermissible159
+      ⟨.npc, .stateCouncil, none, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.annexIIIChangeValid18_3 ⟨.npcsc, .add, .defence, true, true⟩ = true ∧
+    HKLaw.AmendmentAndAnnexes.annexIIIChangeValid18_3 ⟨.npcsc, .add, .withinAutonomy, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.mustReferToNPCSC158_3 ⟨true, .cpgAffairs, true, true, false⟩ = true := by
+  decide
+end

@@ -1,0 +1,96 @@
+{
+  "action": "Provide and maintain a working environment for all employed persons at the industrial undertaking that is, so far as is reasonably practicable, safe and without risks to health.",
+  "actor": "Proprietor of an industrial undertaking",
+  "anchor": "s6A_2_e",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "employsPersons": "The proprietor employs persons at that industrial undertaking.",
+    "industrialUndertaking": "The undertaking is an industrial undertaking within the meaning of Cap. 59.",
+    "isProprietor": "The person is a proprietor of the undertaking within the meaning of section 2 of Cap. 59."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text and section 6A(2)'s lead-in preserving the generality of subsection (1). Unlike paragraph (d), paragraph (e) does not repeat the phrase 'under the proprietor's control', so a serious alternative reading concerns off-site or shared working environments. Standard of reasonable practicability remains evaluative.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6A(2)(e)",
+  "quote": {
+    "en": "(e) the provision and maintenance of a working environment for all persons employed by the proprietor at the industrial undertaking that is, so far as is reasonably practicable, safe, and without risks to health.",
+    "zh": "(e) 為其在工業經營中僱用的所有的人提供及保持在合理切實可行範圍內盡量是安全和不會危害健康的工作環境。"
+  },
+  "reason": "Section 6A(2)(e) states that the proprietor's general duty under subsection (1) extends to providing and maintaining a safe, risk-free working environment for all persons employed at the industrial undertaking, so far as is reasonably practicable.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Proprietor of an industrial undertaking employing persons triggers the working environment duty.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employsPersons": false,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Boundary: no persons are employed by the proprietor at the industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "isProprietor": false,
+        "scope": true
+      },
+      "note": "Near miss: actor is not a proprietor under Cap. 59.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "industrialUndertaking": false,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Near miss: premises are not an industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the undertaking is an industrial undertaking is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employsPersons": true,
+        "industrialUndertaking": true,
+        "isProprietor": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "isProprietor",
+    "industrialUndertaking",
+    "employsPersons"
+  ]
+}

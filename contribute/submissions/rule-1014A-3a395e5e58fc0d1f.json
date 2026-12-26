@@ -1,0 +1,152 @@
+{
+  "action": "Continue in office until the next annual church meeting.",
+  "actor": "Lay representative or co-opted member of a church council",
+  "anchor": "s4",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "beforeNextAnnual": "The next annual church meeting has not yet taken place.",
+    "cooptedMember": "The person is a co-opted member on the church council.",
+    "layRep": "The person is a lay representative on the church council.",
+    "vacatedDeath": "The member has died before the next annual church meeting.",
+    "vacatedIncapacity": "The member has become incapable of acting before the next annual church meeting.",
+    "vacatedResignation": "The member has resigned before the next annual church meeting."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Whether 'absence of six months' means continuous absence or unexcused absence, what establishes 'incapacity to act', and ex officio members (the incumbent and senior licensed assistant clergyman) are outside this reading. See regulation 5 for filling casual vacancies.",
+  "mode": "status",
+  "numbers": {
+    "absenceMonths": "Completed months of absence of the member during the term of office."
+  },
+  "pinpoint": "reg. 4",
+  "quote": {
+    "en": "Lay representatives and co-opted members shall continue in office until the next annual church meeting unless in the meanwhile they vacate office by death, absence of six months, incapacity to act or resignation.",
+    "zh": "平信徒代表及增選成員的任期 平信徒代表及增選成員須留任至下次教堂周年會議，但如其間因他們去世、缺席6個月、無能力行事或辭職而致職位出現空缺，則屬例外。"
+  },
+  "reason": "Regulation 4 sets continuation in office until the next annual church meeting as the default rule for lay representatives and co-opted members, subject to four vacating exceptions: death, absence of six months, incapacity to act, or resignation.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "beforeNextAnnual": true,
+        "layRep": true,
+        "scope": true,
+        "vacatedDeath": false,
+        "vacatedIncapacity": false,
+        "vacatedResignation": false
+      },
+      "note": "Near miss on absence exception: 5 months absent, no other vacating event, continues in office.",
+      "numbers": {
+        "absenceMonths": 5
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "beforeNextAnnual": true,
+        "cooptedMember": true,
+        "scope": true
+      },
+      "note": "Boundary: co-opted member absent for exactly 6 months vacates office; other exceptions non-decisive.",
+      "numbers": {
+        "absenceMonths": 6
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "beforeNextAnnual": true,
+        "layRep": true,
+        "scope": true,
+        "vacatedResignation": true
+      },
+      "note": "Lay representative resigns before the next annual church meeting.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "cooptedMember": false,
+        "layRep": false,
+        "scope": true
+      },
+      "note": "Ex officio member who is neither a lay representative nor a co-opted member; timing and exceptions unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "beforeNextAnnual": false,
+        "layRep": true,
+        "scope": true
+      },
+      "note": "The next annual church meeting has already taken place; exception facts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "beforeNextAnnual": true,
+        "layRep": true,
+        "scope": true,
+        "vacatedDeath": false,
+        "vacatedIncapacity": false,
+        "vacatedResignation": false
+      },
+      "note": "Missing decisive input: months of absence not recorded while other exceptions are false.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "beforeNextAnnual": true,
+        "scope": true,
+        "vacatedDeath": false,
+        "vacatedIncapacity": false,
+        "vacatedResignation": false
+      },
+      "note": "Member category (lay representative or co-opted) is unknown.",
+      "numbers": {
+        "absenceMonths": 0
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "beforeNextAnnual": true,
+        "layRep": true,
+        "vacatedDeath": false,
+        "vacatedIncapacity": false,
+        "vacatedResignation": false
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {
+        "absenceMonths": 0
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "any",
+    "vacatedDeath",
+    [
+      "atLeast",
+      "absenceMonths",
+      6
+    ],
+    "vacatedIncapacity",
+    "vacatedResignation"
+  ],
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    [
+      "any",
+      "layRep",
+      "cooptedMember"
+    ],
+    "beforeNextAnnual"
+  ]
+}

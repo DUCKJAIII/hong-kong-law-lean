@@ -1,0 +1,146 @@
+{
+  "action": "Qualifies to form part of the church council as a co-opted member under regulation 2(d).",
+  "actor": "Candidate proposed as a co-opted member of a church council",
+  "anchor": "s2_d",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "councilDecided": "The church council concerned has decided to have co-opted members.",
+    "inHolyOrders": "The person is in holy orders.",
+    "layCommunicant": "The person is an actual lay communicant member of the English-speaking Anglican Church or a church in communion with it."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A (reflecting 31 of 2025 s. 217) and a church council constituted under regulation 1. The engine evaluates atMostShare as unknown if electedLayCount is 0 or if cooptedCount exceeds electedLayCount. Whether a body is a church in communion, and whether 'actual lay communicant' requires recent communion, are outside this model.",
+  "mode": "status",
+  "numbers": {
+    "cooptedCount": "Total number of co-opted members including the proposed appointment.",
+    "electedLayCount": "Number of elected lay representatives on the church council."
+  },
+  "pinpoint": "reg. 2(d)",
+  "quote": {
+    "en": "(d) co-opted members if the church council concerned so decides not exceeding in number one-fifth of the elected lay representatives and being either in holy orders or actual lay communicant members of the English-speaking Anglican Church of either sex or of a church in communion with it;",
+    "zh": "(d) 由有關堂議會決定的增選成員，人數不得超過獲選平信徒代表的人數的五分之一，他們必須擔任聖職或是英語聖公會的實際領聖餐教友(性別不拘)，或是與英語聖公會有連繫的教堂的實際領聖餐教友；"
+  },
+  "reason": "Regulation 2(d) (governed by the opening stem of regulation 2, 'Every church council shall consist of') includes co-opted members if the council so decides, capped at one-fifth of the elected lay representatives, provided they are in holy orders or actual lay communicant members of the English-speaking Anglican Church or a church in communion with it.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": false,
+        "layCommunicant": true,
+        "scope": true
+      },
+      "note": "Boundary: exactly one-fifth (1 of 5) co-opted lay communicant member with council decision.",
+      "numbers": {
+        "cooptedCount": 1,
+        "electedLayCount": 5
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": true,
+        "scope": true
+      },
+      "note": "Candidate in holy orders within the one-fifth cap (2 of 10); lay status is non-decisive.",
+      "numbers": {
+        "cooptedCount": 2,
+        "electedLayCount": 10
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": false,
+        "layCommunicant": true,
+        "scope": true
+      },
+      "note": "Near miss: 2 co-opted members for 5 elected lay representatives exceeds one-fifth.",
+      "numbers": {
+        "cooptedCount": 2,
+        "electedLayCount": 5
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilDecided": false,
+        "scope": true
+      },
+      "note": "Council has not decided to include co-opted members; qualification and counts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": false,
+        "layCommunicant": false,
+        "scope": true
+      },
+      "note": "Candidate is neither in holy orders nor an actual lay communicant; counts left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: number of elected lay representatives is unrecorded.",
+      "numbers": {
+        "cooptedCount": 1
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": true,
+        "scope": true
+      },
+      "note": "Zero elected lay representatives leaves the proportion undefined (unknown).",
+      "numbers": {
+        "cooptedCount": 1,
+        "electedLayCount": 0
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilDecided": true,
+        "inHolyOrders": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {
+        "cooptedCount": 1,
+        "electedLayCount": 5
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "councilDecided",
+    [
+      "any",
+      "inHolyOrders",
+      "layCommunicant"
+    ],
+    [
+      "atMostShare",
+      "cooptedCount",
+      "electedLayCount",
+      1,
+      5
+    ]
+  ]
+}

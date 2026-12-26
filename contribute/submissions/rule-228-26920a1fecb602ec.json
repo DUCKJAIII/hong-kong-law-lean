@@ -1,0 +1,149 @@
+{
+  "action": "Remain amenable to indictment or information for a Cap. 228 summary offence, or to civil action for hurt or damage caused.",
+  "actor": "Any person liable under Cap. 228",
+  "anchor": "s34",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "alreadyPunishedSameOffence": "The person has already been punished for the same offence.",
+    "causedHurtOrDamage": "The person caused hurt or damage.",
+    "civilAction": "Civil proceedings by action are brought for that hurt or damage.",
+    "compensationAlreadyAwarded": "Compensation has already been awarded for that hurt or damage.",
+    "indictmentOrInformation": "Proceedings are brought by indictment or information for that offence.",
+    "summaryOffenceUnderCap228": "The offence is made punishable on summary conviction by Cap. 228."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Couples each proviso to its corresponding limb so double punishment does not bar an unrelated civil claim and a compensation award does not bar indictment. Whether 'no person be punished twice' bars a fresh prosecution versus only a second penalty under autrefois convict rules requires separate legal analysis.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 34",
+  "quote": {
+    "en": "Nothing in this Ordinance shall be construed to prevent any person from being indicted or from being proceeded against by indictment or information for any offence made punishable on summary conviction by this Ordinance, or to prevent any person from being liable to be proceeded against by action for any hurt or damage caused by him: Provided, nevertheless, that no person be punished twice for the same offence, and provided that no compensation has been awarded for such hurt or damage.",
+    "zh": "本條例的任何規定，均不得解釋為可免除任何人在犯了根據本條例循簡易程序定罪後可予處罰的罪行時接受公訴，或免除任何人犯了上述罪行時循公訴程序或以告發形式被起訴，亦不得解釋為可免除任何人因其導致的損傷或損壞而被起訴： 但任何人均不得因同一罪行而被處罰兩次，而有關的損傷或損壞亦必須是未經補償的。"
+  },
+  "reason": "Section 34 preserves criminal indictment/information proceedings for offences punishable on summary conviction under Cap. 228 and civil actions for hurt or damage caused, subject to the provisos against double punishment for the same offence and prior award of compensation for such hurt or damage.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "alreadyPunishedSameOffence": false,
+        "civilAction": false,
+        "indictmentOrInformation": true,
+        "scope": true,
+        "summaryOffenceUnderCap228": true
+      },
+      "note": "Indictment brought for a Cap. 228 summary offence where the person has not yet been punished.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "causedHurtOrDamage": true,
+        "civilAction": true,
+        "compensationAlreadyAwarded": false,
+        "indictmentOrInformation": false,
+        "scope": true
+      },
+      "note": "Civil action for hurt or damage where no compensation has been awarded.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "alreadyPunishedSameOffence": true,
+        "civilAction": false,
+        "indictmentOrInformation": true,
+        "scope": true,
+        "summaryOffenceUnderCap228": true
+      },
+      "note": "Indictment proviso: person has already been punished for the same offence.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "causedHurtOrDamage": true,
+        "civilAction": true,
+        "compensationAlreadyAwarded": true,
+        "indictmentOrInformation": false,
+        "scope": true
+      },
+      "note": "Civil proviso: compensation has already been awarded for that hurt or damage.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "civilAction": false,
+        "indictmentOrInformation": true,
+        "scope": true,
+        "summaryOffenceUnderCap228": false
+      },
+      "note": "Near miss: indictment concerns an offence not made punishable on summary conviction by Cap. 228.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "civilAction": false,
+        "indictmentOrInformation": true,
+        "scope": true,
+        "summaryOffenceUnderCap228": true
+      },
+      "note": "Prior punishment for the same offence has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "causedHurtOrDamage": true,
+        "civilAction": true,
+        "indictmentOrInformation": false,
+        "scope": true
+      },
+      "note": "Whether compensation was previously awarded for the hurt or damage is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "alreadyPunishedSameOffence": false,
+        "civilAction": false,
+        "indictmentOrInformation": true,
+        "summaryOffenceUnderCap228": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "any",
+    [
+      "all",
+      "indictmentOrInformation",
+      "alreadyPunishedSameOffence"
+    ],
+    [
+      "all",
+      "civilAction",
+      "compensationAlreadyAwarded"
+    ]
+  ],
+  "version": "2026-05-14",
+  "when": [
+    "any",
+    [
+      "all",
+      "summaryOffenceUnderCap228",
+      "indictmentOrInformation"
+    ],
+    [
+      "all",
+      "causedHurtOrDamage",
+      "civilAction"
+    ]
+  ]
+}

@@ -1,0 +1,115 @@
+{
+  "action": "Wear a uniform the person is not entitled to wear, or dress so closely resembling it as to be calculated to deceive.",
+  "actor": "Any person",
+  "anchor": "s21_1",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "commissionerConsent": "The Commissioner of Police has consented to the wearing.",
+    "deceptivelyResemblingDress": "The person wears dress so closely resembling a s. 21(2) uniform as to be calculated to deceive.",
+    "performerInPublicEntertainment": "The wearing is by a performer in a public entertainment.",
+    "unentitledUniform": "The person wears a s. 21(2) uniform which the person is not entitled to wear."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Whether an outfit is a 'uniform' is governed by s. 21(2) (covering the Chinese People's Liberation Army, Government Flying Service, Hong Kong Police Force, Auxiliary Police Force, or statutory forces, including accoutrements). Whether dress is 'calculated to deceive' is evaluative.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 21(1)",
+  "quote": {
+    "en": "(1) Any person who wears a uniform which he is not entitled to wear or any dress so closely resembling the same as to be calculated to deceive shall be liable to a fine at level 1 or to imprisonment for 6 months: (Amended E.R. 1 of 2021) Provided that the wearing of any uniform or dress by a performer in any public entertainment with the consent of the Commissioner of Police shall not constitute an offence against this section.",
+    "zh": "(1) 任何人穿着其並無資格穿着的制服，或穿着非常類似該種制服的衣服而刻意欺騙他人，可處第1級罰款或監禁6個月： (編輯修訂——2021年第1號編輯修訂紀錄) 但如獲得警務處處長的同意，演員在任何公眾娛樂節目中穿着任何制服或衣服，則不構成本條所訂罪行。"
+  },
+  "reason": "Section 21(1) prohibits wearing a designated uniform without entitlement or dress so closely resembling it as to be calculated to deceive, subject to a proviso for performers in public entertainment with the consent of the Commissioner of Police.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "deceptivelyResemblingDress": false,
+        "performerInPublicEntertainment": false,
+        "scope": true,
+        "unentitledUniform": true
+      },
+      "note": "Non-entitled person wearing a s. 21(2) police uniform outside any public entertainment.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "commissionerConsent": false,
+        "deceptivelyResemblingDress": true,
+        "performerInPublicEntertainment": true,
+        "scope": true,
+        "unentitledUniform": false
+      },
+      "note": "Near miss: performer wearing deceptive look-alike dress in public entertainment without Police Commissioner consent.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "commissionerConsent": true,
+        "deceptivelyResemblingDress": false,
+        "performerInPublicEntertainment": true,
+        "scope": true,
+        "unentitledUniform": true
+      },
+      "note": "Performer wearing a uniform in a public entertainment with the consent of the Commissioner of Police.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "deceptivelyResemblingDress": false,
+        "scope": true,
+        "unentitledUniform": false
+      },
+      "note": "Boundary: person either entitled to wear the uniform or wearing dress not calculated to deceive.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "deceptivelyResemblingDress": false,
+        "performerInPublicEntertainment": true,
+        "scope": true,
+        "unentitledUniform": true
+      },
+      "note": "Performer status confirmed, but consent of the Commissioner of Police is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "performerInPublicEntertainment": false,
+        "scope": true,
+        "unentitledUniform": false
+      },
+      "note": "Not wearing an actual uniform; whether the dress is calculated to deceive is undetermined.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "deceptivelyResemblingDress": false,
+        "performerInPublicEntertainment": false,
+        "unentitledUniform": true
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "all",
+    "performerInPublicEntertainment",
+    "commissionerConsent"
+  ],
+  "version": "2026-05-14",
+  "when": [
+    "any",
+    "unentitledUniform",
+    "deceptivelyResemblingDress"
+  ]
+}

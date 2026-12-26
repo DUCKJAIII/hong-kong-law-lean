@@ -1,0 +1,89 @@
+{
+  "action": "Be guilty of an offence and liable on conviction to a fine of $150,000.",
+  "actor": "Person employed at an industrial undertaking who contravenes section 6B(1)",
+  "anchor": "s6B_2",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "contravenedSection6B1": "The person contravened a duty under section 6B(1)(a) or (b).",
+    "employedAtUndertaking": "The person is employed at an industrial undertaking within the meaning of Cap. 59."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text, where the stated maximum fine remains $150,000 (amended by 40 of 1997 s. 3; Ordinance 5 of 2023 did not raise this penalty in this snapshot). Subsection (2) carries no imprisonment penalty. Contravention presupposes the person was at work under section 6C when breaching subsection (1). Prosecution and sentencing discretion remain external.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6B(2)",
+  "quote": {
+    "en": "(2) A person who contravenes subsection (1) commits an offence and is liable on conviction to a fine of $150,000.",
+    "zh": "(2) 任何人違反第(1)款的規定，即屬犯罪，一經定罪，可處罰款$150,000。"
+  },
+  "reason": "Section 6B(2) attaches offence status and a maximum fine of $150,000 on conviction to any contravention of the employee duties in section 6B(1).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenedSection6B1": true,
+        "employedAtUndertaking": true,
+        "scope": true
+      },
+      "note": "Employed person contravening section 6B(1) commits the subsection (2) offence.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contravenedSection6B1": false,
+        "employedAtUndertaking": true,
+        "scope": true
+      },
+      "note": "Boundary: no contravention of section 6B(1) occurred.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": false,
+        "scope": true
+      },
+      "note": "Near miss: person is not employed at an industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether section 6B(1) was contravened is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSection6B1": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: employment status at an industrial undertaking is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSection6B1": true,
+        "employedAtUndertaking": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "employedAtUndertaking",
+    "contravenedSection6B1"
+  ]
+}

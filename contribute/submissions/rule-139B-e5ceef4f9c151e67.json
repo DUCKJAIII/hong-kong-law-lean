@@ -1,0 +1,107 @@
+{
+  "action": "Commit an offence and be liable on conviction to a fine at level 6.",
+  "actor": "Any person",
+  "anchor": "s13_1",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "contravenesReg11": "The person contravenes regulation 11 (hawking an animal or bird).",
+    "contravenesReg12": "The person contravenes regulation 12 (selling an unweaned animal).",
+    "contravenesReg41a": "The person contravenes regulation 4(1)(a) (trading without licence or exemption).",
+    "contravenesReg4A": "The person contravenes regulation 4A (possessing quails for sale with other birds).",
+    "contravenesReg4AA1a": "The person contravenes regulation 4AA(1)(a) (acting as dog breeder without licence).",
+    "contravenesReg4AAB": "The person contravenes regulation 4AAB (keeping excess female breeding dogs).",
+    "contravenesReg5H2": "The person contravenes regulation 5H(2) (selling or offering dog without one-off permit)."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. Whether an underlying contravention occurred is evaluated under each referenced regulation separately. The monetary value of a level 6 fine is set externally in Schedule 8 to the Criminal Procedure Ordinance (Cap. 221). Prosecution standards and general defences are outside this rule.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "reg. 13(1)",
+  "quote": {
+    "en": "(1) Any person who contravenes regulation 4(1)(a), 4AA(1)(a), 4AAB, 4A, 5H(2), 11 or 12 commits an offence and is liable on conviction to a fine at level 6.",
+    "zh": "(1) 任何人違反第4(1)(a)、4AA(1)(a)、4AAB、4A、5H(2)、11或12條，即屬犯罪，一經定罪，可處第6級罰款。"
+  },
+  "reason": "Regulation 13(1) creates the criminal offence and maximum penalty (level 6 fine on conviction) for contravening any of the seven listed prohibitions or licensing rules.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenesReg12": true,
+        "scope": true
+      },
+      "note": "Single contravention of regulation 12 engages the level 6 fine offence.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenesReg4AAB": true,
+        "scope": true
+      },
+      "note": "Single contravention of regulation 4AAB engages the level 6 fine offence.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contravenesReg11": false,
+        "contravenesReg12": false,
+        "contravenesReg41a": false,
+        "contravenesReg4A": false,
+        "contravenesReg4AA1a": false,
+        "contravenesReg4AAB": false,
+        "contravenesReg5H2": false,
+        "scope": true
+      },
+      "note": "None of the seven listed provisions are contravened.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenesReg11": false,
+        "contravenesReg41a": false,
+        "contravenesReg4A": false,
+        "contravenesReg4AA1a": false,
+        "contravenesReg4AAB": false,
+        "contravenesReg5H2": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: six provisions cleared but regulation 12 remains unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenesReg4A": true,
+        "scope": true
+      },
+      "note": "Single contravention of regulation 4A engages the level 6 fine offence.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenesReg11": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "any",
+    "contravenesReg41a",
+    "contravenesReg4AA1a",
+    "contravenesReg4AAB",
+    "contravenesReg4A",
+    "contravenesReg5H2",
+    "contravenesReg11",
+    "contravenesReg12"
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "action": "Specify the permitted number of female dogs for breeding purposes in a dog breeder licence (category A).",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5B_2",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "categoryALicence": "The decision concerns specifying female dogs under a dog breeder licence (category A)."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. This rule models only the statutory ceiling on the number specified in a category A licence; category B licences (regulation 5C), individual eligibility (regulation 5E), and the single-licence-per-individual rule (regulation 5B(6)) apply separately.",
+  "mode": "power",
+  "numbers": {
+    "specifiedFemaleDogs": "Number of female dogs proposed to be specified in the licence."
+  },
+  "pinpoint": "reg. 5B(2)",
+  "quote": {
+    "en": "For subsection (1)(a), the Director may specify up to 4 female dogs.",
+    "zh": "就第(1)(a)款而言，署長可指明最多4頭雌性狗隻。"
+  },
+  "reason": "Regulation 5B(2) empowers the Director, when granting or renewing a category A dog breeder licence under regulation 5B(1)(a), to specify up to a maximum of 4 female dogs.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "categoryALicence": true,
+        "scope": true
+      },
+      "note": "Boundary: Director specifies the statutory maximum of 4 female dogs.",
+      "numbers": {
+        "specifiedFemaleDogs": 4
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "categoryALicence": true,
+        "scope": true
+      },
+      "note": "Director specifies 1 female dog, within the permitted ceiling.",
+      "numbers": {
+        "specifiedFemaleDogs": 1
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "categoryALicence": true,
+        "scope": true
+      },
+      "note": "Near miss: specifying 5 female dogs exceeds the category A cap of 4.",
+      "numbers": {
+        "specifiedFemaleDogs": 5
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "categoryALicence": false,
+        "scope": true
+      },
+      "note": "Decision concerns another licence type such as category B rather than category A.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "categoryALicence": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: proposed number of female dogs is unspecified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the application is for a category A licence is unchecked.",
+      "numbers": {
+        "specifiedFemaleDogs": 3
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "categoryALicence": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "specifiedFemaleDogs": 4
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "categoryALicence",
+    [
+      "atMost",
+      "specifiedFemaleDogs",
+      4
+    ]
+  ]
+}

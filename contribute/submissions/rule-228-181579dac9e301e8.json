@@ -1,0 +1,148 @@
+{
+  "action": "Discharge a cannon or firearm again within 200 metres of a dwelling house or motor road after being warned of annoyance.",
+  "actor": "Any person",
+  "anchor": "s14",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "causedAnnoyance": "The discharge is to the annoyance of an inhabitant or passer-by.",
+    "dischargedAgainAfterWarning": "After being warned of that annoyance, the person again discharges such a weapon.",
+    "dischargedWeapon": "The person discharges a cannon or firearm.",
+    "lawfulAuthorityOrExcuse": "The person has lawful authority or excuse."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. XML spelling caveat (REPORT.md s. 5): the English XML prints 'level l' (lowercase letter L) where the Chinese text prints '第1級罰款' (numeral 1); the statutory quote is preserved verbatim pending verified-copy check. Integer metre input assumes no fractional boundary rounding between 200.0 and 201.0 m.",
+  "mode": "prohibition",
+  "numbers": {
+    "distanceMetres": "Distance in metres from the discharge point to the nearest dwelling house or motor road."
+  },
+  "pinpoint": "s. 14",
+  "quote": {
+    "en": "Any person who without lawful authority or excuse discharges any cannon or firearm within 200 metres of any dwelling house or any motor road to the annoyance of any inhabitant or passer-by, and who, after being warned of such annoyance, again so discharges any such weapon shall be liable to a fine at level l.",
+    "zh": "任何人無合法權限或解釋而在任何住宅或行車道路200米範圍內發炮或發射火器，以致對任何居民或路人造成煩擾，並且在引起此項煩擾而遭警告後，仍再發炮或發射火器者，可處第1級罰款。"
+  },
+  "reason": "Section 14 prohibits discharging a cannon or firearm within 200 metres of a dwelling house or motor road to the annoyance of any inhabitant or passer-by and discharging such a weapon again after being warned of that annoyance, unless done with lawful authority or excuse.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "lawfulAuthorityOrExcuse": false,
+        "scope": true
+      },
+      "note": "Boundary: repeat discharge at exactly 200 m after warning, causing annoyance without excuse.",
+      "numbers": {
+        "distanceMetres": 200
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "lawfulAuthorityOrExcuse": true,
+        "scope": true
+      },
+      "note": "Repeat discharge within 200 m carried out with lawful authority or excuse.",
+      "numbers": {
+        "distanceMetres": 50
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "scope": true
+      },
+      "note": "Near miss: discharge point is 201 m from the nearest dwelling house and motor road.",
+      "numbers": {
+        "distanceMetres": 201
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": false,
+        "dischargedWeapon": true,
+        "scope": true
+      },
+      "note": "Near miss: first discharge only; no repeat discharge after warning of annoyance.",
+      "numbers": {
+        "distanceMetres": 100
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "causedAnnoyance": false,
+        "dischargedAgainAfterWarning": false,
+        "dischargedWeapon": true,
+        "scope": true
+      },
+      "note": "Discharge did not cause annoyance to any inhabitant or passer-by.",
+      "numbers": {
+        "distanceMetres": 100
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "lawfulAuthorityOrExcuse": false,
+        "scope": true
+      },
+      "note": "Distance to the nearest dwelling house or motor road has not been measured.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "scope": true
+      },
+      "note": "Whether lawful authority or excuse applied is unverified.",
+      "numbers": {
+        "distanceMetres": 120
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "causedAnnoyance": true,
+        "dischargedAgainAfterWarning": true,
+        "dischargedWeapon": true,
+        "lawfulAuthorityOrExcuse": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {
+        "distanceMetres": 100
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": "lawfulAuthorityOrExcuse",
+  "version": "2026-05-14",
+  "when": [
+    "all",
+    "dischargedWeapon",
+    [
+      "atMost",
+      "distanceMetres",
+      200
+    ],
+    "causedAnnoyance",
+    "dischargedAgainAfterWarning"
+  ]
+}

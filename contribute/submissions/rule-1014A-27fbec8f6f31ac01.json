@@ -1,0 +1,142 @@
+{
+  "action": "Appoint another qualified person to act in the vacating member's place until the next annual church meeting.",
+  "actor": "Remaining members of a church council",
+  "anchor": "s5",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "councilMember": "The vacating person is a lay representative or co-opted member on the church council.",
+    "death": "The member has died.",
+    "incapacity": "The member has become incapable of acting.",
+    "qualifiedReplacement": "The proposed appointee is a qualified person other than the vacating member.",
+    "resignation": "The member has resigned."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A (31 of 2025 s. 218). Qualification requirements for lay representatives and co-opted members come from regulation 2(c)-(d) and prior consent to serve where applicable. Voting procedure for the remaining members is governed by the Appendix rules of procedure.",
+  "mode": "power",
+  "numbers": {
+    "absenceMonths": "Completed months of absence of the member."
+  },
+  "pinpoint": "reg. 5",
+  "quote": {
+    "en": "In the event of death, absence for a period of six months, incapacity to act or resignation of any lay representative or co-opted member on a church council the remaining members may appoint some other qualified person to act in his or her place until the next annual church meeting.",
+    "zh": "如堂議會的平信徒代表或增選成員去世、缺席6個月、無能力行事或辭職，則其餘眾成員可委任其他合資格的人代替該人行事，直至下次教堂周年會議為止。"
+  },
+  "reason": "Regulation 5 empowers the remaining church council members to fill a casual vacancy caused by death, absence for six months, incapacity to act, or resignation of any lay representative or co-opted member by appointing another qualified person until the next annual church meeting.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "councilMember": true,
+        "qualifiedReplacement": true,
+        "resignation": true,
+        "scope": true
+      },
+      "note": "Resignation of a council member with a qualified replacement; other vacancy triggers non-decisive.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "councilMember": true,
+        "death": false,
+        "incapacity": false,
+        "qualifiedReplacement": true,
+        "resignation": false,
+        "scope": true
+      },
+      "note": "Boundary: absence for exactly 6 months empowers appointment of a qualified replacement.",
+      "numbers": {
+        "absenceMonths": 6
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilMember": true,
+        "death": false,
+        "incapacity": false,
+        "qualifiedReplacement": true,
+        "resignation": false,
+        "scope": true
+      },
+      "note": "Near miss: absence of 5 months with no death, incapacity, or resignation.",
+      "numbers": {
+        "absenceMonths": 5
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilMember": true,
+        "qualifiedReplacement": false,
+        "scope": true
+      },
+      "note": "Proposed replacement is not qualified; specific vacancy trigger left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilMember": false,
+        "scope": true
+      },
+      "note": "Person is not a lay representative or co-opted member; replacement and triggers unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMember": true,
+        "death": false,
+        "incapacity": false,
+        "qualifiedReplacement": true,
+        "resignation": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: absence duration unrecorded while other vacancy causes are false.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMember": true,
+        "death": true,
+        "scope": true
+      },
+      "note": "Vacancy occurred by death, but qualification of proposed appointee is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMember": true,
+        "death": true,
+        "qualifiedReplacement": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "councilMember",
+    "qualifiedReplacement",
+    [
+      "any",
+      "death",
+      [
+        "atLeast",
+        "absenceMonths",
+        6
+      ],
+      "incapacity",
+      "resignation"
+    ]
+  ]
+}

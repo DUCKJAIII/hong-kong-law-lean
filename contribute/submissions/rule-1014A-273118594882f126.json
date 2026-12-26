@@ -1,0 +1,105 @@
+{
+  "action": "The appointment or dismissal is invalid.",
+  "actor": "Appointment or dismissal of a clergyman under regulation 8(c)",
+  "anchor": "s8_c",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "bishopWrittenApproval": "The Bishop has approved the appointment or dismissal in writing.",
+    "clergyman": "The person being appointed or dismissed is a clergyman.",
+    "jointCouncilAction": "The act is an appointment or dismissal exercised jointly by the church council and the incumbent under regulation 8(c)."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A (31 of 2025 s. 219). This models only the closing validity proviso in regulation 8(c), not the power to pay salaries (which requires trustee delegation) or employment-law consequences outside Cap. 1014A. Whether a person is a 'clergyman' and whether a document constitutes 'written approval by the Bishop' may require external verification.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "reg. 8(c)",
+  "quote": {
+    "en": "Provided that no appointment or dismissal of a clergyman shall be valid unless approved in writing by the Bishop;",
+    "zh": "但除非獲主教書面批准，否則任何聖品人的任用或罷免均屬無效；"
+  },
+  "reason": "The proviso to regulation 8(c) renders any appointment or dismissal of a clergyman invalid unless approved in writing by the Bishop. Oral approval does not satisfy the proviso.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "bishopWrittenApproval": false,
+        "clergyman": true,
+        "jointCouncilAction": true,
+        "scope": true
+      },
+      "note": "Joint appointment or dismissal of a clergyman without written Bishop approval (including oral-only approval).",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "bishopWrittenApproval": true,
+        "clergyman": true,
+        "jointCouncilAction": true,
+        "scope": true
+      },
+      "note": "Written approval from the Bishop satisfies the proviso, excluding invalidity.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "clergyman": false,
+        "jointCouncilAction": true,
+        "scope": true
+      },
+      "note": "Near miss: appointment or dismissal of a lay organist or subordinate official; Bishop approval left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "jointCouncilAction": false,
+        "scope": true
+      },
+      "note": "Action is not exercised under regulation 8(c); clergyman status and approval left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "clergyman": true,
+        "jointCouncilAction": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: written Bishop approval record has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "bishopWrittenApproval": false,
+        "jointCouncilAction": true,
+        "scope": true
+      },
+      "note": "Whether the appointee is a clergyman is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "bishopWrittenApproval": false,
+        "clergyman": true,
+        "jointCouncilAction": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "bishopWrittenApproval",
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "jointCouncilAction",
+    "clergyman"
+  ]
+}

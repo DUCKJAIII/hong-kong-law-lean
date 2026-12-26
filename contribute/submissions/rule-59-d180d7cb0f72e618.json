@@ -1,0 +1,104 @@
+{
+  "action": "Co-operate with the proprietor or other person so far as is necessary to enable a statutory health and safety duty or requirement under Cap. 59 to be performed or complied with.",
+  "actor": "Person employed at an industrial undertaking",
+  "anchor": "s6B_1_b",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "cooperationNecessary": "Co-operation by the employed person is necessary to enable that duty or requirement to be performed or complied with.",
+    "employedAtUndertaking": "The person is employed at an industrial undertaking within the meaning of Cap. 59.",
+    "statutoryDutyApplies": "Cap. 59 imposes a duty or requirement on the proprietor or another person to secure the health and safety of persons employed at the undertaking.",
+    "whileAtWork": "The person is at work, meaning in the course of employment under section 6C."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text and section 6C's meaning of 'at work'. Applies only to duties imposed by 'this Ordinance' (Cap. 59, including regulations made under it), not purely internal workplace policies exceeding statutory requirements. What co-operation is 'necessary' is fact-sensitive.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6B(1)(b)",
+  "quote": {
+    "en": "(b) as regards any duty or requirement imposed on a proprietor of the industrial undertaking or on any other person by this Ordinance for securing the health and safety of persons employed at the industrial undertaking, to co-operate with the proprietor or other person so far as is necessary to enable that duty or requirement to be performed or complied with.",
+    "zh": "(b) 在本條例為確保工業經營中受僱的人的健康及安全，而施加於工業經營的東主或任何其他人的責任或規定方面，在有需要的範圍內，盡量與東主或該等其他人合作，使該責任或規定得以執行或遵從。"
+  },
+  "reason": "Section 6B(1)(b) requires employed persons, while at work, to co-operate with a proprietor or other duty-holder to the extent necessary for a Cap. 59 health and safety duty or requirement to be performed or complied with.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "cooperationNecessary": true,
+        "employedAtUndertaking": true,
+        "scope": true,
+        "statutoryDutyApplies": true,
+        "whileAtWork": true
+      },
+      "note": "Employed person at work where co-operation is necessary for a Cap. 59 duty engages s. 6B(1)(b).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "cooperationNecessary": false,
+        "employedAtUndertaking": true,
+        "scope": true,
+        "statutoryDutyApplies": true,
+        "whileAtWork": true
+      },
+      "note": "Boundary: co-operation is not necessary to enable performance or compliance.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "statutoryDutyApplies": false,
+        "whileAtWork": true
+      },
+      "note": "Near miss: no statutory duty or requirement under Cap. 59 applies.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "whileAtWork": false
+      },
+      "note": "Near miss: person is not at work under section 6C.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "employedAtUndertaking": true,
+        "scope": true,
+        "statutoryDutyApplies": true,
+        "whileAtWork": true
+      },
+      "note": "Missing decisive observation: whether co-operation is necessary is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "cooperationNecessary": true,
+        "employedAtUndertaking": true,
+        "statutoryDutyApplies": true,
+        "whileAtWork": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "employedAtUndertaking",
+    "whileAtWork",
+    "statutoryDutyApplies",
+    "cooperationNecessary"
+  ]
+}

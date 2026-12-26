@@ -1,0 +1,136 @@
+{
+  "action": "Grant a licence to an individual, or renew a licence held by an individual.",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5E_1",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "grantOrRenewal": "The Director is deciding whether to grant or renew a regulated licence.",
+    "individualApplicant": "The applicant or existing licensee is an individual rather than a body corporate or partnership.",
+    "satisfiedSuitablePerson": "The individual satisfies the Director that the individual is a suitable person to hold the licence."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and a licence under regulation 5, 5B or 5C. Suitability is an evaluative determination guided by regulation 5E(2). Applications by bodies corporate or partnerships are governed instead by regulation 5F.",
+  "mode": "prohibition",
+  "numbers": {
+    "applicantAge": "Applicant's age in completed years on the date of application."
+  },
+  "pinpoint": "reg. 5E(1)",
+  "quote": {
+    "en": "The Director must not grant a licence to an individual, or renew a licence held by an individual, unless— (a) the individual has attained the age of 18 years at the date of application for the licence; and (b) the individual satisfies the Director that the individual is a suitable person to hold the licence.",
+    "zh": "除非符合以下情況，否則署長不得向任何個人批給牌照，或將任何個人持有的牌照續期 —— (a) 該人在申請牌照當日，已滿18歲；及 (b) 該人令署長信納，該人是持有該牌照的適當人選。"
+  },
+  "reason": "Regulation 5E(1) bars the Director from granting or renewing a licence (under regulation 5, 5B or 5C) for an individual unless the applicant has reached 18 on the application date and satisfies the Director of suitability.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "satisfiedSuitablePerson": true,
+        "scope": true
+      },
+      "note": "Near miss: suitable individual aged 17 on the application date is barred from grant.",
+      "numbers": {
+        "applicantAge": 17
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "satisfiedSuitablePerson": false,
+        "scope": true
+      },
+      "note": "Adult applicant who fails to satisfy the Director of suitability is barred.",
+      "numbers": {
+        "applicantAge": 25
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "satisfiedSuitablePerson": true,
+        "scope": true
+      },
+      "note": "Boundary: applicant aged exactly 18 who satisfies suitability lifts the prohibition.",
+      "numbers": {
+        "applicantAge": 18
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "individualApplicant": false,
+        "scope": true
+      },
+      "note": "Applicant is a body corporate or partnership governed by regulation 5F.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "grantOrRenewal": false,
+        "scope": true
+      },
+      "note": "No licence grant or renewal decision is pending.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: Director's suitability determination is pending.",
+      "numbers": {
+        "applicantAge": 18
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "satisfiedSuitablePerson": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: applicant's age on the application date is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "grantOrRenewal": true,
+        "individualApplicant": true,
+        "satisfiedSuitablePerson": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "applicantAge": 17
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "all",
+    [
+      "atLeast",
+      "applicantAge",
+      18
+    ],
+    "satisfiedSuitablePerson"
+  ],
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "individualApplicant",
+    "grantOrRenewal"
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "action": "Establish and maintain a register or registers for the purposes of subsection (7)(c) in such form as is specified by the Commissioner.",
+  "actor": "Proprietor of a relevant industrial undertaking",
+  "anchor": "s6BA_8",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "forSubsection7cPurpose": "The register or registers are for the purposes of recording statements under subsection (7)(c).",
+    "formSpecifiedByCommissioner": "The Commissioner has specified a form for the subsection (7)(c) register.",
+    "onOrAfterAppointedDay": "The day is on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (8).",
+    "proprietorOfRelevantUndertaking": "The actor is a proprietor of a relevant industrial undertaking as defined in subsection (1)."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and Cap. 59AH (appointed day 1 May 2001 under s. 6BA(17)). A serious alternative reading treats the duty to establish and maintain a register as arising unconditionally on and after 1 May 2001, with the purpose and specified-form phrases describing how compliance is measured rather than separate trigger gates. Does not decide whether any particular register complies in fact or whether removal breaches paragraph (8)(b).",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(8)(a)",
+  "quote": {
+    "en": "On and after the appointed day, every proprietor of a relevant industrial undertaking shall— (a) establish and maintain a register or registers for the purposes of subsection (7)(c) in such form as is specified by the Commissioner;",
+    "zh": "自指定當日開始，有關工業經營的東主 —— (a) 須為施行第(7)(c)款按處長指明的形式設立及備存紀錄冊；"
+  },
+  "reason": "Paragraph (8)(a) imposes a continuing duty on every proprietor of a relevant industrial undertaking, starting on 1 May 2001 (Cap. 59AH), to establish and maintain a register or registers for subsection (7)(c) statements in the form specified by the Commissioner.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "register",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "forSubsection7cPurpose": true,
+        "formSpecifiedByCommissioner": true,
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true,
+        "scope": true
+      },
+      "note": "On or after 1 May 2001, relevant proprietor, Commissioner-specified form exists, and register is for subsection (7)(c).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "onOrAfterAppointedDay": false,
+        "scope": true
+      },
+      "note": "Boundary: before 1 May 2001, the appointed day under Cap. 59AH.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "proprietorOfRelevantUndertaking": false,
+        "scope": true
+      },
+      "note": "The actor is not a proprietor of a relevant industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "formSpecifiedByCommissioner": false,
+        "scope": true
+      },
+      "note": "No form has been specified by the Commissioner for the register.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "forSubsection7cPurpose": false,
+        "scope": true
+      },
+      "note": "The register is maintained for a different purpose rather than subsection (7)(c).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forSubsection7cPurpose": true,
+        "formSpecifiedByCommissioner": true,
+        "proprietorOfRelevantUndertaking": true,
+        "scope": true
+      },
+      "note": "Whether the relevant date is on or after 1 May 2001 has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forSubsection7cPurpose": true,
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true,
+        "scope": true
+      },
+      "note": "Whether the Commissioner has specified a form for the register is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forSubsection7cPurpose": true,
+        "formSpecifiedByCommissioner": true,
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "onOrAfterAppointedDay",
+    "proprietorOfRelevantUndertaking",
+    "formSpecifiedByCommissioner",
+    "forSubsection7cPurpose"
+  ]
+}

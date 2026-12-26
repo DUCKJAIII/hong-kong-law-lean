@@ -1,0 +1,96 @@
+{
+  "action": "Furnish to the annual church meeting under regulation 17 an account made up to 31 December of the preceding year showing income and expenditure and a statement of remaining funds and property, if any.",
+  "actor": "Church council",
+  "anchor": "s9",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "annualMeetingHeld": "An annual church meeting is held as provided for in regulation 17.",
+    "churchCouncil": "The body is a church council under regulation 1.",
+    "precedingYearEnded": "The year ending 31 December immediately preceding that annual church meeting has concluded."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. Covers only the first sentence of regulation 9. Separate obligations in the remaining sentences — auditing, the report on fabric, goods and ornaments, approval at the meeting or adjournment, signature by the chairman, publication/affixing, and furnishing a copy to the trustees — are not modelled here.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 9",
+  "quote": {
+    "en": "Every church council shall furnish to the annual church meeting as provided for in regulation 17 an account made up to the 31st December in the year immediately preceding such meeting setting out the income and expenditure of the church council during the year together with a statement of the funds and property, if any, remaining in its hands at the date of the account.",
+    "zh": "每個堂議會須向第17條所規定的教堂周年會議，提交緊接會議之前一年截至12月31日為止的帳目，列明堂議會在該年度的收支，並連同一份列明該議會在帳目日期持有的資金及財產(如有的話)的報表。"
+  },
+  "reason": "The first sentence of regulation 9 obliges every church council to furnish to the regulation 17 annual church meeting an account made up to 31 December of the preceding year setting out income and expenditure, together with a statement of remaining funds and property, if any.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "annualMeetingHeld": true,
+        "churchCouncil": true,
+        "precedingYearEnded": true,
+        "scope": true
+      },
+      "note": "Church council preparing accounts for a regulation 17 annual church meeting after 31 December of the preceding year.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeetingHeld": false,
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Near miss: special church meeting rather than an annual church meeting under regulation 17; year-end unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": false,
+        "scope": true
+      },
+      "note": "Body is not a church council under regulation 1; meeting and year-end left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeetingHeld": true,
+        "churchCouncil": true,
+        "precedingYearEnded": false,
+        "scope": true
+      },
+      "note": "Boundary: preceding 31 December accounting period has not yet concluded.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeetingHeld": true,
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the preceding 31 December period has closed is unstated.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeetingHeld": true,
+        "churchCouncil": true,
+        "precedingYearEnded": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "churchCouncil",
+    "annualMeetingHeld",
+    "precedingYearEnded"
+  ]
+}
