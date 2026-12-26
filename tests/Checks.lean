@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : EmploymentTermination.lawfulTermination57 ⟨true, false, 12, none, none⟩ .cap59Subsection5bAlone = false := by decide
+example : EmploymentTermination.statutoryPayment ⟨60, true, true, true⟩ = .none := by decide
 end
+
+#print axioms HKLaw.EmploymentTermination.cap59_6ba19_requires_cap57_route
+#print axioms HKLaw.EmploymentTermination.probation_and_continuous_boundaries
+#print axioms HKLaw.EmploymentTermination.no_double_recovery_and_s9_bar
+#print axioms HKLaw.EmploymentTermination.severance_lsp_thresholds
