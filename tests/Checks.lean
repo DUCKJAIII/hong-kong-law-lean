@@ -198,6 +198,17 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Qualifications.Transfer.noNewRight
 #print axioms HKLaw.Qualifications.Estate.differentReadings
 #print axioms HKLaw.LocalScope.Snapshot.totals
+
+example : ReleaseReviewTriage.totalRows = 719 := by decide
+example : ReleaseReviewTriage.cap594BUnlisted.chapter = "594B" := by decide
+example : ReleaseReviewTriage.cap594BUnlisted.target = "594D" := by decide
+example : ReleaseReviewTriage.routeForRedirect "594B" "594D" .chapterUnlisted =
+    .manualHistoricCheck "594B" "594D" := by decide
+#print axioms HKLaw.ReleaseReviewTriage.release_review_totals
+#print axioms HKLaw.ReleaseReviewTriage.unlisted_chapter_not_auto_redirected
+#print axioms HKLaw.ReleaseReviewTriage.cap594B_not_auto_redirected
+#print axioms HKLaw.ReleaseReviewTriage.suspended_distinct_from_repeal
+#print axioms HKLaw.ReleaseReviewTriage.suspended_pairs_checked
 #print axioms HKLaw.LocalScope.Snapshot.every_queued_group
 #print axioms HKLaw.LocalScope.section_limit
 #print axioms HKLaw.LocalScope.reconciliation
