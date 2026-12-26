@@ -1,23 +1,48 @@
 import HKLaw.Catalogue
 
 /-!
-# Law continuity, NPCSC return, rights-restriction and CFA referral gates
+# Law continuity, NPCSC return, rights-restriction and CFA referral gates · 法律延續、備案發回、權利限制及終審法院提請解釋
 
 The predicates below test only the stated constitutional structure in
 Articles 8, 17, 39, 158 and 160 of the Basic Law. Whether a particular
 rule contravenes the Basic Law or an international covenant, and how a
 provision is classified on substance, are supplied explicitly by the caller.
 Text and pinpoints:
-* https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html
-* https://www.basiclaw.gov.hk/en/basiclaw/chapter2.html
-* https://www.basiclaw.gov.hk/en/basiclaw/chapter3.html
-* https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html
-* https://www.basiclaw.gov.hk/en/basiclaw/chapter9.html
+* https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter1.html
+* https://www.basiclaw.gov.hk/en/basiclaw/chapter2.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter2.html
+* https://www.basiclaw.gov.hk/en/basiclaw/chapter3.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter3.html
+* https://www.basiclaw.gov.hk/en/basiclaw/chapter8.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter8.html
+* https://www.basiclaw.gov.hk/en/basiclaw/chapter9.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter9.html
 -/
 
 namespace HKLaw.ConstitutionalReview
 
-/-! ## Articles 8 and 160 · adoption and survival of pre-1997 laws and rights -/
+/-! ## Articles 8 and 160 · adoption and survival of pre-1997 laws and rights · 原有法律保留、採用及原有文件權利繼續有效
+
+Paired statutory text (`Cap. A101`, `BL8`, 1 July 1997 edition):
+- EN: "The laws previously in force in Hong Kong, that is, the common law, rules
+  of equity, ordinances, subordinate legislation and customary law shall be
+  maintained, except for any that contravene this Law, and subject to any
+  amendment by the legislature of the Hong Kong Special Administrative Region."
+- ZH: 「香港原有法律，即普通法、衡平法、條例、附屬立法和習慣法，除同本法相抵觸或經香港特別行政區
+  的立法機關作出修改者外，予以保留。」
+
+Paired statutory text (`Cap. A101`, `BL160`, 1 July 1997 edition):
+- EN: "Upon the establishment of the Hong Kong Special Administrative Region,
+  the laws previously in force in Hong Kong shall be adopted as laws of the
+  Region except for those which the Standing Committee of the National People’s
+  Congress declares to be in contravention of this Law. If any laws are later
+  discovered to be in contravention of this Law, they shall be amended or cease
+  to have force in accordance with the procedure as prescribed by this Law.
+  Documents, certificates, contracts, and rights and obligations valid under the
+  laws previously in force in Hong Kong shall continue to be valid and be
+  recognized and protected by the Hong Kong Special Administrative Region,
+  provided that they do not contravene this Law."
+- ZH: 「香港特別行政區成立時，香港原有法律除由全國人民代表大會常務委員會宣布為同本法抵觸者外，
+  採用為香港特別行政區法律，如以後發現有的法律與本法抵觸，可依照本法規定的程序修改或停止生效。
+  在香港原有法律下有效的文件、證件、契約和權利義務，在不抵觸本法的前提下繼續有效，受香港特別
+  行政區的承認和保護。」
+-/
 
 inductive Pre1997Source8 where
   | commonLaw
@@ -81,7 +106,30 @@ theorem instrumentSurvives160_2_iff (valid contravenes : Bool) :
       valid = true ∧ contravenes = false := by
   cases valid <;> cases contravenes <;> decide
 
-/-! ## Article 17(2)–(3) · record reporting, return without amendment and non-retroactivity -/
+/-! ## Article 17(2)–(3) · record reporting, return without amendment and non-retroactivity · 法律備案、發回不作修改及無溯及力
+
+Paired statutory text (`Cap. A101`, `BL17`, 1 July 1997 edition):
+- EN: "The Hong Kong Special Administrative Region shall be vested with
+  legislative power. Laws enacted by the legislature of the Hong Kong Special
+  Administrative Region must be reported to the Standing Committee of the
+  National People’s Congress for the record. The reporting for record shall not
+  affect the entry into force of such laws. If the Standing Committee of the
+  National People’s Congress, after consulting the Committee for the Basic Law
+  of the Hong Kong Special Administrative Region under it, considers that any
+  law enacted by the legislature of the Region is not in conformity with the
+  provisions of this Law regarding affairs within the responsibility of the
+  Central Authorities or regarding the relationship between the Central
+  Authorities and the Region, the Standing Committee may return the law in
+  question but shall not amend it. Any law returned by the Standing Committee of
+  the National People’s Congress shall immediately be invalidated. This
+  invalidation shall not have retroactive effect, unless otherwise provided for
+  in the laws of the Region."
+- ZH: 「香港特別行政區享有立法權。 香港特別行政區的立法機關制定的法律須報全國人民代表大會常務
+  委員會備案。備案不影響該法律的生效。 全國人民代表大會常務委員會在徵詢其所屬的香港特別行政區
+  基本法委員會後，如認為香港特別行政區立法機關制定的任何法律不符合本法關於中央管理的事務及中央
+  和香港特別行政區的關係的條款，可將有關法律發回，但不作修改。經全國人民代表大會常務委員會發回
+  的法律立即失效。該法律的失效，除香港特別行政區的法律另有規定外，無溯及力。」
+-/
 
 inductive StandingCommitteeStep17 where
   | noReturn
@@ -178,7 +226,20 @@ theorem return17_3_immediate_and_non_retroactive_by_default (f : EnactedLaw17)
   · simp [operativeForEvent17, hEnteredAfter, ret, hAfter]
   · simp [operativeForEvent17, hEnteredRetro, hValidRetro, notAfter]
 
-/-! ## Article 39(2) → 39(1) · statutory prescription and covenant floor -/
+/-! ## Article 39(2) → 39(1) · statutory prescription and covenant floor · 依法限制及國際公約適用底線
+
+Paired statutory text (`Cap. A101`, `BL39`, 1 July 1997 edition):
+- EN: "The provisions of the International Covenant on Civil and Political
+  Rights, the International Covenant on Economic, Social and Cultural Rights, and
+  international labour conventions as applied to Hong Kong shall remain in force
+  and shall be implemented through the laws of the Hong Kong Special
+  Administrative Region. The rights and freedoms enjoyed by Hong Kong residents
+  shall not be restricted unless as prescribed by law. Such restrictions shall
+  not contravene the provisions of the preceding paragraph of this Article."
+- ZH: 「《公民權利和政治權利國際公約》、《經濟、社會與文化權利的國際公約》和國際勞工公約適用於
+  香港的有關規定繼續有效，通過香港特別行政區的法律予以實施。 香港居民享有的權利和自由，除依法
+  規定外不得限制，此種限制不得與本條第一款規定抵觸。」
+-/
 
 structure Restriction39 where
   restrictsEnjoyedRightOrFreedom : Bool
@@ -224,7 +285,39 @@ theorem statutory_prescription_alone_insufficient39_2 (r : Restriction39)
   simp only [satisfiesParagraph39_1] at breach
   simp [screenRestriction39_2, restrictionPermitted39_2, satisfiesParagraph39_1, engaged, breach]
 
-/-! ## Article 158(2)–(4) · judicial referral gate and preservation of prior final orders -/
+/-! ## Article 158(2)–(4) · judicial referral gate and preservation of prior final orders · 終審法院提請解釋及先前判決不受影響
+
+Paired statutory text (`Cap. A101`, `BL158`, 1 July 1997 edition):
+- EN: "The power of interpretation of this Law shall be vested in the Standing
+  Committee of the National People’s Congress. The Standing Committee of the
+  National People’s Congress shall authorize the courts of the Hong Kong Special
+  Administrative Region to interpret on their own, in adjudicating cases, the
+  provisions of this Law which are within the limits of the autonomy of the
+  Region. The courts of the Hong Kong Special Administrative Region may also
+  interpret other provisions of this Law in adjudicating cases. However, if the
+  courts of the Region, in adjudicating cases, need to interpret the provisions
+  of this Law concerning affairs which are the responsibility of the Central
+  People’s Government, or concerning the relationship between the Central
+  Authorities and the Region, and if such interpretation will affect the
+  judgments on the cases, the courts of the Region shall, before making their
+  final judgments which are not appealable, seek an interpretation of the
+  relevant provisions from the Standing Committee of the National People’s
+  Congress through the Court of Final Appeal of the Region. When the Standing
+  Committee makes an interpretation of the provisions concerned, the courts of
+  the Region, in applying those provisions, shall follow the interpretation of
+  the Standing Committee. However, judgments previously rendered shall not be
+  affected. The Standing Committee of the National People’s Congress shall
+  consult its Committee for the Basic Law of the Hong Kong Special
+  Administrative Region before giving an interpretation of this Law."
+- ZH: 「本法的解釋權屬於全國人民代表大會常務委員會。 全國人民代表大會常務委員會授權香港特別行政區
+  法院在審理案件時對本法關於香港特別行政區自治範圍內的條款自行解釋。 香港特別行政區法院在審理
+  案件時對本法的其他條款也可解釋。但如香港特別行政區法院在審理案件時需要對本法關於中央人民政府
+  管理的事務或中央和香港特別行政區關係的條款進行解釋，而該條款的解釋又影響到案件的判決，在對該
+  案件作出不可上訴的終局判決前，應由香港特別行政區終審法院請全國人民代表大會常務委員會對有關條款
+  作出解釋。如全國人民代表大會常務委員會作出解釋，香港特別行政區法院在引用該條款時，應以全國人民
+  代表大會常務委員會的解釋為準。但在此以前作出的判決不受影響。 全國人民代表大會常務委員會在對本法
+  進行解釋前，徵詢其所屬的香港特別行政區基本法委員會的意見。」
+-/
 
 inductive ProvisionTopic158 where
   | withinAutonomy
