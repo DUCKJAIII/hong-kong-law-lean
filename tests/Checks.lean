@@ -247,3 +247,20 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
 end
+
+section
+#print axioms HKLaw.AmendmentAndAnnexes.amendment_power_and_initiative159
+#print axioms HKLaw.AmendmentAndAnnexes.amendment_basic_policies_floor159_4
+#print axioms HKLaw.AmendmentAndAnnexes.annexIII_scope_and_consultation18_3
+#print axioms HKLaw.AmendmentAndAnnexes.npc_vs_npcsc_competence_split
+
+example :
+    HKLaw.AmendmentAndAnnexes.hksarBillSubmissionMet159 ⟨36, 24, 90, 60, true, true⟩ = true ∧
+    HKLaw.AmendmentAndAnnexes.hksarBillSubmissionMet159 ⟨36, 23, 90, 60, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.amendmentPermissible159
+      ⟨.npc, .stateCouncil, none, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.annexIIIChangeValid18_3 ⟨.npcsc, .add, .defence, true, true⟩ = true ∧
+    HKLaw.AmendmentAndAnnexes.annexIIIChangeValid18_3 ⟨.npcsc, .add, .withinAutonomy, true, true⟩ = false ∧
+    HKLaw.AmendmentAndAnnexes.mustReferToNPCSC158_3 ⟨true, .cpgAffairs, true, true, false⟩ = true := by
+  decide
+end

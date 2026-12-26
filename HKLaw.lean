@@ -1,4 +1,5 @@
 import HKLaw.AddressData
+import HKLaw.AmendmentAndAnnexes
 import HKLaw.Annex
 import HKLaw.Appeal
 import HKLaw.AppointedDaysData
