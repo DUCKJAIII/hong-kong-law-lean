@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : JudicialGates.mayRemoveJudge89 ⟨.chiefJustice, .misbehaviour, 3, true, true⟩ = false := by decide
+example : JudicialGates.mayRemoveJudge89 ⟨.chiefJustice, .misbehaviour, 5, true, true⟩ = true := by decide
 end
+
+#print axioms HKLaw.JudicialGates.criminal87_presumption_until_convicted
+#print axioms HKLaw.JudicialGates.removal89_tribunal_size_distinction
+#print axioms HKLaw.JudicialGates.appointment90_requires_endorsement_and_report
+#print axioms HKLaw.JudicialGates.judicial_gates_non_collapsible
