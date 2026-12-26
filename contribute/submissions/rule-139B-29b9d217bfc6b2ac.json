@@ -1,0 +1,124 @@
+{
+  "action": "Act as a dog breeder without a dog breeder licence, or keep dogs as a dog breeder at premises not covered by a dog breeder licence granted to that person.",
+  "actor": "Any person",
+  "anchor": "s4AA",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "actsAsDogBreeder": "The person acts as a dog breeder within the meaning of regulation 2.",
+    "holdsDogBreederLicence": "The person holds a valid dog breeder licence.",
+    "keepsDogsAsBreeder": "The person keeps dogs in the capacity of a dog breeder.",
+    "premisesLicensedForDogs": "The premises where the dogs are kept are covered by a dog breeder licence granted to that person."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and no transitional permission under regulation 16(2). Whether conduct amounts to acting as a dog breeder under regulation 2 and distinct offence tiers under regulation 13(1) and 13(2)(b) require separate evaluation.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 4AA(1)",
+  "quote": {
+    "en": "(1) A person must not— (a) act as a dog breeder otherwise than under a dog breeder licence; or (b) keep dogs as a dog breeder otherwise than at premises in respect of which the person is granted a dog breeder licence.",
+    "zh": "(1) 任何人 —— (a) 除非持有繁育狗隻牌照，否則不得以狗隻繁育者的身分行事；或 (b) 不得以狗隻繁育者的身分，在其獲批給繁育狗隻牌照的處所以外的地方，飼養狗隻。"
+  },
+  "reason": "Regulation 4AA(1) prohibits acting as a dog breeder unless under a dog breeder licence, and separately prohibits keeping dogs as a dog breeder at any premises other than those licensed to that person.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "holdsDogBreederLicence": false,
+        "keepsDogsAsBreeder": false,
+        "scope": true
+      },
+      "note": "Limb (a): person acts as a dog breeder without holding any dog breeder licence.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "holdsDogBreederLicence": true,
+        "keepsDogsAsBreeder": true,
+        "premisesLicensedForDogs": false,
+        "scope": true
+      },
+      "note": "Limb (b): licensed breeder keeps breeding dogs at an additional unlicensed premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "actsAsDogBreeder": false,
+        "keepsDogsAsBreeder": false,
+        "scope": true
+      },
+      "note": "Person neither acts as a dog breeder nor keeps dogs as a dog breeder.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "holdsDogBreederLicence": true,
+        "keepsDogsAsBreeder": true,
+        "premisesLicensedForDogs": true,
+        "scope": true
+      },
+      "note": "Boundary: licensed breeder keeps breeding dogs only at the licensed premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "keepsDogsAsBreeder": false,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the person holds a dog breeder licence is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "holdsDogBreederLicence": true,
+        "keepsDogsAsBreeder": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the specific premises are licensed is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "actsAsDogBreeder": true,
+        "holdsDogBreederLicence": false
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "any",
+    [
+      "all",
+      "actsAsDogBreeder",
+      [
+        "not",
+        "holdsDogBreederLicence"
+      ]
+    ],
+    [
+      "all",
+      "keepsDogsAsBreeder",
+      [
+        "not",
+        "premisesLicensedForDogs"
+      ]
+    ]
+  ]
+}
