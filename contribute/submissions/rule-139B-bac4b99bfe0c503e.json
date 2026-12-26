@@ -1,0 +1,115 @@
+{
+  "action": "House a female animal or bird in season (oestrus) in the same primary enclosure with a male.",
+  "actor": "Licensee keeping animals or birds under a Cap. 139B licence",
+  "anchor": "s10_2_a",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "femaleInSeason": "A female animal or bird is in season (oestrus).",
+    "forBreedingPurposes": "The housing together is for breeding purposes.",
+    "keptUnderLicence": "The animals or birds are kept under a Cap. 139B licence (regulation 10(1A)).",
+    "malePresent": "At least one male animal or bird is housed in the enclosure.",
+    "samePrimaryEnclosure": "The female and male are housed in the same primary enclosure."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and animals or birds kept under a licence (regulation 10(1A)). Whether a female is in oestrus and whether housing is genuinely for breeding purposes are factual determinations outside this model. Breach is an offence under regulation 13(2)(b).",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 10(2)(a)",
+  "quote": {
+    "en": "(a) females in season (oestrus) shall not be housed in the same primary enclosure with males except for breeding purposes;",
+    "zh": "(a) 處於發情期(動情期)的雌性不得與雄性安置在同一基本圍封物內，但為進行繁殖則除外；"
+  },
+  "reason": "Read with regulations 10(1A) and 10(2), paragraph (a) prohibits housing females in season with males in the same primary enclosure, even if of the same or compatible genus, except for breeding purposes.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "femaleInSeason": true,
+        "forBreedingPurposes": false,
+        "keptUnderLicence": true,
+        "malePresent": true,
+        "samePrimaryEnclosure": true,
+        "scope": true
+      },
+      "note": "Licensed premises house a female in oestrus with a male not for breeding purposes.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "femaleInSeason": true,
+        "forBreedingPurposes": true,
+        "keptUnderLicence": true,
+        "malePresent": true,
+        "samePrimaryEnclosure": true,
+        "scope": true
+      },
+      "note": "Exception applies where the female in season and male are housed together for breeding purposes.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "keptUnderLicence": false,
+        "scope": true
+      },
+      "note": "Boundary: regulation 10(1A) excludes animals not kept under a licence.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "femaleInSeason": false,
+        "scope": true
+      },
+      "note": "Near miss: female animal is not in season (oestrus).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "samePrimaryEnclosure": false,
+        "scope": true
+      },
+      "note": "Male and female are kept in separate primary enclosures.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "femaleInSeason": true,
+        "keptUnderLicence": true,
+        "malePresent": true,
+        "samePrimaryEnclosure": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether co-housing is for breeding purposes is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "femaleInSeason": true,
+        "forBreedingPurposes": false,
+        "keptUnderLicence": true,
+        "malePresent": true,
+        "samePrimaryEnclosure": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "forBreedingPurposes",
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "keptUnderLicence",
+    "femaleInSeason",
+    "malePresent",
+    "samePrimaryEnclosure"
+  ]
+}
