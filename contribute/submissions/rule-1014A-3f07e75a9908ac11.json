@@ -1,0 +1,89 @@
+{
+  "action": "Conduct the meeting in accordance with the rules of procedure set forth in the Appendix.",
+  "actor": "Church council",
+  "anchor": "s6",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "churchCouncil": "The body is a church council under regulation 1.",
+    "councilMeeting": "The event is a meeting of that church council."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A. This rule records only the general mandate in main regulation 6; specific requirements on frequency, notice, requisition, quorum, and voting appear in Appendix rules 1-16 and are separate from this entry. Parish annual or special church meetings are governed separately under regulation 17.",
+  "mode": "procedure",
+  "numbers": {},
+  "pinpoint": "reg. 6",
+  "quote": {
+    "en": "Meetings of church councils Meetings of church councils shall be in accordance with the rules of procedure set forth in the Appendix hereto.",
+    "zh": "堂議會會議 堂議會會議須按照本規例附錄所列明的程序規則進行。"
+  },
+  "reason": "Regulation 6 incorporates the Appendix Rules of Procedure for Church Councils by requiring church council meetings to be conducted in accordance with them.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "churchCouncil": true,
+        "councilMeeting": true,
+        "scope": true
+      },
+      "note": "Meeting of a church council under regulation 1.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": true,
+        "councilMeeting": false,
+        "scope": true
+      },
+      "note": "Annual church meeting or informal gathering, not a church council meeting.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "churchCouncil": false,
+        "scope": true
+      },
+      "note": "Body is not a church council under regulation 1; event type left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the event is a formal council meeting is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMeeting": true,
+        "scope": true
+      },
+      "note": "Status of the body as a church council under regulation 1 is unresolved.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "churchCouncil": true,
+        "councilMeeting": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "churchCouncil",
+    "councilMeeting"
+  ]
+}
