@@ -1,0 +1,114 @@
+{
+  "action": "Remove all excretal and other waste matter from the licensed premises not less than once a day.",
+  "actor": "Licensee under a Cap. 139B licence",
+  "anchor": "s9_b",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "licensedPremises": "The premises are the licensed premises covered by that licence.",
+    "licensee": "The person holds a subsisting Cap. 139B licence for the premises."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and a subsisting licence. What constitutes complete removal of all waste matter and whether a day runs on a calendar-day basis require separate evaluation. Breach is an offence under regulation 13(2)(b).",
+  "mode": "duty",
+  "numbers": {
+    "removalsPerDay": "Number of times all excretal and other waste matter was removed from the premises during the day."
+  },
+  "pinpoint": "reg. 9(b)",
+  "quote": {
+    "en": "(b) all excretal and other waste matter shall be removed from the licensed premises not less than once a day;",
+    "zh": "(b) 每天須將所有排泄物及其他廢物移離領有牌照的處所不少於一次；"
+  },
+  "reason": "Read with the opening stem of regulation 9 ('A licensee must comply with the following requirements'), paragraph (b) requires a licensee to remove all excretal and other waste matter from the licensed premises at least once every day.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "licensedPremises": true,
+        "licensee": true,
+        "scope": true
+      },
+      "note": "Near miss: no complete waste removal performed during the day, so duty remains unfulfilled.",
+      "numbers": {
+        "removalsPerDay": 0
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "licensedPremises": true,
+        "licensee": true,
+        "scope": true
+      },
+      "note": "Boundary: all waste removed once during the day satisfies the daily minimum.",
+      "numbers": {
+        "removalsPerDay": 1
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "licensedPremises": true,
+        "licensee": true,
+        "scope": true
+      },
+      "note": "Waste removed twice during the day exceeds the minimum requirement.",
+      "numbers": {
+        "removalsPerDay": 2
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "licensee": false,
+        "scope": true
+      },
+      "note": "Person is not a licensee under Cap. 139B.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "licensedPremises": false,
+        "scope": true
+      },
+      "note": "Premises are not the licensed premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "licensedPremises": true,
+        "licensee": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: daily waste removal count has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "licensedPremises": true,
+        "licensee": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "removalsPerDay": 0
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "atLeast",
+    "removalsPerDay",
+    1
+  ],
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "licensee",
+    "licensedPremises"
+  ]
+}
