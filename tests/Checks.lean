@@ -209,6 +209,33 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.AppointedDays.Snapshot.rules_valid
 #print axioms HKLaw.AppointedDays.Snapshot.noticeAndTarget
 #print axioms HKLaw.DatePairs.Snapshot.totals
+#print axioms HKLaw.DatePairsUnshared.date_comparison_totals
+#print axioms HKLaw.DatePairsUnshared.contextual_review_totals
+#print axioms HKLaw.DatePairsUnshared.unmatched_date_requires_verified_source
+#print axioms HKLaw.DatePairsUnshared.verified_source_still_requires_side
+
+section
+open DatePairsUnshared
+
+example : bodyCounts.total = 2310 ∧ noteCounts.total = 1154 ∧
+    bodyCounts.total + noteCounts.total = 3464 := by decide
+
+example : contextualReview.length = 7 ∧
+    (contextualReview.filter (fun r => r.channel == .body)).length = 4 ∧
+    (contextualReview.filter (fun r => r.channel == .note)).length = 3 := by decide
+
+private def sampleUnshared : UnsharedCase :=
+  { chapter := "50A", address := "s38_4", source := "s38_4", channel := .body,
+    control := "readWith38_3", question := .body,
+    enUnmatched := [20020101], tcUnmatched := [20010101] }
+
+example : selectEnactedDate sampleUnshared none (some .en) = .withheldUnverifiedSource ∧
+    selectEnactedDate sampleUnshared (some false) (some .tc) = .withheldUnverifiedSource ∧
+    selectEnactedDate sampleUnshared (some true) none = .withheldNoVerifiedSide ∧
+    selectEnactedDate sampleUnshared (some true) (some .en) = .selectedEn 20020101 ∧
+    selectEnactedDate sampleUnshared (some true) (some .tc) = .selectedTc 20010101 := by decide
+end
+
 #print axioms HKLaw.DefinitionScope.Snapshot.totals
 #print axioms HKLaw.DefinitionScope.Snapshot.five_holds
 #print axioms HKLaw.DefinitionScope.Snapshot.eleven_exclusions
