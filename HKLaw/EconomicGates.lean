@@ -2,7 +2,7 @@ import HKLaw.Catalogue
 import HKLaw.Timeline
 
 /-!
-# Currency reserve, land-lease, port-access and civil-aviation gates in Chapter V
+# Currency reserve, land-lease, port-access and civil-aviation gates in Chapter V · 貨幣準備金、土地契約、進出港口及民用航空
 
 The predicates below test only the stated conditions in Articles 111, 120–123,
 126 and 131–134 of the Basic Law. Valuation of rateable property, evidence of
@@ -14,7 +14,25 @@ and https://www.basiclaw.gov.hk/tc/basiclaw/chapter5.html
 
 namespace HKLaw.EconomicGates
 
-/-! ## Article 111(2)–(3) · 100% currency reserve backing and note-issuing banks -/
+/-! ## Article 111(2)–(3) · 100% currency reserve backing and note-issuing banks · 港幣百分之百準備金及指定銀行發鈔授權
+
+Paired statutory text (`Cap. A101`, `BL111`, 1 July 1997 edition):
+- EN: "The Hong Kong dollar, as the legal tender in the Hong Kong Special
+  Administrative Region, shall continue to circulate. The authority to issue Hong
+  Kong currency shall be vested in the Government of the Hong Kong Special
+  Administrative Region. The issue of Hong Kong currency must be backed by a 100
+  percent reserve fund. The system regarding the issue of Hong Kong currency and
+  the reserve fund system shall be prescribed by law. The Government of the Hong
+  Kong Special Administrative Region may authorize designated banks to issue or
+  continue to issue Hong Kong currency under statutory authority, after
+  satisfying itself that any issue of currency will be soundly based and that
+  the arrangements for such issue are consistent with the object of maintaining
+  the stability of the currency."
+- ZH: 「港元為香港特別行政區法定貨幣，繼續流通。 港幣的發行權屬於香港特別行政區政府。港幣的發行
+  須有百分之百的準備金。港幣的發行制度和準備金制度，由法律規定。 香港特別行政區政府，在確知
+  港幣的發行基礎健全和發行安排符合保持港幣穩定的目的的條件下，可授權指定銀行根據法定權限發行或
+  繼續發行港幣。」
+-/
 
 inductive Issuer111 where
   | hksarGovernment
@@ -50,7 +68,49 @@ theorem bank_issue_requires_all_four_gates111 {law d s b st : Bool}
     Bool.and_eq_true, decide_eq_true_eq] at h
   exact ⟨h.2.1.1.1, h.2.1.1.2, h.2.1.2, h.2.2, h.1.2⟩
 
-/-! ## Articles 120–123 · four-regime land-lease temporal, lineage and rent matrix -/
+/-! ## Articles 120–123 · four-regime land-lease temporal, lineage and rent matrix · 土地契約承認、百分之三地租、原定租金及滿期處理
+
+Paired statutory text (`Cap. A101`, `BL120`, 1 July 1997 edition):
+- EN: "All leases of land granted, decided upon or renewed before the
+  establishment of the Hong Kong Special Administrative Region which extend
+  beyond 30 June 1997, and all rights in relation to such leases, shall continue
+  to be recognized and protected under the law of the Region."
+- ZH: 「香港特別行政區成立以前已批出、決定、或續期的超越一九九七年六月三十日年期的所有土地契約
+  和與土地契約有關的一切權利，均按香港特別行政區的法律繼續予以承認和保護。」
+
+Paired statutory text (`Cap. A101`, `BL121`, 1 July 1997 edition):
+- EN: "As regards all leases of land granted or renewed where the original
+  leases contain no right of renewal, during the period from 27 May 1985 to 30
+  June 1997, which extend beyond 30 June 1997 and expire not later than 30 June
+  2047, the lessee is not required to pay an additional premium as from 1 July
+  1997, but an annual rent equivalent to 3 per cent of the rateable value of
+  the property at that date, adjusted in step with any changes in the rateable
+  value thereafter, shall be charged."
+- ZH: 「從一九八五年五月二十七日至一九九七年六月三十日期間批出的，或原沒有續期權利而獲得續期的，
+  超出一九九七年六月三十日年期而不超過二零四七年六月三十日的一切土地契約，承租人從一九九七年
+  七月一日起不補地價，但需每年繳納相當於當日該土地應課差餉租值百分之三的租金。此後，隨應課差餉
+  租值的改變而調整租金。」
+
+Paired statutory text (`Cap. A101`, `BL122`, 1 July 1997 edition):
+- EN: "In the case of old schedule lots, village lots, small houses and similar
+  rural holdings, where the property was on 30 June 1984 held by, or, in the
+  case of small houses granted after that date, where the property is granted
+  to, a lessee descended through the male line from a person who was in 1898 a
+  resident of an established village in Hong Kong, the previous rent shall
+  remain unchanged so long as the property is held by that lessee or by one of
+  his lawful successors in the male line."
+- ZH: 「原舊批約地段、鄉村屋地、丁屋地和類似的農村土地，如該土地在一九八四年六月三十日的承租人，
+  或在該日以後批出的丁屋地承租人，其父系為一八九八年在香港的原有鄉村居民，只要該土地的承租人
+  仍為該人或其合法父系繼承人，原定租金維持不變。」
+
+Paired statutory text (`Cap. A101`, `BL123`, 1 July 1997 edition):
+- EN: "Where leases of land without a right of renewal expire after the
+  establishment of the Hong Kong Special Administrative Region, they shall be
+  dealt with in accordance with laws and policies formulated by the Region on its
+  own."
+- ZH: 「香港特別行政區成立以後滿期而沒有續期權利的土地契約，由香港特別行政區自行制定法律和政策
+  處理。」
+-/
 
 def ruralCutoff122 : Nat := 19840630
 def windowStart121 : Nat := 19850527
@@ -133,7 +193,7 @@ def chargeableThreePercentAtAssessment121 (f : LandLeaseFacts)
   threePercentRegime121 f &&
     !unchangedRuralRent122 f &&
     Timeline.validDay assessmentDay &&
-    decide (establishmentDay121 ≤ assessmentDay) &&
+    decide (establishmentDay121 ≤ assessmentDay ∧ assessmentDay ≤ f.expiryDate) &&
     leaseStillInForceAtAssessment
 
 /-- Article 123: leases without a right of renewal expiring after establishment
@@ -177,6 +237,8 @@ theorem lease_window_boundaries_120_to_123 :
       ⟨.granted, 19900101, 20470701, false, false, false, false, false, false, false, false⟩
     let post1997SmallHouse : LandLeaseFacts :=
       ⟨.granted, 19980701, 20470630, false, true, true, false, true, true, true, true⟩
+    let exemptedWindowRural : LandLeaseFacts :=
+      ⟨.granted, 19900101, 20470630, false, true, true, false, true, true, true, true⟩
     recognizedStraddling120 preWindow = true ∧
     threePercentRegime121 preWindow = false ∧
     threePercentRegime121 inWindow = true ∧
@@ -186,10 +248,23 @@ theorem lease_window_boundaries_120_to_123 :
     unchangedRuralRent122 { post1997SmallHouse with qualifyingHoldingUninterrupted := false } = false ∧
     chargeableThreePercentAtAssessment121 inWindow 19970701 true = true ∧
     chargeableThreePercentAtAssessment121 inWindow 19970701 false = false ∧
+    chargeableThreePercentAtAssessment121 inWindow 20470701 true = false ∧
+    threePercentRegime121 exemptedWindowRural = true ∧
+    unchangedRuralRent122 exemptedWindowRural = true ∧
+    chargeableThreePercentAtAssessment121 exemptedWindowRural 19970701 true = false ∧
     postEstablishmentExpiry123 inWindow = true ∧
     exactThreePercentRent121 400000 12000 = true := by decide
 
-/-! ## Article 126 · port access and foreign-warship CPG permission carve-out -/
+/-! ## Article 126 · port access and foreign-warship CPG permission carve-out · 進出港口及外國軍用船隻特別許可
+
+Paired statutory text (`Cap. A101`, `BL126`, 1 July 1997 edition):
+- EN: "With the exception of foreign warships, access for which requires the
+  special permission of the Central People’s Government, ships shall enjoy
+  access to the ports of the Hong Kong Special Administrative Region in
+  accordance with the laws of the Region."
+- ZH: 「除外國軍用船隻進入香港特別行政區須經中央人民政府特別許可外，其他船舶可根據香港特別行政區
+  法律進出其港口。」
+-/
 
 def portAccessPermitted126 (isForeignWarship specialCPGPermission
     compliesWithHKSARLaw : Bool) : Bool :=
@@ -204,7 +279,75 @@ theorem commercial_vessel_needs_no_warship_permission126 :
     portAccessPermitted126 true false true = false ∧
     portAccessPermitted126 true true true = true := by decide
 
-/-! ## Articles 131–134 · four-tier civil-aviation agreement, licence, designation and permit routing -/
+/-! ## Articles 131–134 · four-tier civil-aviation agreement, licence, designation and permit routing · 民用航空運輸協定、執照、指定及外國航空公司許可證
+
+Paired statutory text (`Cap. A101`, `BL131`, 1 July 1997 edition):
+- EN: "The Central People’s Government shall, in consultation with the Government
+  of the Hong Kong Special Administrative Region, make arrangements providing
+  air services between the Region and other parts of the People’s Republic of
+  China for airlines incorporated in the Hong Kong Special Administrative Region
+  and having their principal place of business in Hong Kong and other airlines
+  of the People’s Republic of China."
+- ZH: 「中央人民政府經同香港特別行政區政府磋商作出安排，為在香港特別行政區註冊並以香港為主要
+  營業地的航空公司和中華人民共和國的其他航空公司，提供香港特別行政區和中華人民共和國其他地區之間
+  的往返航班。」
+
+Paired statutory text (`Cap. A101`, `BL132`, 1 July 1997 edition):
+- EN: "All air service agreements providing air services between other parts of
+  the People’s Republic of China and other states and regions with stops at the
+  Hong Kong Special Administrative Region and air services between the Hong Kong
+  Special Administrative Region and other states and regions with stops at other
+  parts of the People’s Republic of China shall be concluded by the Central
+  People’s Government. In concluding the air service agreements referred to in
+  the first paragraph of this Article, the Central People’s Government shall
+  take account of the special conditions and economic interests of the Hong Kong
+  Special Administrative Region and consult the government of the Region.
+  Representatives of the Government of the Hong Kong Special Administrative
+  Region may, as members of the delegations of the Government of the People’s
+  Republic of China, participate in air service consultations conducted by the
+  Central People’s Government with foreign governments concerning arrangements
+  for such services referred to in the first paragraph of this Article."
+- ZH: 「凡涉及中華人民共和國其他地區同其他國家和地區的往返並經停香港特別行政區的航班，和涉及
+  香港特別行政區同其他國家和地區的往返並經停中華人民共和國其他地區航班的民用航空運輸協定，由
+  中央人民政府簽訂。 中央人民政府在簽訂本條第一款所指民用航空運輸協定時，應考慮香港特別行政區
+  的特殊情況和經濟利益，並同香港特別行政區政府磋商。 中央人民政府在同外國政府商談有關本條第一款
+  所指航班的安排時，香港特別行政區政府的代表可作為中華人民共和國政府代表團的成員參加。」
+
+Paired statutory text (`Cap. A101`, `BL133`, 1 July 1997 edition):
+- EN: "Acting under specific authorizations from the Central People’s
+  Government, the Government of the Hong Kong Special Administrative Region may:
+  (1) renew or amend air service agreements and arrangements previously in
+  force; (2) negotiate and conclude new air service agreements providing routes
+  for airlines incorporated in the Hong Kong Special Administrative Region and
+  having their principal place of business in Hong Kong and providing rights for
+  over-flights and technical stops; and (3) negotiate and conclude provisional
+  arrangements with foreign states or regions with which no air service
+  agreements have been concluded. All scheduled air services to, from or through
+  Hong Kong, which do not operate to, from or through the mainland of China
+  shall be regulated by the air service agreements or provisional arrangements
+  referred to in this Article."
+- ZH: 「香港特別行政區政府經中央人民政府具體授權可： (一) 續簽或修改原有的民用航空運輸協定和
+  協議； (二) 談判簽訂新的民用航空運輸協定，為在香港特別行政區註冊並以香港為主要營業地的航空
+  公司提供航線，以及過境和技術停降權利； (三) 同沒有簽訂民用航空運輸協定的外國或地區談判簽訂
+  臨時協議。 不涉及往返、經停中國內地而只往返、經停香港的定期航班，均由本條所指的民用航空運輸
+  協定或臨時協議予以規定。」
+
+Paired statutory text (`Cap. A101`, `BL134`, 1 July 1997 edition):
+- EN: "The Central People’s Government shall give the Government of the Hong
+  Kong Special Administrative Region the authority to: (1) negotiate and
+  conclude with other authorities all arrangements concerning the implementation
+  of the air service agreements and provisional arrangements referred to in
+  Article 133 of this Law; (2) issue licences to airlines incorporated in the
+  Hong Kong Special Administrative Region and having their principal place of
+  business in Hong Kong; (3) designate such airlines under the air service
+  agreements and provisional arrangements referred to in Article 133 of this
+  Law; and (4) issue permits to foreign airlines for services other than those
+  to, from or through the mainland of China."
+- ZH: 「中央人民政府授權香港特別行政區政府： (一) 同其他當局商談並簽訂有關執行本法第一百三十三條
+  所指民用航空運輸協定和臨時協議的各項安排； (二) 對在香港特別行政區註冊並以香港為主要營業地的
+  航空公司簽發執照； (三) 依照本法第一百三十三條所指民用航空運輸協定和臨時協議指定航空公司；
+  (四) 對外國航空公司除往返、經停中國內地的航班以外的其他航班簽發許可證。」
+-/
 
 /-- Route classification across Articles 131 (pure domestic HK–Mainland
 services), 132(1) (foreign air service agreements with intermediate stops in
