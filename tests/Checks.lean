@@ -198,6 +198,18 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Qualifications.Transfer.noNewRight
 #print axioms HKLaw.Qualifications.Estate.differentReadings
 #print axioms HKLaw.LocalScope.Snapshot.totals
+
+example : CorporateWithheld.matchedCount = 52 := by decide +kernel
+example : CorporateWithheld.withheldCount = 148 := by decide +kernel
+example : CorporateWithheld.classifyPair .match .match = .paired := by decide
+example : CorporateWithheld.classifyPair .qualification .absent = .requiresManualReading := by decide
+example : CorporateWithheld.classifyPair .wording .wording = .requiresManualReading := by decide
+#print axioms HKLaw.CorporateWithheld.corporate_screen_partition
+#print axioms HKLaw.CorporateWithheld.rules_match_summary
+#print axioms HKLaw.CorporateWithheld.withheld_key_is_not_acquittal
+#print axioms HKLaw.CorporateWithheld.no_bucket_is_acquittal
+#print axioms HKLaw.CorporateWithheld.all_withheld_buckets_manual
+#print axioms HKLaw.CorporateWithheld.rare_witnesses_manual
 #print axioms HKLaw.LocalScope.Snapshot.every_queued_group
 #print axioms HKLaw.LocalScope.section_limit
 #print axioms HKLaw.LocalScope.reconciliation

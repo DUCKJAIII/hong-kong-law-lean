@@ -16,6 +16,7 @@ import HKLaw.CompanyName
 import HKLaw.Constitution
 import HKLaw.Continuity
 import HKLaw.CorporateData
+import HKLaw.CorporateWithheld
 import HKLaw.Corrections
 import HKLaw.Current
 import HKLaw.DatePairs
