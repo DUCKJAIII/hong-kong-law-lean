@@ -14,6 +14,7 @@ import HKLaw.ClauseListsData
 import HKLaw.Companies
 import HKLaw.CompanyName
 import HKLaw.Constitution
+import HKLaw.ConstitutionalFoundations
 import HKLaw.Continuity
 import HKLaw.CorporateData
 import HKLaw.Corrections

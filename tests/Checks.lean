@@ -247,3 +247,21 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
 end
+
+section
+example : HKLaw.ConstitutionalFoundations.responsibleAuthority .foreignAffairs = .cpg ∧
+    HKLaw.ConstitutionalFoundations.responsibleAuthority .publicOrder = .hksar := by decide
+example : HKLaw.ConstitutionalFoundations.lawInForce18 .nationalLaw
+    (some ⟨true, .withinAutonomyLimits, some .legislation, .none, false⟩) = false := by decide
+example : HKLaw.ConstitutionalFoundations.actOfStateCertificateStatus19
+    ⟨true, false, true⟩ = .missingCPGCertifyingDocument := by decide
+example : HKLaw.ConstitutionalFoundations.satisfiesArticle23
+    ⟨true, true, true, true, true, true, true, true⟩ = true ∧
+    HKLaw.ConstitutionalFoundations.satisfiesArticle23
+    ⟨false, true, true, true, true, true, true, true⟩ = false := by decide
+
+#print axioms HKLaw.ConstitutionalFoundations.autonomy_and_cpg_boundary
+#print axioms HKLaw.ConstitutionalFoundations.annexIII_and_emergency18
+#print axioms HKLaw.ConstitutionalFoundations.act_of_state_certificate19
+#print axioms HKLaw.ConstitutionalFoundations.local_security_legislation23
+end
