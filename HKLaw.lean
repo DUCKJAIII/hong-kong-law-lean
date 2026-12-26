@@ -24,6 +24,7 @@ import HKLaw.DefinitionScopeData
 import HKLaw.Definitions
 import HKLaw.Dormancy
 import HKLaw.EditionData
+import HKLaw.EducationCultureSocial
 import HKLaw.Employment
 import HKLaw.ExchangeData
 import HKLaw.FineData

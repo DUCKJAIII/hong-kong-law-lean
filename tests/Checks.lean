@@ -247,3 +247,38 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
 end
+
+section
+example :
+    HKLaw.EducationCultureSocial.educationAutonomyComplies136_137
+      ⟨.languageOfInstruction, true, true, true, true, true, true, false, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.religiousSchoolProtected137
+      ⟨.systemAndAdministration, true, true, true, true, true, true, true, false, true, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.religiousNonSubordinationComplies141_148
+      ⟨true, true, false, true, true, true, true, true⟩
+      ⟨.religiousOrganization, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.religiousNonSubordinationComplies141_148
+      ⟨true, true, false, true, true, true, true, true⟩
+      ⟨.religiousOrganization, false, true, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.socialWelfarePolicyComplies145 ⟨true, true, true, true⟩ = true ∧
+    HKLaw.EducationCultureSocial.socialWelfarePolicyComplies145 ⟨true, true, false, true⟩ = false := by
+  decide
+
+example :
+    HKLaw.EducationCultureSocial.ngoOverseasTie149
+      ⟨.sports, true, .internationalOrganization, true, true⟩ = .mayMaintainAndDevelopAsHKChina ∧
+    HKLaw.EducationCultureSocial.ngoOverseasTie149
+      ⟨.science, false, .foreignRegion, true, true⟩ = .outsideNgoScope := by
+  decide
+
+#print axioms HKLaw.EducationCultureSocial.education_autonomy136_137
+#print axioms HKLaw.EducationCultureSocial.religious_non_subordination141_148
+#print axioms HKLaw.EducationCultureSocial.social_welfare145
+#print axioms HKLaw.EducationCultureSocial.ngo_overseas_ties149
+end
