@@ -1,0 +1,139 @@
+{
+  "action": "Meets the quorum requirement of fifteen electors.",
+  "actor": "Annual or special church meeting",
+  "anchor": "s17_4",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "annualMeeting": "The meeting is an annual church meeting.",
+    "listedChurch": "The church is Saint John's Cathedral Church, Saint Andrew's Church, Kowloon, or Christ Church, Kowloon Tong.",
+    "otherOrdinanceChurch": "The church is another church that comes within the provisions of the Ordinance.",
+    "specialMeeting": "The meeting is a special church meeting."
+  },
+  "limit": "Assumes the 2025-08-24 text of Cap. 1014A (L.N. 102 of 1970; 31 of 2025 s. 222). Does not determine whether an attendee is a qualified and duly enrolled elector (see regulation 16(5)), nor the quorum of a church council meeting (see the Appendix rules of procedure).",
+  "mode": "status",
+  "numbers": {
+    "electorsPresent": "Number of qualified and enrolled electors present at the meeting."
+  },
+  "pinpoint": "reg. 17(4)",
+  "quote": {
+    "en": "Fifteen electors shall be a quorum at the annual or a special church meeting of Saint John’s Cathedral Church, of Saint Andrew’s Church, Kowloon, of Christ Church, Kowloon Tong, or of any other church that comes within the provisions of the Ordinance.",
+    "zh": "聖約翰座堂、九龍聖安德烈堂、九龍塘基督堂或由本條例條文規管的其他教堂的教堂周年或特別會議的法定人數為15名投票人。"
+  },
+  "reason": "Regulation 17(4) sets a uniform quorum of 15 electors for the annual or any special church meeting of the three named churches or any other church governed by the Ordinance.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "annualMeeting": true,
+        "listedChurch": true,
+        "scope": true
+      },
+      "note": "Boundary: exactly 15 electors present at an annual meeting of a named church; alternative flags non-decisive.",
+      "numbers": {
+        "electorsPresent": 15
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "otherOrdinanceChurch": true,
+        "scope": true,
+        "specialMeeting": true
+      },
+      "note": "Special meeting of another Ordinance church with 20 electors present.",
+      "numbers": {
+        "electorsPresent": 20
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeeting": true,
+        "listedChurch": true,
+        "scope": true
+      },
+      "note": "Near miss: 14 electors present falls one short of the 15-elector quorum.",
+      "numbers": {
+        "electorsPresent": 14
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "annualMeeting": false,
+        "scope": true,
+        "specialMeeting": false
+      },
+      "note": "Not an annual or special church meeting (e.g., council meeting); church and count left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "listedChurch": false,
+        "otherOrdinanceChurch": false,
+        "scope": true
+      },
+      "note": "Church does not come within the Ordinance; meeting type and count left unset.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeeting": true,
+        "listedChurch": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: number of electors present was not recorded.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeeting": false,
+        "listedChurch": true,
+        "scope": true
+      },
+      "note": "Meeting is not an annual meeting, and whether it is a special church meeting is unresolved.",
+      "numbers": {
+        "electorsPresent": 18
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "annualMeeting": true,
+        "listedChurch": true
+      },
+      "note": "Edition and scenario scope are unchecked.",
+      "numbers": {
+        "electorsPresent": 15
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    [
+      "any",
+      "listedChurch",
+      "otherOrdinanceChurch"
+    ],
+    [
+      "any",
+      "annualMeeting",
+      "specialMeeting"
+    ],
+    [
+      "atLeast",
+      "electorsPresent",
+      15
+    ]
+  ]
+}
