@@ -1,0 +1,103 @@
+{
+  "action": "Hold a separate animal trader licence in respect of each premises where animals or birds are kept for the trading business.",
+  "actor": "Person carrying on business as an animal trader",
+  "anchor": "s4_2",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "atDifferentPremises": "The animals or birds are kept at more than one distinct premises.",
+    "forTradingBusiness": "The keeping is for the purpose of the person's business as an animal trader.",
+    "keepsAnimalsOrBirds": "The person keeps regulated animals or birds, or both."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text and regulated species under regulation 3 (excluding cattle, sheep, goats, swine and poultry). Whether separate rooms or adjacent units constitute different premises and whether an exemption under regulation 5A(1) affects the requirement need separate evaluation.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "reg. 4(2)",
+  "quote": {
+    "en": "If a person keeps animals or birds, or both, for the purpose of the person’s business as an animal trader at different premises, the person must hold an animal trader licence in respect of each of the premises.",
+    "zh": "如任何人為經營其動物售賣商的業務，而在不同的處所飼養動物或禽鳥(或同時飼養兩者)，則該人須就每一該等處所，持有動物售賣商牌照。"
+  },
+  "reason": "Regulation 4(2) requires a person who keeps regulated animals or birds (or both) for an animal trader business at different premises to hold an animal trader licence for each premises individually.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "atDifferentPremises": true,
+        "forTradingBusiness": true,
+        "keepsAnimalsOrBirds": true,
+        "scope": true
+      },
+      "note": "Animal trader keeps regulated animals at two separate shop premises for trading.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "atDifferentPremises": false,
+        "scope": true
+      },
+      "note": "Boundary: animals are kept at only one premises rather than different premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "forTradingBusiness": false,
+        "scope": true
+      },
+      "note": "Near miss: keeping animals at multiple locations not for an animal trader business.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "keepsAnimalsOrBirds": false,
+        "scope": true
+      },
+      "note": "No regulated animals or birds are kept at the premises.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forTradingBusiness": true,
+        "keepsAnimalsOrBirds": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether animals are kept at different premises is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "atDifferentPremises": true,
+        "keepsAnimalsOrBirds": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: whether the keeping is for a trading business is unconfirmed.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "atDifferentPremises": true,
+        "forTradingBusiness": true,
+        "keepsAnimalsOrBirds": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "keepsAnimalsOrBirds",
+    "forTradingBusiness",
+    "atDifferentPremises"
+  ]
+}
