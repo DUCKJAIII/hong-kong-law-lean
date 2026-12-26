@@ -1,0 +1,90 @@
+{
+  "action": "Be exempted from restraint or punishment under Cap. 228.",
+  "actor": "Any act or thing",
+  "anchor": "s35",
+  "chapter": "228",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "doneUnderLawfulAuthority": "The act or thing is done under lawful authority.",
+    "sanctionedByLawfulAuthority": "The act or thing is sanctioned by lawful authority."
+  },
+  "limit": "Assumes the 14 May 2026 Cap. 228 text. Whether a purported authorization or sanction constitutes valid 'lawful authority' under Hong Kong public law, and whether the act stayed within the scope of that authority, must be determined separately outside this rule.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 35",
+  "quote": {
+    "en": "Nothing in this Ordinance shall operate to the restraint or punishment of any act or thing done under or sanctioned by lawful authority.",
+    "zh": "本條例的任何規定，均不得對根據合法權限進行，或經合法權限認許的任何作為或事項，加以限制或懲罰。"
+  },
+  "reason": "Section 35 provides a general saving that nothing in Cap. 228 operates to restrain or punish any act or thing done under, or sanctioned by, lawful authority.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "ff23b53e254045194ce8db224a76aa4ea4f4674f4c455ded520da78b3d66a8c2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "doneUnderLawfulAuthority": true,
+        "sanctionedByLawfulAuthority": false,
+        "scope": true
+      },
+      "note": "Act carried out directly under lawful authority is saved from restraint or punishment under Cap. 228.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "doneUnderLawfulAuthority": false,
+        "sanctionedByLawfulAuthority": true,
+        "scope": true
+      },
+      "note": "Act not directly performed by an officer but sanctioned by lawful authority.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "doneUnderLawfulAuthority": false,
+        "sanctionedByLawfulAuthority": false,
+        "scope": true
+      },
+      "note": "Near miss: act neither done under nor sanctioned by lawful authority.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "doneUnderLawfulAuthority": false,
+        "scope": true
+      },
+      "note": "Not done under direct authority; whether it was sanctioned by lawful authority is unchecked.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "sanctionedByLawfulAuthority": false,
+        "scope": true
+      },
+      "note": "Not separately sanctioned; whether it was done directly under lawful authority is unverified.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "doneUnderLawfulAuthority": true,
+        "sanctionedByLawfulAuthority": false
+      },
+      "note": "Operative edition and scenario scope are unchecked.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2026-05-14",
+  "when": [
+    "any",
+    "doneUnderLawfulAuthority",
+    "sanctionedByLawfulAuthority"
+  ]
+}
