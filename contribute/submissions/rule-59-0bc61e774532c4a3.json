@@ -1,0 +1,106 @@
+{
+  "action": "Prescribe or provide by regulation in respect of industrial undertakings for any matter listed in paragraphs (a) to (p).",
+  "actor": "Commissioner for Labour",
+  "anchor": "s7_1",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "industrialUndertaking": "The regulation is made in respect of industrial undertakings within the meaning of Cap. 59.",
+    "isCommissioner": "The authority exercising the power is the Commissioner for Labour.",
+    "listedMatter": "The subject matter falls within one of paragraphs (a) to (p) of section 7(1)."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text. Under section 7(3), regulations made by the Commissioner must be submitted to the Chief Executive and are subject to Legislative Council approval; under section 7(6) (added by 5 of 2023 s. 6), maximum penalties are $400,000 and 12 months' imprisonment. This rule models the general empowering threshold rather than each specific paragraph (a) to (p) or the special regulation power under section 7(2).",
+  "mode": "power",
+  "numbers": {},
+  "pinpoint": "s. 7(1)",
+  "quote": {
+    "en": "(1) The Commissioner may in respect of industrial undertakings by regulation prescribe or provide for—",
+    "zh": "(1) 處長可就工業經營而藉規例訂明或規定以下事宜 ——"
+  },
+  "reason": "Section 7(1) confers a regulation-making power on the Commissioner for Labour in respect of industrial undertakings for the enumerated matters in paragraphs (a) to (p), including general carrying-into-effect regulations under paragraph (p).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "industrialUndertaking": true,
+        "isCommissioner": true,
+        "listedMatter": true,
+        "scope": true
+      },
+      "note": "Commissioner making a regulation on a listed matter for industrial undertakings engages s. 7(1).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "industrialUndertaking": true,
+        "isCommissioner": true,
+        "listedMatter": false,
+        "scope": true
+      },
+      "note": "Boundary: subject matter falls outside paragraphs (a) to (p).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "isCommissioner": false,
+        "scope": true
+      },
+      "note": "Near miss: authority is not the Commissioner for Labour.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "industrialUndertaking": false,
+        "isCommissioner": true,
+        "scope": true
+      },
+      "note": "Near miss: regulation is not in respect of industrial undertakings.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "industrialUndertaking": true,
+        "isCommissioner": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the subject matter falls within (a) to (p) is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "industrialUndertaking": true,
+        "listedMatter": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: identity of the authority is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "industrialUndertaking": true,
+        "isCommissioner": true,
+        "listedMatter": true
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "isCommissioner",
+    "industrialUndertaking",
+    "listedMatter"
+  ]
+}
