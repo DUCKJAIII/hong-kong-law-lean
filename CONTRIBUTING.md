@@ -9,14 +9,17 @@ Choose one provision, fact or exception. Search [coverage](docs/COVERAGE.md), [e
 ## Submit · 交回
 
 - **Without GitHub.** Return one checked JSON to the organiser. Include the pinpoint, any limitations and checks run. Omit personal data.
-- **JSON proposal.** Place one file in [contribute/submissions/](contribute/submissions/) with its generated filename. Open a pull request and fill in the contributor sections of the [PR template](.github/pull_request_template.md). Leave the reviewer record for reviewers. Submit tooling changes separately.
-- **Lean module.** For interacting rules, dates or quantifiers outside the JSON format, provide bilingual evidence, assumptions, a theorem and a counterexample. Update [imports](HKLaw.lean) and [proof checks](tests/Checks.lean). Run `scripts/check.sh`.
+- **JSON proposal.** Place one file in [contribute/submissions/](contribute/submissions/) with its generated filename. Open a pull request and fill in the [PR template](.github/pull_request_template.md). Submit tooling changes separately.
+- **Lean module.** For interacting rules, dates or quantifiers outside the JSON format, provide bilingual evidence, assumptions, a theorem and a counterexample. Update [imports](HKLaw.lean). Put examples and `#print axioms` checks for a new `HKLaw/<Module>.lean` in `tests/lean/<Module>.lean`. Use [the shared checks](tests/Checks.lean) for tests across modules. Run `scripts/check.sh`.
+- **Citation resolution.** Test the same printed number in two scopes, such as the main body and a schedule. Check the target address and status in both languages. Keep uncertain targets unresolved. Compare any affected pinned outputs with the recorded files.
 
-把 JSON 交給召集人，或保留程式產生的檔名，放入 `contribute/submissions/` 後開啟 PR。填寫 [PR 模板](.github/pull_request_template.md)內的投稿部分，覆核紀錄留給覆核者。複雜規則可另交 Lean 模組，工具改動請另開 PR。請勿附上私人資料。
+把 JSON 交給召集人，或保留程式產生的檔名，放入 `contribute/submissions/` 後開啟 PR，並填寫 [PR 模板](.github/pull_request_template.md)。複雜規則可另交 Lean 模組，工具改動請另開 PR。請勿附上私人資料。
+
+新 Lean 模組的示例及 `#print axioms` 檢查放在 `tests/lean/<Module>.lean`，跨模組測試放在 `tests/Checks.lean`。修改提述解析時，測試相同編號出現在不同範圍的情況，例如主體條文與附表。核對中英文本的目標位置及狀態，目標不明時保留待查。把受影響的快照輸出與已記錄檔案比對。
 
 ## Review · 覆核
 
-Record each pass, reviewer and date in the change discussion. Keep unresolved questions open.
+Reviewers record the result, reviewer and date for each pass in the PR discussion. Keep unresolved questions open.
 
 | Pass | Required evidence |
 | --- | --- |
@@ -24,7 +27,7 @@ Record each pass, reviewer and date in the change discussion. Keep unresolved qu
 | 2. Model · 模型 | Actor, effect, assumptions, exceptions, boundaries, missing evidence and reproducible Lean output for a rule. |
 | 3. Independent challenge · 獨立覆核 | Strongest alternative, a fact distinguishing it, overlapping models and limits on public claims. |
 
-逐項記錄覆核人、日期和結論。通過 Lean 只證明模型內的命題。法律解讀仍須覆核，每個獲接納的命題只按其範圍計算。
+覆核者在 PR 討論中逐項記錄覆核人、日期和結論。通過 Lean 只證明模型內的命題。法律解讀仍須覆核，每個獲接納的命題只按其範圍計算。
 
 ### When a snapshot or toolchain changes · 快照或工具版本更新時
 

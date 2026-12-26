@@ -82,6 +82,10 @@ else
 fi
 mkdir -p .cache
 lake env lean tests/Checks.lean | tee .cache/axioms.txt
+for check in tests/lean/*.lean; do
+  [[ -f "$check" ]] || continue
+  lake env lean "$check" | tee -a .cache/axioms.txt
+done
 if grep -Eq 'sorryAx|ofReduceBool|ofReduceNat' .cache/axioms.txt; then
   echo "Unexpected admission or native reduction in the sampled dependencies." >&2
   exit 1
