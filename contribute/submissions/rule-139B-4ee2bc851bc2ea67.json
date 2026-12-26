@@ -1,0 +1,141 @@
+{
+  "action": "Grant a one-off permit to an individual in respect of a dog.",
+  "actor": "Director of Agriculture, Fisheries and Conservation",
+  "anchor": "s5H_7",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "individualApplicant": "The applicant for the one-off permit is an individual.",
+    "licensedKeeper": "The applicant kept the dog as a licensed keeper as defined in regulation 5H(12) during the period.",
+    "oneOffPermitApplication": "An application for a one-off permit in respect of a dog is before the Director."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. 'Licensed keeper' is defined by regulation 5H(12) by reference to Cap. 421, and continuity of the 4-month keeping period must be verified outside this rule. The 2-permit-per-4-years cap under regulation 5H(8) applies independently.",
+  "mode": "prohibition",
+  "numbers": {
+    "applicantAge": "Applicant's age in completed years on the date of application.",
+    "consecutiveMonthsKept": "Consecutive completed months the applicant kept the dog immediately before the application date."
+  },
+  "pinpoint": "reg. 5H(7)",
+  "quote": {
+    "en": "The Director must not grant a one-off permit to an individual in respect of a dog unless— (a) the individual has attained the age of 18 years at the date of application for the permit; and (b) the individual has kept the dog for 4 consecutive months as a licensed keeper immediately before the date of application.",
+    "zh": "除非符合以下情況，否則不得就某狗隻向某名個人批給單次許可證 —— (a) 該人在申請許可證當日已滿18歲；及 (b) 該人已在緊接申請日期之前的連續4個月，以持牌飼養人的身分，飼養該狗隻。"
+  },
+  "reason": "Regulation 5H(7) prohibits granting a one-off permit to an individual for a dog unless the applicant is at least 18 on the application date and has kept the dog as a licensed keeper for 4 consecutive months immediately preceding that date.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": true,
+        "oneOffPermitApplication": true,
+        "scope": true
+      },
+      "note": "Near miss: adult licensed keeper kept the dog for only 3 consecutive months, short of 4.",
+      "numbers": {
+        "applicantAge": 18,
+        "consecutiveMonthsKept": 3
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": true,
+        "oneOffPermitApplication": true,
+        "scope": true
+      },
+      "note": "Near miss: applicant kept dog for 6 months but is only 17 years old.",
+      "numbers": {
+        "applicantAge": 17,
+        "consecutiveMonthsKept": 6
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": true,
+        "oneOffPermitApplication": true,
+        "scope": true
+      },
+      "note": "Boundary: applicant aged exactly 18 with exactly 4 consecutive months as licensed keeper.",
+      "numbers": {
+        "applicantAge": 18,
+        "consecutiveMonthsKept": 4
+      }
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": false,
+        "oneOffPermitApplication": true,
+        "scope": true
+      },
+      "note": "Adult kept the dog for 12 months but not as a licensed keeper.",
+      "numbers": {
+        "applicantAge": 30,
+        "consecutiveMonthsKept": 12
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "oneOffPermitApplication": false,
+        "scope": true
+      },
+      "note": "No one-off permit application is before the Director.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": true,
+        "oneOffPermitApplication": true,
+        "scope": true
+      },
+      "note": "Missing decisive input: consecutive months kept immediately before application is unverified.",
+      "numbers": {
+        "applicantAge": 22
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "individualApplicant": true,
+        "licensedKeeper": true,
+        "oneOffPermitApplication": true
+      },
+      "note": "Operative edition and scenario scope remain unchecked.",
+      "numbers": {
+        "applicantAge": 18,
+        "consecutiveMonthsKept": 3
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": [
+    "all",
+    [
+      "atLeast",
+      "applicantAge",
+      18
+    ],
+    "licensedKeeper",
+    [
+      "atLeast",
+      "consecutiveMonthsKept",
+      4
+    ]
+  ],
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "individualApplicant",
+    "oneOffPermitApplication"
+  ]
+}
