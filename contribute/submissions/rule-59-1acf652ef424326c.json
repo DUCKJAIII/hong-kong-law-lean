@@ -1,0 +1,113 @@
+{
+  "action": "Be guilty of an offence and liable on summary conviction to a fine of $3,000,000 or on conviction on indictment to a fine of $10,000,000.",
+  "actor": "Proprietor of an industrial undertaking",
+  "anchor": "s6A_3",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "contravenedSection6A": "The proprietor contravened section 6A.",
+    "industrialUndertaking": "The undertaking is an industrial undertaking within the meaning of Cap. 59.",
+    "isProprietor": "The person is a proprietor of the undertaking within the meaning of section 2 of Cap. 59.",
+    "wilfulWithoutExcuse": "The contravention was committed wilfully and without reasonable excuse, engaging subsection (4) instead."
+  },
+  "limit": "Assumes the 28 April 2023 Cap. 59 text incorporating amendments by 5 of 2023 s. 3. Whether prosecution proceeds summarily ($3,000,000 maximum fine) or on indictment ($10,000,000 maximum fine) depends on prosecutorial election and court venue outside this rule. An alternative reading treats subsection (4) as an aggravated offence track without barring alternative charges under subsection (3).",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6A(3)",
+  "quote": {
+    "en": "(3) Subject to subsection (4), a proprietor of an industrial undertaking who contravenes this section commits an offence and is liable— (Amended 40 of 1997 s. 2; 5 of 2023 s. 3) (a) on summary conviction—to a fine of $3,000,000; or (b) on conviction on indictment—to a fine of $10,000,000.",
+    "zh": "(3) 除第(4)款另有規定外，任何工業經營的東主違反本條的規定，即屬犯罪 —— (由1997年第40號第2條修訂；由2023年第5號第3條修訂) (a) 一經循簡易程序定罪——可處罰款$3,000,000；或 (b) 一經循公訴程序定罪——可處罰款$10,000,000。"
+  },
+  "reason": "Subsection (3) establishes the ordinary offence and maximum fines (updated by 5 of 2023 s. 3) for contravening section 6A, expressly subject to subsection (4) where wilful contravention without reasonable excuse carries imprisonment as well.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "contravenedSection6A": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true,
+        "wilfulWithoutExcuse": false
+      },
+      "note": "Contravention of s. 6A without wilful/no-excuse aggravation engages subsection (3).",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "contravenedSection6A": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true,
+        "wilfulWithoutExcuse": true
+      },
+      "note": "Wilful contravention without reasonable excuse is routed to subsection (4) by 'Subject to subsection (4)'.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contravenedSection6A": false,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Boundary: no contravention of section 6A occurred.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "isProprietor": false,
+        "scope": true
+      },
+      "note": "Near miss: actor is not a proprietor.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSection6A": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true
+      },
+      "note": "Missing decisive observation: whether the contravention was wilful and without reasonable excuse is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "scope": true,
+        "wilfulWithoutExcuse": false
+      },
+      "note": "Missing decisive observation: whether section 6A was contravened is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contravenedSection6A": true,
+        "industrialUndertaking": true,
+        "isProprietor": true,
+        "wilfulWithoutExcuse": false
+      },
+      "note": "Operative version and scenario scope are not established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "wilfulWithoutExcuse",
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "isProprietor",
+    "industrialUndertaking",
+    "contravenedSection6A"
+  ]
+}
