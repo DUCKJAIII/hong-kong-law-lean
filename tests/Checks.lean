@@ -246,4 +246,12 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : AlignmentReview.auditSalaryScreen ⟨true, some true, true⟩ = .rejectCurrentSubstitution := by decide
+example : AlignmentReview.auditSalaryScreen ⟨true, none, false⟩ = .needsPriorText := by decide
 end
+
+#print axioms HKLaw.AlignmentReview.alignment_partition
+#print axioms HKLaw.AlignmentReview.review_covers_snapshot
+#print axioms HKLaw.AlignmentReview.route_totals
+#print axioms HKLaw.AlignmentReview.lookup_states_cannot_route
+#print axioms HKLaw.AlignmentReview.cap122_current_substitution_rejected
