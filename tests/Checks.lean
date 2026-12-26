@@ -246,4 +246,11 @@ example : cap159M_s8A_6.postingDate (periodFacts cap159M_s8A_6) 20240228 = some 
     cap622_s107_2.actLimit (periodFacts cap622_s107_2) 20261127 weekend = some 20261212 ∧
     cap59_s6BA_5_b_i.expiryDate (periodFacts cap59_s6BA_5_b_i) 20010501
       [⟨20010601, some {}⟩] = some 20010601 := by decide +kernel
+example : Cap59SafetyTraining.resolveExpiry6BA6 true none = .unknownUnchecked := by decide
+example : Cap59SafetyTraining.mayEmploy6BA5 ⟨20010501, .newHireOnOrAfterAppointedDay, false, true⟩ = false := by decide
 end
+
+#print axioms HKLaw.Cap59SafetyTraining.unchecked_expiry_not_defaulted
+#print axioms HKLaw.Cap59SafetyTraining.appointed_day_and_grace_boundaries
+#print axioms HKLaw.Cap59SafetyTraining.replacement_preserves_original_expiry
+#print axioms HKLaw.Cap59SafetyTraining.termination19_guards_cap57_employees
