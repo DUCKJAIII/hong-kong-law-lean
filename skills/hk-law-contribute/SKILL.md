@@ -5,6 +5,8 @@ description: Draft or review one Hong Kong law contribution from the hong-kong-l
 
 # Contribute one Hong Kong law reading
 
+For a GitHub PR review, start with "Screen PR content first" in `CONTRIBUTING.md` on trusted `main`.
+
 Work from the folder containing `JOIN.md` and `contribute/work.py`. Read `JOIN.md` and `contribute/AGENTS.md` there. If neither the kit nor a project checkout is available, use a copied task prompt to draft a candidate and clearly mark every check you could not run.
 
 1. Prefer the user's chapter and pinpoint. Otherwise take one local suggestion with `python3 contribute/work.py start`. Use `python3 contribute/work.py --help` for other selectors. There is no global reservation.
