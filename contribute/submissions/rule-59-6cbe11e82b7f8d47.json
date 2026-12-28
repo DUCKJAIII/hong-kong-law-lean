@@ -1,0 +1,99 @@
+{
+  "action": "For the purposes of Cap. 59, have the same effect as the relevant certificate which it replaces.",
+  "actor": "Replacement relevant certificate",
+  "anchor": "s6BA_11",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "issuedPursuantToSubsection9Application": "That replacement relevant certificate was issued pursuant to an application made under section 6BA(9).",
+    "replacementCertificateIssued": "A replacement relevant certificate has been issued to replace a relevant certificate."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and a valid underlying relevant certificate within subsection (1). Subsection (11) does not infer or confer a new expiry date under subsection (6) (subsection (9) provides for a replacement in the same terms) and does not establish whether the replaced certificate was unexpired or whether subsection (10) satisfaction was properly reached.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(11)",
+  "quote": {
+    "en": "A replacement relevant certificate issued pursuant to an application under subsection (9) shall, for the purposes of this Ordinance, have the same effect as the relevant certificate which it replaces.",
+    "zh": "就本條例而言，應根據第(9)款提出的申請而補發的有關證明書具有與被替補的有關證明書相同的效力。"
+  },
+  "reason": "Subsection (11) equates a replacement relevant certificate with the original certificate for the purposes of Cap. 59 only where it was issued pursuant to a subsection (9) application, preserving rather than resetting the replaced certificate's effect and expiry date.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "sameEffect",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "issuedPursuantToSubsection9Application": true,
+        "replacementCertificateIssued": true,
+        "scope": true
+      },
+      "note": "Replacement issued pursuant to subsection (9) carries the same effect without inferring a new expiry date.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "issuedPursuantToSubsection9Application": false,
+        "replacementCertificateIssued": true,
+        "scope": true
+      },
+      "note": "Near miss: replacement was not issued pursuant to a subsection (9) application.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "replacementCertificateIssued": true,
+        "scope": true
+      },
+      "note": "Whether the replacement followed a subsection (9) application has not been checked.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "replacementCertificateIssued": false,
+        "scope": true
+      },
+      "note": "No replacement relevant certificate has been issued.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "issuedPursuantToSubsection9Application": true,
+        "scope": true
+      },
+      "note": "Whether a replacement relevant certificate was issued is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "issuedPursuantToSubsection9Application": true,
+        "replacementCertificateIssued": true,
+        "scope": false
+      },
+      "note": "Outside the operative version or scenario scope.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "issuedPursuantToSubsection9Application": true,
+        "replacementCertificateIssued": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "replacementCertificateIssued",
+    "issuedPursuantToSubsection9Application"
+  ]
+}
