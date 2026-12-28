@@ -15,18 +15,32 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
-example : LegislativeLifecycle.timelyVacancySelection53_2 .vacant true 6 = true := by decide
-example : LegislativeLifecycle.timelyVacancySelection53_2 .shortInability true 2 = false := by decide
-example : LegislativeLifecycle.mayApproveUnilateralShortTerm51_2 ⟨true, false, true, true, 500, 500⟩ = true := by decide
-example : LegislativeLifecycle.mayApproveUnilateralShortTerm51_2 ⟨true, true, true, true, 500, 500⟩ = false := by decide
-example : LegislativeLifecycle.legcoTermYears69 0 = none := by decide
-example : LegislativeLifecycle.legcoTermYears69 1 = some 2 := by decide
-example : LegislativeLifecycle.legcoTermYears69 2 = some 4 := by decide
-example : LegislativeLifecycle.timelyReconstitution70 true true 3 = true := by decide
-example : LegislativeLifecycle.timelyReconstitution70 true true 4 = false := by decide
-example : LegislativeLifecycle.billTakesEffect76 true true false = false := by decide
-example : LegislativeLifecycle.presidentMustDeclare79 ⟨false, false, 0, false, false, false, true, false, false, false, false, 90, 0, 0, false, 0, 0⟩ = false := by decide
-example : LegislativeLifecycle.presidentMustDeclare79 ⟨false, false, 0, false, false, false, true, true, false, false, false, 90, 0, 0, false, 0, 0⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 0, 20, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 0, 21, false⟩ = false := by decide
+example : Constitution.cat24_5
+    ⟨false, true, false, false, false, false, false, some 10, 9, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 10, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 20, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 21, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 21, 20, false⟩ = false := by decide
+example : Constitution.cat24_4
+    ⟨false, false, true, false, false, true, true, none, 35, false⟩ = false := by decide
+example : Constitution.cat24_4
+    ⟨false, false, true, true, false, true, true, none, 35, false⟩ = true := by decide
+example : Constitution.mustResign52
+    ⟨false, some .returnedBillTwiceRefused, false, 90, 60, true, false⟩ = false := by decide
+example : Constitution.mustResign52
+    ⟨false, some .returnedBillTwiceRefused, true, 90, 60, true, false⟩ = true := by decide
+example : Constitution.memberMayIntroduce74
+    ⟨true, false, false, false, true, false⟩ = false := by decide
+example : Constitution.memberMayIntroduce74
+    ⟨true, false, false, false, true, true⟩ = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -80,6 +94,15 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
+#print axioms HKLaw.Constitution.category24_domain
+#print axioms HKLaw.Constitution.cat24_6_disjoint
+#print axioms HKLaw.Constitution.cat24_5_age_transition
+#print axioms HKLaw.Constitution.cat24_5_parent_after_birth
+#print axioms HKLaw.Constitution.cat24_4_requires_immediate_precedence
+#print axioms HKLaw.Constitution.resignation_branch_contrasts
+#print axioms HKLaw.Constitution.no_second_dissolution_at_52_2
+#print axioms HKLaw.Constitution.consent_cannot_cure_excluded_subject
+#print axioms HKLaw.Constitution.no_single_tier_subject_screen
 #print axioms HKLaw.Continuity.corresponding_only_with_evidence
 #print axioms HKLaw.Definitions.grounded_unique
 #print axioms HKLaw.Employment.firstFourPass_iff
@@ -113,25 +136,6 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
-#print axioms HKLaw.LegislativeLifecycle.citation_53_45_recorded_as_procedure
-#print axioms HKLaw.LegislativeLifecycle.third_consecutive_ce_term_barred46
-#print axioms HKLaw.LegislativeLifecycle.consecutive_cap_boundaries46
-#print axioms HKLaw.LegislativeLifecycle.vacancy_selection_requires_vacancy_and_art45
-#print axioms HKLaw.LegislativeLifecycle.vacancy_window_exceeded53_2
-#print axioms HKLaw.LegislativeLifecycle.two_routes_in_51_are_mutually_exclusive
-#print axioms HKLaw.LegislativeLifecycle.no_unilateral_short_term_when_already_approved51
-#print axioms HKLaw.LegislativeLifecycle.no_unilateral_short_term_without_dissolution51
-#print axioms HKLaw.LegislativeLifecycle.no_unilateral_short_term_above_prior_year51
-#print axioms HKLaw.LegislativeLifecycle.citation_70_68_recorded_as_procedure
-#print axioms HKLaw.LegislativeLifecycle.first_term_uniquely_two_years69
-#print axioms HKLaw.LegislativeLifecycle.reconstitution_after_three_months_fails70
-#print axioms HKLaw.LegislativeLifecycle.signature_without_promulgation_not_effective76
-#print axioms HKLaw.LegislativeLifecycle.repassed_bill_without_signature_not_effective76
-#print axioms HKLaw.LegislativeLifecycle.compound_grounds_79_1_4_6_require_both_limbs
-#print axioms HKLaw.LegislativeLifecycle.consent_or_valid_reason_blocks_79_2
-#print axioms HKLaw.LegislativeLifecycle.non_vote_grounds_need_no_plenary_division79
-#print axioms HKLaw.LegislativeLifecycle.grounds_6_and_7_require_two_thirds_present
-#print axioms HKLaw.LegislativeLifecycle.no_vote_free_screen_for_79_6_and_7
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
