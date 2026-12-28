@@ -6,7 +6,7 @@ Use an existing project folder or extracted kit if it contains contribute/work.p
 2. Start a draft for the provision I specify, or run python3 contribute/work.py start --any. Check worked examples and pending proposals for overlap. Use docs/COVERAGE.md when available. Focus the draft on one condition, exception or counterexample.
 3. Check both official language texts, the applicable version and dates, exceptions and related provisions. For any judgment you rely on, cite the court, case, paragraph and holding. Test a case that changes the outcome and leave unsupported assessments unknown. Use a specific source question if the evidence is incomplete.
 4. Run python3 contribute/work.py check FILE --strict-source, then python3 contribute/work.py pack FILE --strict-source. Add --lean for a rule if the version in lean-toolchain is installed. If the local source is missing, return a question without --strict-source and report the gap. If updating an older proposal to a new release, generate a fresh draft and verify the new sources before packing.
-5. Return one JSON file from contribute/outbox/ and a note with its pinpoint, limits and checks actually run. Legal review stays pending. If I ask you to prepare a PR, use the generated filename in contribute/submissions/ and fill in the public repository's .github/pull_request_template.md. Reviewers complete the checklist. Get permission before installing, committing or submitting.
+5. Return one JSON file from contribute/outbox/ and a note with its pinpoint, limits and checks actually run. Legal review stays pending. If I ask you to prepare a PR, use the generated filename in contribute/submissions/ and fill in the public repository's .github/pull_request_template.md. Reviewers record their findings in the PR discussion. Get permission before installing, committing or submitting.
 
 提交一項香港法例建議
 
@@ -16,4 +16,4 @@ Use an existing project folder or extracted kit if it contains contribute/work.p
 2. 按我指定的條文建立草稿，或執行 python3 contribute/work.py start --any。先查相關示例及待覆核建議，避免重複。有 docs/COVERAGE.md 時一併查閱。草稿集中處理一項條件、例外或反例。
 3. 核對中英官方文本、適用版本及日期、例外和相關條文。如引用判例，寫明法院、引註、段落及判案理由。測試一個會改變結果的情境，欠缺依據的判斷保留未知。證據不足時提出具體法源疑問。
 4. 對草稿執行 python3 contribute/work.py check FILE --strict-source，再執行 python3 contribute/work.py pack FILE --strict-source。已安裝 lean-toolchain 指定的版本時，可為規則加 --lean。若缺少本機原文，交回查證問題，省略 --strict-source 並註明缺少哪項核對。把舊投稿移至新快照時，先建立新草稿並核對該版本的法源，再執行 pack。
-5. 交回 contribute/outbox/ 內一個 JSON 檔，列明條文位置、限制及實際做過的檢查。法律覆核仍待處理。如我要求準備 PR，請保留生成的檔名，放入 contribute/submissions/，並填寫公開專案的 .github/pull_request_template.md。覆核清單留給覆核者。安裝、提交 commit 或交回投稿前先取得同意。
+5. 交回 contribute/outbox/ 內一個 JSON 檔，列明條文位置、限制及實際做過的檢查。法律覆核仍待處理。如我要求準備 PR，請保留生成的檔名，放入 contribute/submissions/，並填寫公開專案的 .github/pull_request_template.md。覆核者在 PR 討論中記錄結果。安裝、提交 commit 或交回投稿前先取得同意。
