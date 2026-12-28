@@ -1,0 +1,99 @@
+{
+  "action": "Issue or cause to be issued a replacement relevant certificate pursuant to the subsection (9) application.",
+  "actor": "Commissioner for Labour",
+  "anchor": "s6BA_10",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "applicationUnder9": "An application for a replacement relevant certificate has been made to the Commissioner under section 6BA(9).",
+    "commissionerSatisfied": "The Commissioner is satisfied that the relevant certificate to be replaced has in fact been lost, defaced or destroyed."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and that the underlying certificate is a relevant certificate within subsection (1). Whether an application satisfies subsection (9) (including any statutory declaration requirement or expiry under subsection (6)), the evidentiary standard for satisfaction, and the replacement's legal effect under subsection (11) remain separate inputs.",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(10)",
+  "quote": {
+    "en": "The Commissioner shall issue or cause to be issued a replacement relevant certificate pursuant to an application under subsection (9) upon being satisfied that the relevant certificate which it will replace has in fact been lost, defaced or destroyed.",
+    "zh": "如有人根據第(9)款提出申請要求補發證明書以替補某份有關證明書，而處長信納該有關證明書確實已遺失、污損或銷毀，則處長須應申請補發或安排補發有關證明書。"
+  },
+  "reason": "Subsection (10) imposes a mandatory duty on the Commissioner to issue or arrange a replacement relevant certificate once both a subsection (9) application and the Commissioner's satisfaction of actual loss, defacement or destruction are established.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "replace",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "applicationUnder9": true,
+        "commissionerSatisfied": true,
+        "scope": true
+      },
+      "note": "Subsection (9) application made and Commissioner satisfied of actual loss, defacement or destruction.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "applicationUnder9": true,
+        "scope": true
+      },
+      "note": "Application submitted but no finding by the Commissioner yet.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "applicationUnder9": true,
+        "commissionerSatisfied": false,
+        "scope": true
+      },
+      "note": "Near miss: Commissioner is not satisfied that the certificate was lost, defaced or destroyed.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "applicationUnder9": false,
+        "scope": true
+      },
+      "note": "No application has been made under subsection (9).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "commissionerSatisfied": true,
+        "scope": true
+      },
+      "note": "Whether a subsection (9) application was made is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "applicationUnder9": true,
+        "commissionerSatisfied": true,
+        "scope": false
+      },
+      "note": "Outside the operative version or scenario scope.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "applicationUnder9": true,
+        "commissionerSatisfied": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "applicationUnder9",
+    "commissionerSatisfied"
+  ]
+}

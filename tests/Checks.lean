@@ -15,17 +15,32 @@ example : evaluateRole .procedure true true = none := by decide
 example : Constitution.actingOffice .vacant false true false = some .finance := by decide
 example : Constitution.localProposal159 36 24 90 60 false = false := by decide
 example : Constitution.localProposal159 36 24 90 60 true = true := by decide
-example : ConstitutionalReview.operativeForEvent17 ⟨true, some 5, false, true, true, .returnWholeLaw, false⟩ 10 20 = true := by decide
-example : ConstitutionalReview.operativeForEvent17 ⟨true, some 5, false, true, true, .returnWholeLaw, true⟩ 10 20 = false := by decide
-example : ConstitutionalReview.operativeForEvent17 ⟨true, some 15, false, true, true, .returnWholeLaw, false⟩ 10 20 = false := by decide
-example : ConstitutionalReview.mustSeekInterpretation158_3 ⟨false, .centralRegionRelationship, .finalUnappealable, true, true⟩ = false := by decide
-example : ConstitutionalReview.mustSeekInterpretation158_3 ⟨true, .centralRegionRelationship, .finalUnappealable, true, true⟩ = true := by decide
-example : ConstitutionalReview.governingRuleForCase158_3 ⟨true, true, true, false, false⟩ true = .standingCommitteeReading := by decide
-example : ConstitutionalReview.instrumentSurvives160_2 true false = true := by decide
-example : ConstitutionalReview.instrumentSurvives160_2 true true = false := by decide
-example : ConstitutionalReview.validReturn17_3 ⟨true, some 5, true, true, true, .purportToAmend, false⟩ = false := by decide
-example : ConstitutionalReview.screenRestriction39_2 ⟨true, true, false, true, true⟩ = .contravenesParagraph39_1 := by decide
-example : ConstitutionalReview.governingRuleForCase158_3 ⟨true, true, true, false, true⟩ true = .courtPriorOrderProtected := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 0, 20, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 0, 21, false⟩ = false := by decide
+example : Constitution.cat24_5
+    ⟨false, true, false, false, false, false, false, some 10, 9, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 10, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 20, false⟩ = true := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 10, 21, false⟩ = false := by decide
+example : Constitution.permanentResident24
+    ⟨false, true, false, false, false, false, false, some 21, 20, false⟩ = false := by decide
+example : Constitution.cat24_4
+    ⟨false, false, true, false, false, true, true, none, 35, false⟩ = false := by decide
+example : Constitution.cat24_4
+    ⟨false, false, true, true, false, true, true, none, 35, false⟩ = true := by decide
+example : Constitution.mustResign52
+    ⟨false, some .returnedBillTwiceRefused, false, 90, 60, true, false⟩ = false := by decide
+example : Constitution.mustResign52
+    ⟨false, some .returnedBillTwiceRefused, true, 90, 60, true, false⟩ = true := by decide
+example : Constitution.memberMayIntroduce74
+    ⟨true, false, false, false, true, false⟩ = false := by decide
+example : Constitution.memberMayIntroduce74
+    ⟨true, false, false, false, true, true⟩ = true := by decide
 example : Timeline.listingCount 20171104 = some 13 := by decide +kernel
 example : Timeline.anthemOrdinanceStarted 20171104 = some false := by decide
 example : Companies.labels 766 = some [.s291, .s291A] := by decide +kernel
@@ -79,6 +94,15 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Reading.differ_iff
 #print axioms HKLaw.Annex.seventy_one_guarantees_split
 #print axioms HKLaw.Constitution.condition_import_blocks_every_vacancy
+#print axioms HKLaw.Constitution.category24_domain
+#print axioms HKLaw.Constitution.cat24_6_disjoint
+#print axioms HKLaw.Constitution.cat24_5_age_transition
+#print axioms HKLaw.Constitution.cat24_5_parent_after_birth
+#print axioms HKLaw.Constitution.cat24_4_requires_immediate_precedence
+#print axioms HKLaw.Constitution.resignation_branch_contrasts
+#print axioms HKLaw.Constitution.no_second_dissolution_at_52_2
+#print axioms HKLaw.Constitution.consent_cannot_cure_excluded_subject
+#print axioms HKLaw.Constitution.no_single_tier_subject_screen
 #print axioms HKLaw.Continuity.corresponding_only_with_evidence
 #print axioms HKLaw.Definitions.grounded_unique
 #print axioms HKLaw.Employment.firstFourPass_iff
@@ -112,19 +136,6 @@ example : Inactive.status549_s90 7 false = Inactive.status549_s90 7 false (some 
 #print axioms HKLaw.Transitions.rule15_bounds
 #print axioms HKLaw.Transitions.later_member
 #print axioms HKLaw.Transitions.fixedPenalty237C_iff
-#print axioms HKLaw.ConstitutionalReview.citation_18_8_recorded_as_scope
-#print axioms HKLaw.ConstitutionalReview.declaration1997_blocks_adoption_and_maintenance
-#print axioms HKLaw.ConstitutionalReview.discovered_conflict_triggers_160_and_bars_maintenance8
-#print axioms HKLaw.ConstitutionalReview.instrumentSurvives160_2_iff
-#print axioms HKLaw.ConstitutionalReview.reporting_does_not_affect_entry_into_force
-#print axioms HKLaw.ConstitutionalReview.return17_3_requires_local_enactment
-#print axioms HKLaw.ConstitutionalReview.standing_committee_cannot_amend17_3
-#print axioms HKLaw.ConstitutionalReview.return17_3_immediate_and_non_retroactive_by_default
-#print axioms HKLaw.ConstitutionalReview.citation_39_1_recorded_as_constraint
-#print axioms HKLaw.ConstitutionalReview.statutory_prescription_alone_insufficient39_2
-#print axioms HKLaw.ConstitutionalReview.autonomy_topic_never_requires_referral158_2
-#print axioms HKLaw.ConstitutionalReview.non_adjudication_appealable_or_non_determinative_needs_no_referral158_3
-#print axioms HKLaw.ConstitutionalReview.ng_siu_tung_order_and_party_boundaries
 #print axioms HKLaw.Addresses.Snapshot.address_totals
 #print axioms HKLaw.Addresses.Snapshot.count_noExactKey
 #print axioms HKLaw.Current.Snapshot.totals
