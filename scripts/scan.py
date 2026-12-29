@@ -237,7 +237,10 @@ def inspect(raw, row, lang, *, include_schedules=False, legacy_act_veto=False):
                 if parsed:
                     if context not in contexts:
                         contexts[context] = context_external(context, legacy_act_veto=legacy_act_veto)
+                    # Inside a schedule, a section-level label without explicit scope
+                    # may refer to a section of the schedule rather than the main body.
                     other = (contexts[context] or
+                             (in_schedule and parsed[0] == "section") or
                              bool(re.match(r"^\s*(?:of\b|under\b|in\s+(?:Part|Schedule))",
                                            n.tail or "", re.I)))
                     refs.append([source, parsed[0], parsed[1], target_path(parsed, section), other])

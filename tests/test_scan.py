@@ -172,10 +172,10 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(
             sched_doc["plain"],
             [
-                ["sch1_s1_1", "section", "2", "s2", False],
+                ["sch1_s1_1", "section", "2", "s2", True],
                 ["sch1_s1_1", "subsection", "(2)", "sch1_s1_2", False],
                 ["sch1_s1_2", "section", "2", "s2", True],
-                ["sch3_1", "section", "1", "s1", False],
+                ["sch3_1", "section", "1", "s1", True],
             ],
         )
 
@@ -183,13 +183,54 @@ class ScanTests(unittest.TestCase):
         self.assertEqual(
             details["9"],
             [
-                ["sch1_s1_1", "s2", 1, "repealed", "repealed"],
                 ["sch1_s1_1", "sch1_s1_2", 1, "operational", "operational"],
-                ["sch3_1", "s1", 1, "operational", "operational"],
             ],
         )
-        self.assertEqual(result["checks"]["common_explicit_inactive"], 1)
-        self.assertEqual(result["checks"]["common_explicit_operational"], 2)
+        self.assertEqual(result["checks"].get("common_explicit_inactive", 0), 0)
+        self.assertEqual(result["checks"]["common_explicit_operational"], 1)
+
+    def test_schedule_section_ref_cap155l_sch2_s2_left_unresolved(self):
+        # Regression case modeled on Cap. 155L Schedule 2 s. 2: main-body s. 1 is omitted,
+        # while sch2_s2 cites section 1 (the schedule provision, not main-body s1).
+        en = (
+            '<schedule temporalId="sch2" status="operational"><num>Schedule 2</num>'
+            '<section temporalId="sch2_s1" status="operational"><num>1.</num>'
+            '<content>Schedule definition.</content></section>'
+            '<section temporalId="sch2_s2" status="operational"><num>2.</num>'
+            '<subsection temporalId="sch2_s2_1"><num>(1)</num>'
+            '<content>For <ref>section 1</ref>, apply <ref>subsection (2)</ref>.</content></subsection>'
+            '<subsection temporalId="sch2_s2_2"><num>(2)</num>'
+            '<content>Calculation rule.</content></subsection></section></schedule>'
+        )
+        tc = (
+            '<schedule temporalId="sch2" status="operational"><num>附表2</num>'
+            '<section temporalId="sch2_s1" status="operational"><num>1.</num>'
+            '<content>附表定義。</content></section>'
+            '<section temporalId="sch2_s2" status="operational"><num>2.</num>'
+            '<subsection temporalId="sch2_s2_1"><num>(1)</num>'
+            '<content>就<ref>第1條</ref>而言，適用<ref>第(2)款</ref>。</content></subsection>'
+            '<subsection temporalId="sch2_s2_2"><num>(2)</num>'
+            '<content>計算規則。</content></subsection></section></schedule>'
+        )
+        default_doc = inspect(en)
+        self.assertFalse(default_doc["plain"])
+        self.assertNotIn("sch2_s2_1", default_doc["nodes"])
+
+        sched_doc = inspect(en, include_schedules=True)
+        self.assertEqual(
+            sched_doc["plain"],
+            [
+                ["sch2_s2_1", "section", "1", "s1", True],
+                ["sch2_s2_1", "subsection", "(2)", "sch2_s2_2", False],
+            ],
+        )
+
+        result, warnings, _, details = pair(en, tc, include_schedules=True)
+        self.assertEqual(result["grouped_review_items"], {})
+        self.assertFalse(any(row[3] == "local_missing" for row in warnings))
+        self.assertEqual(details["9"], [["sch2_s2_1", "sch2_s2_2", 1, "operational", "operational"]])
+        self.assertEqual(result["checks"]["common_explicit_operational"], 1)
+        self.assertEqual(result["checks"].get("common_explicit_missing", 0), 0)
 
     def test_schedule_cache_files_remain_isolated(self):
         with tempfile.TemporaryDirectory() as tmp:
