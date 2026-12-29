@@ -40,6 +40,7 @@ import HKLaw.Links
 import HKLaw.MissingReview
 import HKLaw.NormData
 import HKLaw.Paired
+import HKLaw.PairedReview
 import HKLaw.Provisions
 import HKLaw.PublicOffice
 import HKLaw.Qualifications
