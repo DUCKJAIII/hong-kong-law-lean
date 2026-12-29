@@ -7,9 +7,12 @@ import HKLaw.Constitution
 The predicates below test only the stated constitutional conditions in
 Articles 46, 51, 53(2), 69, 70, 76 and 79(1)–(7) of the Basic Law. How a
 remainder term under the 27 April 2005 Standing Committee interpretation of
-Article 53(2) is counted, and whether a sentence meets the English ("one month
-or more") and Chinese ("一個月以上") wording in Article 79(6), are inputs
-supplied explicitly by the caller.
+Article 53(2) is counted, whether dissolution is what prevents appropriation
+approval and whether expenditure follows the previous fiscal year's level under
+Article 51(2), whether a bill satisfies its separate commencement condition
+after Article 76, and whether a sentence meets the English ("one month or more")
+and Chinese ("一個月以上") wording in Article 79(6), are inputs supplied
+explicitly by the caller.
 Text and pinpoints: https://www.basiclaw.gov.hk/en/basiclaw/chapter4.html
 and https://www.basiclaw.gov.hk/tc/basiclaw/chapter4.html
 -/
@@ -113,7 +116,9 @@ structure Appropriation51 where
   budgetRefusedByLegCo : Bool
   appropriationAlreadyApproved : Bool
   legcoAlreadyDissolved : Bool
+  dissolutionPreventsApproval : Bool
   priorToNewLegCoElection : Bool
+  basedOnPreviousFiscalYearLevel : Bool
   proposedExpenditure : Nat
   previousFiscalYearExpenditure : Nat
   deriving Repr, DecidableEq
@@ -129,12 +134,15 @@ def mayApplyToLegCoProvisional51_1 (a : Appropriation51) : Bool :=
 /-- Article 51, second sentence: unilateral approval of provisional short-term
 appropriations requires that appropriation of public funds cannot be approved
 because the Council has already been dissolved (`!a.appropriationAlreadyApproved &&
-a.legcoAlreadyDissolved`), that the new Council has not yet been elected, and
-that expenditure stays within the previous fiscal year's level. -/
+a.legcoAlreadyDissolved && a.dissolutionPreventsApproval`), that the new Council
+has not yet been elected, and that expenditure is explicitly based on and within
+the previous fiscal year's level. -/
 def mayApproveUnilateralShortTerm51_2 (a : Appropriation51) : Bool :=
   !a.appropriationAlreadyApproved &&
     a.legcoAlreadyDissolved &&
+    a.dissolutionPreventsApproval &&
     a.priorToNewLegCoElection &&
+    a.basedOnPreviousFiscalYearLevel &&
     decide (a.proposedExpenditure ≤ a.previousFiscalYearExpenditure)
 
 theorem two_routes_in_51_are_mutually_exclusive (a : Appropriation51) :
@@ -151,6 +159,16 @@ theorem no_unilateral_short_term_without_dissolution51 (a : Appropriation51)
     (sitting : a.legcoAlreadyDissolved = false) :
     mayApproveUnilateralShortTerm51_2 a = false := by
   simp [mayApproveUnilateralShortTerm51_2, sitting]
+
+theorem no_unilateral_short_term_unless_dissolution_prevents_approval51 (a : Appropriation51)
+    (notCausedByDissolution : a.dissolutionPreventsApproval = false) :
+    mayApproveUnilateralShortTerm51_2 a = false := by
+  simp [mayApproveUnilateralShortTerm51_2, notCausedByDissolution]
+
+theorem no_unilateral_short_term_without_prior_year_basis51 (a : Appropriation51)
+    (notPriorYearBasis : a.basedOnPreviousFiscalYearLevel = false) :
+    mayApproveUnilateralShortTerm51_2 a = false := by
+  simp [mayApproveUnilateralShortTerm51_2, notPriorYearBasis]
 
 theorem no_unilateral_short_term_above_prior_year51 (a : Appropriation51)
     (excess : a.previousFiscalYearExpenditure < a.proposedExpenditure) :
@@ -223,22 +241,39 @@ Paired statutory text (`Cap. A101`, `BL76`, 1 July 1997 edition):
 - ZH: 「香港特別行政區立法會通過的法案，須經行政長官簽署、公布，方能生效。」
 -/
 
-def billTakesEffect76 (passedByLegCo signedByCE promulgatedByCE : Bool) : Bool :=
+/-- Article 76: whether a passed bill satisfies the signature and promulgation
+conditions required before it may take effect. Commencement is checked
+separately. -/
+def billArt76ConditionsMet (passedByLegCo signedByCE promulgatedByCE : Bool) : Bool :=
   passedByLegCo && signedByCE && promulgatedByCE
 
-theorem signature_without_promulgation_not_effective76 (passed : Bool) :
-    billTakesEffect76 passed true false = false ∧
-    billTakesEffect76 passed false true = false := by
-  cases passed <;> exact ⟨rfl, rfl⟩
+/-- Article 76 together with a separate commencement check: a passed bill takes
+effect only after signature and promulgation by the Chief Executive are met and
+the separate commencement condition holds. -/
+def billTakesEffect76 (passedByLegCo signedByCE promulgatedByCE
+    commencementMet : Bool) : Bool :=
+  billArt76ConditionsMet passedByLegCo signedByCE promulgatedByCE && commencementMet
+
+theorem art76_conditions_met_without_commencement :
+    billArt76ConditionsMet true true true = true ∧
+    billTakesEffect76 true true true false = false ∧
+    billTakesEffect76 true true true true = true := by decide
+
+theorem signature_without_promulgation_not_effective76 (passed commencement : Bool) :
+    billArt76ConditionsMet passed true false = false ∧
+    billArt76ConditionsMet passed false true = false ∧
+    billTakesEffect76 passed true false commencement = false ∧
+    billTakesEffect76 passed false true commencement = false := by
+  cases passed <;> cases commencement <;> exact ⟨rfl, rfl, rfl, rfl⟩
 
 /-- Even when a returned bill is re-passed by two-thirds of all members under
 Article 49, refusal of signature leaves Article 76 unsatisfied (routing the
 impasse to Articles 50 and 52 rather than self-executing commencement). -/
 theorem repassed_bill_without_signature_not_effective76 (f : BillFacts)
-    (refused : f.refusedSignature = true) (promulgated : Bool) :
+    (refused : f.refusedSignature = true) (promulgated commencement : Bool) :
     billTakesEffect76 (twoThirds f.allMembers f.votedForAgain) (!f.refusedSignature)
-      promulgated = false := by
-  simp [billTakesEffect76, refused]
+      promulgated commencement = false := by
+  simp [billTakesEffect76, billArt76ConditionsMet, refused]
 
 /-! ## Article 79(1)–(7) · all seven disqualification grounds and plenary-vote boundary · 立法會議員喪失資格之七項情況及三分之二出席表決門檻
 
