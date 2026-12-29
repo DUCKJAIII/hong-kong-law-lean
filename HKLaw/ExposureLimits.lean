@@ -216,15 +216,28 @@ structure DeemedRule6Notice where
   deemedGivenDay : Nat
   deriving Repr, DecidableEq, BEq
 
+/-- The two verified bases covered by `screenDeemedRule6`: `.consolidated` and
+`.unconsolidatedAndConsolidated`. Unconsolidated-only notices are excluded
+(returning `none`) unless an explicit statutory saving or authority establishes
+their validity immediately before `1 July 2019` (see HKMA SPM `CR-L-1`,
+31 Aug 2001, `20010831-2-EN.pdf`, p. 2). -/
+def isVerifiedRule6Basis : ConsolidationBasis → Bool
+  | .unconsolidated => false
+  | .consolidated => true
+  | .unconsolidatedAndConsolidated => true
+
 /-- Deeming screen for Cap. 155S rr. 102(1)–(2), 109(1)–(2), 114(1)–(2), and
 120(1)–(2) (given to an authorized institution): a pre-1 July 2019 `Cap. 155
 s. 79A` notice produces a deemed `r. 6(1)` notice on `20190701` iff it was in
-effect immediately before `20190701` and its subrule `(2)` subject matches that
-rule's former Part XV section. -/
+effect immediately before `20190701`, its subrule `(2)` subject matches that
+rule's former Part XV section, and its basis is one of the two verified bases
+(`.consolidated` or `.unconsolidatedAndConsolidated`). -/
 def screenDeemedRule6 (r : Referring79ARule) (inEffectBefore20190701 : Bool)
     (noticeSubject : FormerPartXVSection) (basis : ConsolidationBasis) :
     Option DeemedRule6Notice :=
-  if inEffectBefore20190701 && noticeSubject == requiredFormerSubject r then
+  if inEffectBefore20190701 &&
+      noticeSubject == requiredFormerSubject r &&
+      isVerifiedRule6Basis basis then
     some ⟨mappedBelrTarget r, basis, belrCommencementDay⟩
   else
     none
@@ -233,8 +246,20 @@ theorem screenDeemedRule6_iff (r : Referring79ARule) (live : Bool)
     (subj : FormerPartXVSection) (basis : ConsolidationBasis) :
     screenDeemedRule6 r live subj basis =
       some ⟨mappedBelrTarget r, basis, 20190701⟩ ↔
-      live = true ∧ subj = requiredFormerSubject r := by
+      live = true ∧ subj = requiredFormerSubject r ∧
+      isVerifiedRule6Basis basis = true := by
   cases r <;> cases live <;> cases subj <;> cases basis <;> decide
+
+theorem screenDeemedRule6_boundaries :
+    screenDeemedRule6 .rule102 true .s87A .consolidated =
+      some ⟨.rule23, .consolidated, 20190701⟩ ∧
+    screenDeemedRule6 .rule102 true .s87A .unconsolidatedAndConsolidated =
+      some ⟨.rule23, .unconsolidatedAndConsolidated, 20190701⟩ ∧
+    screenDeemedRule6 .rule102 true .s87A .unconsolidated = none ∧
+    screenDeemedRule6 .rule109 true .s88 .unconsolidated = none ∧
+    screenDeemedRule6 .rule114 true .s81 .unconsolidated = none ∧
+    screenDeemedRule6 .rule120 true .s83 .unconsolidated = none := by
+  decide
 
 theorem bare_s79A_target_cannot_route :
     (∀ r : Referring79ARule, (rule79AHit r).target = "s79A" ∧

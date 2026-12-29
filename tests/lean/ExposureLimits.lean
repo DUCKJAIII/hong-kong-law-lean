@@ -8,6 +8,8 @@ set_option maxHeartbeats 2000000
 
 example : ExposureLimits.historyHits155S.length = 9 := by decide +kernel
 example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .consolidated = some ⟨.rule23, .consolidated, 20190701⟩ := by decide
+example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .unconsolidatedAndConsolidated = some ⟨.rule23, .unconsolidatedAndConsolidated, 20190701⟩ := by decide
+example : ExposureLimits.screenDeemedRule6 .rule102 true .s87A .unconsolidated = none := by decide
 example : ExposureLimits.screen103 .express87A_2_a true false true true (some 20190930) = .deemedRule24_1Valid true := by decide
 example : ExposureLimits.screen103 .express87A_2_a true false true false (some 20190930) = .deemedRule24_1Valid false := by decide
 example : ExposureLimits.screen103 .deemedVia87A_3 true false true true none = .unknownCompletionDate true := by decide
@@ -19,6 +21,7 @@ example : ExposureLimits.screen122 true true true 20190630 = .beforeBelrCommence
 #print axioms HKLaw.ExposureLimits.double_83_and_parent_edition_paths
 #print axioms HKLaw.ExposureLimits.prefix_strip_collides_on_s83
 #print axioms HKLaw.ExposureLimits.screenDeemedRule6_iff
+#print axioms HKLaw.ExposureLimits.screenDeemedRule6_boundaries
 #print axioms HKLaw.ExposureLimits.bare_s79A_target_cannot_route
 #print axioms HKLaw.ExposureLimits.both_87A_3_sources_qualify103
 #print axioms HKLaw.ExposureLimits.screen103_valid_iff
