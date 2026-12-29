@@ -577,22 +577,27 @@ theorem layout_edition_paths :
 /-- Cap. 541B s. 2A(4)(a)–(c) inclement-weather postponement screen for paired
 Table 1 electoral-registration deadlines (including the 8 sibling-flattened
 `s. 26(4A)` rows): postponement applies only when the provision pair appears
-opposite in Column 1 and Column 2 of Table 1, both prescribe the same date, and
-that date falls on an inclement weather warning day. `nextNonWarningWorkingDay`,
-when present, is assumed to be a caller-supplied valid working day outside any
-inclement weather warning day. -/
+opposite in Column 1 and Column 2 of Table 1, the former provision specifies a
+day and month under `s. 2A(4)(a)` (not merely a relative deadline that happens
+to fall on the same date), both prescribe the same date, and that date falls on
+an inclement weather warning day. `nextNonWarningWorkingDay`, when present, is
+assumed to be a caller-supplied valid working day outside any inclement weather
+warning day. -/
 inductive WeatherRollover541B where
   | outsideTable1OrDifferentDates
+  | formerMissingDayAndMonth
   | keepPrescribedDate
   | postponedToWorkingDay (substitutedDay : Nat)
   | missingNextNonWarningWorkingDay
   deriving Repr, DecidableEq, BEq
 
-def screenCap541B_2A_4 (pairedInTable1 sameDatePrescribed
-    fallsOnInclementWeatherDay : Bool)
+def screenCap541B_2A_4 (pairedInTable1 formerSpecifiesDayAndMonth
+    sameDatePrescribed fallsOnInclementWeatherDay : Bool)
     (nextNonWarningWorkingDay : Option Nat) : WeatherRollover541B :=
   if !pairedInTable1 || !sameDatePrescribed then
     .outsideTable1OrDifferentDates
+  else if !formerSpecifiesDayAndMonth then
+    .formerMissingDayAndMonth
   else if !fallsOnInclementWeatherDay then
     .keepPrescribedDate
   else
@@ -600,12 +605,19 @@ def screenCap541B_2A_4 (pairedInTable1 sameDatePrescribed
     | some d => .postponedToWorkingDay d
     | none => .missingNextNonWarningWorkingDay
 
+theorem cap541B_s2A_4_a_requires_day_and_month (weather : Bool)
+    (nextDay : Option Nat) :
+    screenCap541B_2A_4 true false true weather nextDay = .formerMissingDayAndMonth := by
+  simp [screenCap541B_2A_4]
+
 theorem cap541B_rollover_boundaries :
-    screenCap541B_2A_4 true true true (some 20260504) = .postponedToWorkingDay 20260504 ∧
-    screenCap541B_2A_4 true false true (some 20260504) = .outsideTable1OrDifferentDates ∧
-    screenCap541B_2A_4 false true true (some 20260504) = .outsideTable1OrDifferentDates ∧
-    screenCap541B_2A_4 true true false (some 20260504) = .keepPrescribedDate ∧
-    screenCap541B_2A_4 true true true none = .missingNextNonWarningWorkingDay := by
+    screenCap541B_2A_4 true true true true (some 20260504) = .postponedToWorkingDay 20260504 ∧
+    -- Two relative deadlines happening to land on the same date do not satisfy s. 2A(4)(a).
+    screenCap541B_2A_4 true false true true (some 20260504) = .formerMissingDayAndMonth ∧
+    screenCap541B_2A_4 true true false true (some 20260504) = .outsideTable1OrDifferentDates ∧
+    screenCap541B_2A_4 false true true true (some 20260504) = .outsideTable1OrDifferentDates ∧
+    screenCap541B_2A_4 true true true false (some 20260504) = .keepPrescribedDate ∧
+    screenCap541B_2A_4 true true true true none = .missingNextNonWarningWorkingDay := by
   decide
 
 inductive StmRiskClass where
