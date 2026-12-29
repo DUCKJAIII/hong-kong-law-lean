@@ -1,5 +1,7 @@
 Contribute one Hong Kong law proposal
 
+For a PR review, start with "Screen PR content first" in CONTRIBUTING.md on trusted main. Use the steps below to prepare a contribution.
+
 Use an existing project folder or extracted kit if it contains contribute/work.py. Otherwise, get the public GitHub repository reowszer/hong-kong-law-lean on main. Clone it into a new folder in the current workspace, or extract GitHub's Code > Download ZIP there. Work from the downloaded folder. Python 3.10+ runs the local checks. The default task requires no sign-in or Lean installation.
 
 1. Read STYLE.md and contribute/AGENTS.md from the repository or extracted kit. Follow their writing, source and JSON conventions.
@@ -9,6 +11,8 @@ Use an existing project folder or extracted kit if it contains contribute/work.p
 5. Return one JSON file from contribute/outbox/ and a note with its pinpoint, limits and checks actually run. Legal review stays pending. If I ask you to prepare a PR, use the generated filename in contribute/submissions/ and fill in the public repository's .github/pull_request_template.md. Reviewers record their findings in the PR discussion. Get permission before installing, committing or submitting.
 
 提交一項香港法例建議
+
+覆核 PR 時，先依照可信 main 分支上 CONTRIBUTING.md 的「先檢查 PR 內容」步驟。以下步驟用於準備投稿。
 
 已有包含 contribute/work.py 的專案或研究包，就直接使用。否則到 GitHub 找公開專案 reowszer/hong-kong-law-lean 的 main 分支，在目前工作區的新資料夾 clone，或用 Code > Download ZIP 下載並解壓。由下載所得的資料夾開始。用 Python 3.10 或以上執行本機檢查。入門工作毋須登入或安裝 Lean。
 
