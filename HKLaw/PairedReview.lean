@@ -83,9 +83,11 @@ theorem glyph_direction_not_uniform :
   exact (by decide : LanguageSide.english ≠ LanguageSide.chinese) clash
 
 /-- Historical screen for Cap. 7 s. 141(2) (`3(b)` vs `3(a)` for agreements
-lodged before 1 July 1985 citing Ord. 32/1985 ss. 3, 28 and Cap. 7 s. 18). -/
+lodged under s. 18(2)(c) before 1 July 1985 citing Ord. 32/1985 ss. 3, 28
+and Cap. 7 s. 18). -/
 structure Cap7HistoricalFacts where
   beforeJuly1985 : Bool
+  lodgedUnderSection18_2_c : Bool
   ord1985Sections3And28Retrieved : Option Bool
   cap7s18TextVerified : Option Bool
   deriving Repr, DecidableEq
@@ -97,16 +99,21 @@ inductive Cap7Outcome where
   deriving Repr, DecidableEq
 
 def cap7HistoricalScreen (f : Cap7HistoricalFacts) : Cap7Outcome :=
-  if !f.beforeJuly1985 then .outsideHistoricalException
+  if !f.beforeJuly1985 || !f.lodgedUnderSection18_2_c then .outsideHistoricalException
   else match f.ord1985Sections3And28Retrieved, f.cap7s18TextVerified with
     | some true, some true => .readyToReconcile
     | _, _ => .unresolved
 
+theorem cap7_requires_s18_2_c_route (o c : Option Bool) :
+    cap7HistoricalScreen ⟨true, false, o, c⟩ = .outsideHistoricalException := by
+  rfl
+
 theorem cap7_missing_1985_text_stays_unresolved :
-    cap7HistoricalScreen ⟨true, none, some true⟩ = .unresolved ∧
-    cap7HistoricalScreen ⟨true, some true, none⟩ = .unresolved ∧
-    cap7HistoricalScreen ⟨true, some true, some true⟩ = .readyToReconcile ∧
-    cap7HistoricalScreen ⟨false, none, none⟩ = .outsideHistoricalException := by
+    cap7HistoricalScreen ⟨true, true, none, some true⟩ = .unresolved ∧
+    cap7HistoricalScreen ⟨true, true, some true, none⟩ = .unresolved ∧
+    cap7HistoricalScreen ⟨true, true, some true, some true⟩ = .readyToReconcile ∧
+    cap7HistoricalScreen ⟨true, false, some true, some true⟩ = .outsideHistoricalException ∧
+    cap7HistoricalScreen ⟨false, true, none, none⟩ = .outsideHistoricalException := by
   decide
 
 end HKLaw.PairedReview
