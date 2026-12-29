@@ -31,6 +31,7 @@ import HKLaw.ExchangeData
 import HKLaw.ExposureLimits
 import HKLaw.FineAnomalies
 import HKLaw.FineData
+import HKLaw.HistoryTransitions
 import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
