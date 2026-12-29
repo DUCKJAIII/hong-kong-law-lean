@@ -5,8 +5,11 @@ import HKLaw.Catalogue
 
 The predicates below test only the stated constitutional structure in
 Articles 8, 17, 39, 158 and 160 of the Basic Law. Whether a particular
-rule contravenes the Basic Law or an international covenant, and how a
-provision is classified on substance, are supplied explicitly by the caller.
+rule contravenes the Basic Law or an international covenant, how a
+provision is classified on substance, whether a particular event is covered
+by a local-law retroactivity exception under Article 17(3), and whether a
+court is applying the provision covered by a Standing Committee interpretation
+under Article 158(3) are supplied explicitly by the caller.
 Text and pinpoints:
 * https://www.basiclaw.gov.hk/en/basiclaw/chapter1.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter1.html
 * https://www.basiclaw.gov.hk/en/basiclaw/chapter2.html · https://www.basiclaw.gov.hk/tc/basiclaw/chapter2.html
@@ -166,12 +169,15 @@ def validReturn17_3 (f : EnactedLaw17) : Bool :=
     (f.step == .returnWholeLaw)
 
 /-- Whether the enacted law is operative for an event at `eventTick` relative
-to a Standing Committee return at `returnTick`. -/
-def operativeForEvent17 (f : EnactedLaw17) (eventTick returnTick : Nat) : Bool :=
+to a Standing Committee return at `returnTick`. Under Article 17(3), a pre-return
+event is retroactively invalidated only when local law provides for retroactivity
+and covers that particular event (`eventCoveredByLocalLawRetroactivity`). -/
+def operativeForEvent17 (f : EnactedLaw17) (eventTick returnTick : Nat)
+    (eventCoveredByLocalLawRetroactivity : Bool) : Bool :=
   if !enteredIntoForceAt17_2 f eventTick then false
   else if !validReturn17_3 f then true
   else if returnTick ≤ eventTick then false
-  else !f.hkLawMakesInvalidationRetroactive
+  else !(f.hkLawMakesInvalidationRetroactive && eventCoveredByLocalLawRetroactivity)
 
 theorem reporting_does_not_affect_entry_into_force (f : EnactedLaw17) (t : Nat) :
     enteredIntoForceAt17_2 { f with reportedForRecord := false } t =
@@ -188,10 +194,10 @@ theorem standing_committee_cannot_amend17_3 (f : EnactedLaw17)
   have neStep : (StandingCommitteeStep17.purportToAmend == .returnWholeLaw) = false := rfl
   simp [validReturn17_3, amend, neStep]
 
-/-- Without local statutory retroactivity, a valid Article 17(3) return
-invalidates an already-commenced law immediately at `returnTick` while leaving
-post-commencement, pre-return events unaffected (and pre-commencement events
-inoperative). -/
+/-- Without local statutory retroactivity covering the particular event, a valid
+Article 17(3) return invalidates an already-commenced law immediately at
+`returnTick` while leaving post-commencement, pre-return events unaffected (and
+pre-commencement events inoperative). -/
 theorem return17_3_immediate_and_non_retroactive_by_default (f : EnactedLaw17)
     (enacted : f.enactedByHKSARLegislature = true)
     {startTick preStart before after returnTick : Nat}
@@ -201,10 +207,11 @@ theorem return17_3_immediate_and_non_retroactive_by_default (f : EnactedLaw17)
     (hPre : preStart < startTick)
     (hStarted : startTick ≤ before)
     (hBefore : before < returnTick) (hAfter : returnTick ≤ after) :
-    operativeForEvent17 f preStart returnTick = false ∧
-      operativeForEvent17 f before returnTick = true ∧
-      operativeForEvent17 f after returnTick = false ∧
-      operativeForEvent17 { f with hkLawMakesInvalidationRetroactive := true } before returnTick = false := by
+    operativeForEvent17 f preStart returnTick false = false ∧
+      operativeForEvent17 f before returnTick false = true ∧
+      operativeForEvent17 f after returnTick false = false ∧
+      operativeForEvent17 { f with hkLawMakesInvalidationRetroactive := true } before returnTick false = true ∧
+      operativeForEvent17 { f with hkLawMakesInvalidationRetroactive := true } before returnTick true = false := by
   have notPre : ¬ startTick ≤ preStart := Nat.not_le_of_gt hPre
   have notAfter : ¬ returnTick ≤ before := Nat.not_le_of_gt hBefore
   have hStartedAfter : startTick ≤ after := Nat.le_trans hStarted (Nat.le_of_lt (Nat.lt_of_lt_of_le hBefore hAfter))
@@ -220,11 +227,25 @@ theorem return17_3_immediate_and_non_retroactive_by_default (f : EnactedLaw17)
   have hValidRetro :
       validReturn17_3 { f with hkLawMakesInvalidationRetroactive := true } = true :=
     ret
-  refine ⟨?_, ?_, ?_, ?_⟩
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
   · simp [operativeForEvent17, hEnteredPre]
   · simp [operativeForEvent17, hEnteredBefore, ret, notAfter, noRetro]
   · simp [operativeForEvent17, hEnteredAfter, ret, hAfter]
   · simp [operativeForEvent17, hEnteredRetro, hValidRetro, notAfter]
+  · simp [operativeForEvent17, hEnteredRetro, hValidRetro, notAfter]
+
+theorem retroactivity_exception_requires_covered_event17 (f : EnactedLaw17)
+    (enacted : f.enactedByHKSARLegislature = true)
+    {startTick before returnTick : Nat}
+    (hComm : f.commencementTick = some startTick)
+    (ret : validReturn17_3 f = true)
+    (hStarted : startTick ≤ before)
+    (hBefore : before < returnTick) :
+    operativeForEvent17 f before returnTick false = true := by
+  have notAfter : ¬ returnTick ≤ before := Nat.not_le_of_gt hBefore
+  have hEnteredBefore : enteredIntoForceAt17_2 f before = true := by
+    simp [enteredIntoForceAt17_2, enacted, hComm, hStarted]
+  simp [operativeForEvent17, hEnteredBefore, ret, notAfter]
 
 /-! ## Article 39(2) → 39(1) · statutory prescription and covenant floor · 依法限制及國際公約適用底線
 
@@ -380,11 +401,24 @@ inductive InterpretationRule where
   | ordinaryCourtAdjudication
   deriving Repr, DecidableEq, BEq
 
+/-- Under Article 158(3), the Standing Committee's interpretation binds the
+courts only when they are applying the provision covered by that interpretation
+(`appliesInterpretedProvision = true`), subject to the saving for previously
+rendered judgments. -/
 def governingRuleForCase158_3 (p : PriorOrderFacts158)
-    (standingCommitteeInterpreted : Bool) : InterpretationRule :=
-  if !standingCommitteeInterpreted then .ordinaryCourtAdjudication
-  else if protectedPriorJudgment158_3 p then .courtPriorOrderProtected
-  else .standingCommitteeReading
+    (standingCommitteeInterpreted : Bool)
+    (appliesInterpretedProvision : Bool) : InterpretationRule :=
+  if !(standingCommitteeInterpreted && appliesInterpretedProvision) then
+    .ordinaryCourtAdjudication
+  else if protectedPriorJudgment158_3 p then
+    .courtPriorOrderProtected
+  else
+    .standingCommitteeReading
+
+theorem unrelated_provision_not_governed_by_interpretation158_3
+    (p : PriorOrderFacts158) (interpreted : Bool) :
+    governingRuleForCase158_3 p interpreted false = .ordinaryCourtAdjudication := by
+  cases interpreted <;> rfl
 
 theorem autonomy_topic_never_requires_referral158_2 (a : Adjudication158)
     (autonomy : a.topic = .withinAutonomy) :
@@ -409,11 +443,12 @@ theorem ng_siu_tung_order_and_party_boundaries :
     let nonPartyStranger : PriorOrderFacts158 := ⟨true, true, true, false, false⟩
     let reasoningOnly : PriorOrderFacts158 := ⟨true, false, true, true, false⟩
     let stillAppealable : PriorOrderFacts158 := ⟨true, true, false, true, false⟩
-    governingRuleForCase158_3 partyBound true = .courtPriorOrderProtected ∧
-    governingRuleForCase158_3 repBound true = .courtPriorOrderProtected ∧
-    governingRuleForCase158_3 nonPartyStranger true = .standingCommitteeReading ∧
-    governingRuleForCase158_3 reasoningOnly true = .standingCommitteeReading ∧
-    governingRuleForCase158_3 stillAppealable true = .standingCommitteeReading := by
+    governingRuleForCase158_3 partyBound true true = .courtPriorOrderProtected ∧
+    governingRuleForCase158_3 repBound true true = .courtPriorOrderProtected ∧
+    governingRuleForCase158_3 nonPartyStranger true true = .standingCommitteeReading ∧
+    governingRuleForCase158_3 reasoningOnly true true = .standingCommitteeReading ∧
+    governingRuleForCase158_3 stillAppealable true true = .standingCommitteeReading ∧
+    governingRuleForCase158_3 nonPartyStranger true false = .ordinaryCourtAdjudication := by
   decide
 
 end HKLaw.ConstitutionalReview
