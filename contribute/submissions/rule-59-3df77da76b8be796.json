@@ -1,0 +1,98 @@
+{
+  "action": "Establish and maintain a register or registers for the purposes of subsection (7)(c) in such form as is specified by the Commissioner.",
+  "actor": "Proprietor of a relevant industrial undertaking",
+  "anchor": "s6BA_8",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "onOrAfterAppointedDay": "The day is on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (8).",
+    "proprietorOfRelevantUndertaking": "The actor is a proprietor of a relevant industrial undertaking as defined in subsection (1)."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and Cap. 59AH (appointed day 1 May 2001 under s. 6BA(17)). A serious alternative reading treats the duty as engaged only after the Commissioner has specified a form, rather than placing the specified form inside the required action. Does not decide whether any particular register complies in fact, whether the Commissioner has specified a form in a given period, or whether removal breaches paragraph (8)(b).",
+  "mode": "duty",
+  "numbers": {},
+  "pinpoint": "s. 6BA(8)(a)",
+  "quote": {
+    "en": "On and after the appointed day, every proprietor of a relevant industrial undertaking shall— (a) establish and maintain a register or registers for the purposes of subsection (7)(c) in such form as is specified by the Commissioner;",
+    "zh": "自指定當日開始，有關工業經營的東主 —— (a) 須為施行第(7)(c)款按處長指明的形式設立及備存紀錄冊；"
+  },
+  "reason": "Paragraph (8)(a) imposes a continuing duty on every proprietor of a relevant industrial undertaking, starting on 1 May 2001 (Cap. 59AH). The subsection (7)(c) purpose and Commissioner-specified form define the required action rather than trigger gates, so keeping only a register for another purpose leaves the duty engaged.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "register",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true,
+        "scope": true
+      },
+      "note": "On or after 1 May 2001, a proprietor of a relevant industrial undertaking keeping only an unrelated register for another purpose remains subject to the duty to maintain a register for subsection (7)(c) in the form specified by the Commissioner.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "onOrAfterAppointedDay": false,
+        "scope": true
+      },
+      "note": "Boundary: before 1 May 2001, the appointed day under Cap. 59AH.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "proprietorOfRelevantUndertaking": false,
+        "scope": true
+      },
+      "note": "Near miss: the actor is not a proprietor of a relevant industrial undertaking.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "proprietorOfRelevantUndertaking": true,
+        "scope": true
+      },
+      "note": "Whether the relevant date is on or after 1 May 2001 has not been established.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "onOrAfterAppointedDay": true,
+        "scope": true
+      },
+      "note": "Whether the actor is a proprietor of a relevant industrial undertaking is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true,
+        "scope": false
+      },
+      "note": "Outside the operative version or scenario scope.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "onOrAfterAppointedDay": true,
+        "proprietorOfRelevantUndertaking": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "onOrAfterAppointedDay",
+    "proprietorOfRelevantUndertaking"
+  ]
+}
