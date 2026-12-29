@@ -1,0 +1,141 @@
+{
+  "action": "Cause or permit any statement referred to in subsection (7)(c) made in the register to be removed before 18 months expire.",
+  "actor": "Proprietor of a relevant industrial undertaking",
+  "anchor": "s6BA_8",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "before18MonthsExpire": "The removal occurs before the expiration of 18 calendar months from the date on which the statement was made in the register.",
+    "causedRemoval": "The proprietor causes the statement to be removed from the register.",
+    "onOrAfterAppointedDay": "The conduct occurs on or after 1 May 2001, the day appointed by Cap. 59AH for subsection (8).",
+    "permittedRemoval": "The proprietor permits the statement to be removed from the register.",
+    "statementInRegister": "A statement referred to in subsection (7)(c) was made in a register kept under subsection (8)."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text and Cap. 59AH (appointed day 1 May 2001). The statutory period of 18 months is retained as a calendar-month interval under Cap. 1 s. 3 and is not converted to a fixed count of days; verify boundary dates and leap-year/month-end rules separately. Does not determine what constitutes 'permitting' or whether an offence/penalty provision applies.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "s. 6BA(8)(b)",
+  "quote": {
+    "en": "not cause or permit any statement referred to in subsection (7)(c) made in any such register to be removed therefrom at any time before the expiration of 18 months from the date on which the statement was made in the register.",
+    "zh": "不得安排或准許於第(7)(c)款提述的任何聲明在該等紀錄冊內作出之日後18個月屆滿前，將該聲明從紀錄冊中刪除。"
+  },
+  "reason": "Paragraph (8)(b) prohibits a proprietor, on and after 1 May 2001 (Cap. 59AH), from either causing or permitting any subsection (7)(c) statement made in a subsection (8) register to be removed before 18 months expire from the date the statement was made.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "removal",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "before18MonthsExpire": true,
+        "causedRemoval": true,
+        "onOrAfterAppointedDay": true,
+        "permittedRemoval": false,
+        "scope": true,
+        "statementInRegister": true
+      },
+      "note": "Proprietor causes removal of a subsection (7)(c) statement before 18 months expire.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "before18MonthsExpire": true,
+        "causedRemoval": false,
+        "onOrAfterAppointedDay": true,
+        "permittedRemoval": true,
+        "scope": true,
+        "statementInRegister": true
+      },
+      "note": "Proprietor permits (without actively causing) removal of a subsection (7)(c) statement before 18 months expire.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "onOrAfterAppointedDay": false,
+        "scope": true
+      },
+      "note": "Conduct occurs before 1 May 2001, the appointed day under Cap. 59AH.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "before18MonthsExpire": false,
+        "scope": true
+      },
+      "note": "Boundary: 18 calendar months from the date the statement was made have already expired.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "scope": true,
+        "statementInRegister": false
+      },
+      "note": "The entry is not a subsection (7)(c) statement made in a register kept under subsection (8).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "causedRemoval": false,
+        "permittedRemoval": false,
+        "scope": true
+      },
+      "note": "The proprietor neither caused nor permitted the removal.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "causedRemoval": true,
+        "onOrAfterAppointedDay": true,
+        "permittedRemoval": false,
+        "scope": true,
+        "statementInRegister": true
+      },
+      "note": "Whether 18 calendar months from the statement date have expired is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "before18MonthsExpire": true,
+        "causedRemoval": false,
+        "onOrAfterAppointedDay": true,
+        "scope": true,
+        "statementInRegister": true
+      },
+      "note": "Proprietor did not cause removal, but whether the proprietor permitted removal is unknown.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "before18MonthsExpire": true,
+        "causedRemoval": true,
+        "onOrAfterAppointedDay": true,
+        "permittedRemoval": false,
+        "statementInRegister": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "onOrAfterAppointedDay",
+    "statementInRegister",
+    "before18MonthsExpire",
+    [
+      "any",
+      "causedRemoval",
+      "permittedRemoval"
+    ]
+  ]
+}

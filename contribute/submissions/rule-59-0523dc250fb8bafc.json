@@ -1,0 +1,105 @@
+{
+  "action": "Have a statutory defence to the prosecution under subsection (12) regarding the contravention of subsection (5).",
+  "actor": "Proprietor prosecuted for an offence under subsection (12)",
+  "anchor": "s6BA_13",
+  "chapter": "59",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "believed": "The proprietor actually believed that the relevant person had been issued with a relevant certificate and that the certificate had not expired.",
+    "prosecutedUnderSub12": "The proprietor is prosecuted for an offence under subsection (12) for contravening subsection (5).",
+    "reasonableToBelieve": "It was reasonable for the proprietor to believe that the relevant person had been issued with a relevant certificate and that the certificate had not expired."
+  },
+  "limit": "Assume the 28 April 2023 Cap. 59 text. Findings of fact on actual belief and objective reasonableness are left open to the court, along with the legal burden and standard of proof implied by 'show' ('證明'). Note that this rule does not separately split belief about issue from belief about non-expiry; partial belief fails the statutory requirement.",
+  "mode": "status",
+  "numbers": {},
+  "pinpoint": "s. 6BA(13)",
+  "quote": {
+    "en": "It shall be a defence to a prosecution for an offence under subsection (12) for the proprietor to show that he believed, and that it was reasonable for him to believe, that the relevant person to whom the offence relates had been issued with a relevant certificate and that the certificate had not expired.",
+    "zh": "在檢控第(12)款所訂的罪行時，如有關東主證明他相信(而他如此相信是合理的)該罪行關乎的有關人士已獲發給有關證明書並且該證明書的有效期未屆滿，即可以此作為免責辯護。"
+  },
+  "reason": "Subsection (13) creates a cumulative statutory defence to a prosecution under subsection (12): actual belief and reasonableness of that belief are separate requirements covering both certificate issue and non-expiry.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5ccf6794678dfa3162a1cd722d0c7ad811fb406a562a38672cb0bd9bf6d14fe4",
+  "task": "defence",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "believed": true,
+        "prosecutedUnderSub12": true,
+        "reasonableToBelieve": true,
+        "scope": true
+      },
+      "note": "Prosecuted under subsection (12), with both actual belief and reasonable grounds shown.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "prosecutedUnderSub12": false,
+        "scope": true
+      },
+      "note": "Prosecution is not for an offence under subsection (12).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "believed": true,
+        "reasonableToBelieve": false,
+        "scope": true
+      },
+      "note": "Near miss: proprietor held an actual belief, but it was not reasonable to hold that belief.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "believed": false,
+        "reasonableToBelieve": true,
+        "scope": true
+      },
+      "note": "Near miss: grounds would have made the belief reasonable, but the proprietor did not actually hold that belief.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "believed": true,
+        "prosecutedUnderSub12": true,
+        "scope": true
+      },
+      "note": "Actual belief is established, but whether that belief was reasonable remains open.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "prosecutedUnderSub12": true,
+        "reasonableToBelieve": true,
+        "scope": true
+      },
+      "note": "Reasonableness is assumed, but whether the proprietor actually held the belief remains open.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "believed": true,
+        "prosecutedUnderSub12": true,
+        "reasonableToBelieve": true
+      },
+      "note": "Operative version and scenario scope have not been established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2023-04-28",
+  "when": [
+    "all",
+    "prosecutedUnderSub12",
+    "believed",
+    "reasonableToBelieve"
+  ]
+}
