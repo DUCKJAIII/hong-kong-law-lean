@@ -48,6 +48,7 @@ import HKLaw.HistoryTransitions
 import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
+import HKLaw.IpCompConsumerLedger
 import HKLaw.Legislation
 import HKLaw.LegislativeLifecycle
 import HKLaw.Links
