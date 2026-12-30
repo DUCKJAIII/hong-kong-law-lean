@@ -58,6 +58,7 @@ import HKLaw.MissingReview
 import HKLaw.NormData
 import HKLaw.Paired
 import HKLaw.PairedReview
+import HKLaw.PropertyImmigLedger
 import HKLaw.Provisions
 import HKLaw.PublicOffice
 import HKLaw.Qualifications
