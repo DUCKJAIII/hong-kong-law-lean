@@ -1,6 +1,9 @@
 """Contributions remain untrusted proposals until reviewed."""
-from copy import deepcopy
+from argparse import Namespace
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import redirect_stdout
+from copy import deepcopy
+from io import StringIO
 from pathlib import Path
 import gzip
 import json
@@ -46,6 +49,36 @@ class CommunityTests(unittest.TestCase):
         for cap in ("../x","23/..","A101\0","__proto__"):
             with self.assertRaises(ValueError):
                 w.record(self.cat,cap)
+
+    def test_asymmetric_subsection_layout_warns_in_keys_and_show(self):
+        book = w.record(self.cat, "139B")
+        message = "The Chinese subsection span ends before paragraph (a)"
+        for call, args in (
+            (w.listing, Namespace(cmd="keys", chapter="139B", prefix="s4AA", max=40)),
+            (w.show, Namespace(chapter="139B", anchor="s4AA_1", task=None, any=False,
+                               limit=2200, find=None)),
+        ):
+            with self.subTest(command=call.__name__), redirect_stdout(StringIO()) as out:
+                call(self.cat, args)
+                self.assertIn(message, out.getvalue())
+                self.assertIn("paired parent s4AA.", out.getvalue())
+        self.assertIsNone(w.subsection_layout_warning(book, "s4AA"))
+        self.assertIsNone(w.subsection_layout_warning(book, "s4AA_2"))
+        self.assertIsNone(w.subsection_layout_warning(book, "s4AA_1~1"))
+        self.assertIn("English subsection span", w.subsection_layout_warning({
+            "en": book["zh"], "zh": book["en"]
+        }, "s4AA_1"))
+        book["zh"]["keys"]["s4AA_a~1"] = book["zh"]["keys"].pop("s4AA_a")
+        self.assertIsNone(w.subsection_layout_warning(book, "s4AA_1"))
+
+    def test_asymmetric_layout_preserves_strict_quotation_spans(self):
+        book = w.record(self.cat, "139B")
+        quotes = {"en": w.text(book, "s4AA_1_a", "en"), "zh": w.text(book, "s4AA_a", "zh")}
+        narrow = {**self.question("139B", "s4AA_1"), "quote": quotes}
+        with self.assertRaisesRegex(ValueError, "exact zh quotation in 139B s4AA_1"):
+            w.check(self.cat, narrow, True)
+        parent = {**narrow, "anchor": "s4AA"}
+        self.assertEqual(w.check(self.cat, parent, True)["quotes_matched"], ["en", "zh"])
 
     def test_source_checks_and_no_source(self):
         r=deepcopy(self.entries["statement"])

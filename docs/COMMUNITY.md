@@ -82,6 +82,10 @@ The [inbox](../CONTRIBUTING.md) groups readings and flags duplicate files. Offli
 
 The reading copies give search coordinates for main bodies. XML keys can repeat, differ between languages, or differ from printed labels. The program distinguishes a unique section from a nested paragraph reusing the same ID, as in Cap. 228 s. 37. Other repeated occurrences receive suffixes such as `~1`. These are internal navigation aids. A matching key can still denote different subject matter. `doc` provides a fallback with a required human pinpoint.
 
+In the 1 February 2018 edition of Cap. 139B, the English XML nests paragraphs (a) and (b) within reg. 4AA(1). The Chinese XML places both directly under reg. 4AA. For this layout, `keys` and `show` flag the shorter subsection span and point to the paired parent. Use `show 139B s4AA` to compare the passages. For a quotation from either paragraph, use anchor `s4AA` and give the precise printed pinpoint. [English](https://www.elegislation.gov.hk/hk/cap139B!en) · [中文](https://www.elegislation.gov.hk/hk/cap139B!zh-Hant-HK)
+
+第 139B 章 2018 年 2 月 1 日版本的英文 XML 將第 (a) 及 (b) 段放在第 4AA(1) 條內，中文 XML 則將兩段直接放在第 4AA 條下。`keys` 及 `show` 會提示較短的款項範圍，並指向兩種文本共有的上層條文。可用 `show 139B s4AA` 對照兩種文本。引用這兩段時使用 `s4AA`，並填寫準確的印刷條號。
+
 Basic Law selectors use numbered cells in the A101 XML. Comparing their body fingerprints with the separate chapter-page extraction flags 12 English and 13 Chinese article bodies for inspection in this snapshot. List markers, editorial notes and presentation can affect this comparison. [The lists](../results/community-library.json) are diagnostic, with no finding of a legal discrepancy.
 
 An exact quote match checks a substring only. It cannot establish translation equivalence, completeness, legal force, commencement or context. Review original tables and notes and the [jurisdiction-specific source rules](SOURCES.md). The normalised files are research aids. [Data rights and attribution](../JOIN.md) travel with the kit.
