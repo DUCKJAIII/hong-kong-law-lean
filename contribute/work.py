@@ -127,6 +127,38 @@ def mark(item,key,book):
     return "H" if "~" in key or a[3] or b[3] or a[2]!=b[2] else "A"
 
 
+def subsection_layout_warning(book, key):
+    """Find an immediately adjacent paragraph where the peer span nests it."""
+    parent, _, _ = key.rpartition("_")
+    if not book or not parent:
+        return None
+    sibling_key, nested_key = parent + "_a", key + "_a"
+    for short_lang, long_lang, language in (("en", "zh", "English"), ("zh", "en", "Chinese")):
+        short, long = book[short_lang]["keys"], book[long_lang]["keys"]
+        short_section, short_subsection = short.get(parent), short.get(key)
+        long_section, long_subsection = long.get(parent), long.get(key)
+        spans = (short_section, short_subsection, long_section, long_subsection)
+        kinds = ("section", "subsection", "section", "subsection")
+        if any(not span or span[2:] != [kind, 0] for span, kind in zip(spans, kinds)):
+            continue
+        if (nested_key in short or nested_key + "~1" in short
+                or sibling_key in long or sibling_key + "~1" in long):
+            continue
+        sibling, nested = short.get(sibling_key), long.get(nested_key)
+        if not sibling or not nested or sibling[2:] != ["paragraph", 0] or nested[2:] != ["paragraph", 0]:
+            continue
+        sibling_follows = (short_section[0] <= short_subsection[0] < short_subsection[1]
+                           == sibling[0] < sibling[1] <= short_section[1])
+        nested_inside = (long_section[0] <= long_subsection[0] < nested[0]
+                         < nested[1] <= long_subsection[1] <= long_section[1])
+        if (sibling_follows and nested_inside
+                and text(book, sibling_key, short_lang).startswith("(a)")
+                and text(book, nested_key, long_lang).startswith("(a)")):
+            return (f"The {language} subsection span ends before paragraph (a), which is nested "
+                    f"in the other text. Compare both texts at the paired parent {parent}.")
+    return None
+
+
 def warnings(data,cap,key,flag):
     item = edition(data,cap)
     alerts = []
@@ -360,6 +392,8 @@ def show(data,args,create=False):
     for alert in warnings(data,c,k,flag):
         if alert!=MARKS[flag]:
             print("Review:",alert)
+    if alert := subsection_layout_warning(book, k):
+        print("Review:", alert)
     if t!="open":
         card = tasks()[t]
         print(f"{t} · {card['pin']} · {card['title']} · {card['tc']}")
@@ -413,6 +447,8 @@ def listing(data,args):
         hits = sorted((k for k in keys if k.startswith(args.prefix)),key=natural)
         for k in hits[:args.max]:
             print(k,MARKS[mark(item,k,book)])
+            if alert := subsection_layout_warning(book, k):
+                print("Review:", alert)
         print(f"{len(hits):,} keys. Narrow with a prefix or set --max.")
 
 
