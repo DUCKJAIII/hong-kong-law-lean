@@ -21,6 +21,7 @@ import HKLaw.CorporateData
 import HKLaw.Corrections
 import HKLaw.Current
 import HKLaw.DatePairs
+import HKLaw.DatePairsUnshared
 import HKLaw.DefinitionChecks
 import HKLaw.Definitions
 import HKLaw.DefinitionScopeData
