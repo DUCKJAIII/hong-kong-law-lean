@@ -55,6 +55,7 @@ import HKLaw.RenumberingControls
 import HKLaw.RoleData
 import HKLaw.Rulebook
 import HKLaw.ScopeExamples
+import HKLaw.SectionCautions
 import HKLaw.Societies
 import HKLaw.SourceText
 import HKLaw.Stale
