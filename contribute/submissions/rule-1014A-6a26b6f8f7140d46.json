@@ -1,0 +1,130 @@
+{
+  "action": "Transact business at the church council meeting without the required one-third quorum.",
+  "actor": "Meeting of a church council constituted under Cap. 1014A",
+  "anchor": "app0_s5",
+  "chapter": "1014A",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "councilMeeting": "The gathering is a meeting of a church council governed by the Appendix rules of procedure under regulation 6.",
+    "emergencyRule7Meeting": "The meeting is an emergency short-notice meeting convened under Appendix rule 7 (which imposes a stricter majority quorum).",
+    "transactsBusiness": "The meeting transacts business."
+  },
+  "limit": "Assume the 24 August 2025 Cap. 1014A text. Emergency short-notice meetings under Appendix rule 7 require a majority of existing members rather than one-third of the full number. Non-agenda business consent (three-quarters of members present under the second clause of rule 5) and whether unfilled casual vacancies alter the full number of members require separate checking.",
+  "mode": "prohibition",
+  "numbers": {
+    "fullMembers": "Full number of members of the church council.",
+    "presentMembers": "Number of church council members present at the meeting."
+  },
+  "pinpoint": "Appendix, r. 5, first clause",
+  "quote": {
+    "en": "No business shall be transacted at any meeting of a church council unless at least one-third of the full number of members are present thereat",
+    "zh": "除非出席堂議會會議的人數是全體成員的三分之一或以上，否則會議不得處理任何會務。"
+  },
+  "reason": "Rule 5 of the Appendix (applied by regulation 6) prohibits transacting any business at an ordinary church council meeting unless at least one-third of the full number of council members are present, whereas emergency short-notice meetings convened under rule 7 are governed by rule 7's higher majority quorum.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "2e34e3888848f1f7d05c54b5ac89bc1e8c45d84d7fd888a968e36f7b29bdccd2",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": false,
+        "scope": true,
+        "transactsBusiness": true
+      },
+      "note": "Near-threshold violation: 4 of 15 members present is below one-third (5), so transacting business contravenes rule 5.",
+      "numbers": {
+        "fullMembers": 15,
+        "presentMembers": 4
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": false,
+        "scope": true,
+        "transactsBusiness": true
+      },
+      "note": "Exact boundary: 5 of 15 members present equals one-third, satisfying the rule 5 quorum floor.",
+      "numbers": {
+        "fullMembers": 15,
+        "presentMembers": 5
+      }
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": true,
+        "scope": true,
+        "transactsBusiness": true
+      },
+      "note": "An emergency short-notice meeting convened under rule 7 is governed by rule 7's majority-quorum regime rather than rule 5's ordinary one-third threshold.",
+      "numbers": {
+        "fullMembers": 15,
+        "presentMembers": 4
+      }
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": false,
+        "scope": true,
+        "transactsBusiness": false
+      },
+      "note": "Informal discussion where no council business is transacted does not contravene rule 5.",
+      "numbers": {
+        "fullMembers": 15,
+        "presentMembers": 3
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": false,
+        "scope": true,
+        "transactsBusiness": true
+      },
+      "note": "Four members attend, but the council's full membership count has not been verified.",
+      "numbers": {
+        "presentMembers": 4
+      }
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "councilMeeting": true,
+        "emergencyRule7Meeting": false,
+        "scope": true,
+        "transactsBusiness": true
+      },
+      "note": "Ill-formed attendance count exceeding full membership yields unknown rather than a false clearance.",
+      "numbers": {
+        "fullMembers": 15,
+        "presentMembers": 16
+      }
+    }
+  ],
+  "type": "rule",
+  "unless": "emergencyRule7Meeting",
+  "version": "2025-08-24",
+  "when": [
+    "all",
+    "councilMeeting",
+    "transactsBusiness",
+    [
+      "not",
+      [
+        "share",
+        "presentMembers",
+        "fullMembers",
+        1,
+        3
+      ]
+    ]
+  ]
+}
