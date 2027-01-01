@@ -8,6 +8,7 @@ import HKLaw.AuthorityExamples
 import HKLaw.BillRights
 import HKLaw.Cap374FinesLedger
 import HKLaw.Cap571FinesLedger
+import HKLaw.Cap615FinesLedger
 import HKLaw.Cap622FinesLedger
 import HKLaw.Catalogue
 import HKLaw.CharterAnnexes
