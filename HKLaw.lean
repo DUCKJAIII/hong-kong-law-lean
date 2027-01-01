@@ -7,6 +7,7 @@ import HKLaw.AppointmentsData
 import HKLaw.AuthorityExamples
 import HKLaw.BillRights
 import HKLaw.Cap123FinesLedger
+import HKLaw.Cap282FinesLedger
 import HKLaw.Cap374FinesLedger
 import HKLaw.Cap41FinesLedger
 import HKLaw.Cap485FinesLedger
