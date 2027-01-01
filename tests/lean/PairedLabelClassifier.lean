@@ -1,0 +1,7 @@
+import HKLaw.PairedLabelClassifier
+
+#print axioms HKLaw.PairedLabelClassifier.classify_symmetric
+#print axioms HKLaw.PairedLabelClassifier.fail_closed_verification_guard
+#print axioms HKLaw.PairedLabelClassifier.prefixDepth_base_vs_paren_control
+#print axioms HKLaw.PairedLabelClassifier.malformed_and_overlong_controls
+#print axioms HKLaw.PairedLabelClassifier.unified_snapshot_pattern_totals
