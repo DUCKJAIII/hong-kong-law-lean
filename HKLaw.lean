@@ -78,6 +78,7 @@ import HKLaw.SourceText
 import HKLaw.Stale
 import HKLaw.SubsectionChecks
 import HKLaw.TemporalPeriodsData
+import HKLaw.Tier3AFInstrumentsNotYetLedger
 import HKLaw.Training
 import HKLaw.Transitions
 import HKLaw.Wages
