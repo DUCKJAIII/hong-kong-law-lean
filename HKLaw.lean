@@ -6,6 +6,7 @@ import HKLaw.AppointedDaysData
 import HKLaw.AppointmentsData
 import HKLaw.AuthorityExamples
 import HKLaw.BillRights
+import HKLaw.Cap622FinesLedger
 import HKLaw.Catalogue
 import HKLaw.CharterAnnexes
 import HKLaw.CharterAnnexIII
