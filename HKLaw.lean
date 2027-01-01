@@ -16,8 +16,8 @@ import HKLaw.Cap571FinesLedger
 import HKLaw.Cap615FinesLedger
 import HKLaw.Cap622FinesLedger
 import HKLaw.Catalogue
-import HKLaw.CharterAnnexes
 import HKLaw.CharterAnnexIII
+import HKLaw.CharterAnnexes
 import HKLaw.CitationScopeData
 import HKLaw.CivilDate
 import HKLaw.ClauseListsData
@@ -36,8 +36,8 @@ import HKLaw.Current
 import HKLaw.DatePairs
 import HKLaw.DatePairsUnshared
 import HKLaw.DefinitionChecks
-import HKLaw.Definitions
 import HKLaw.DefinitionScopeData
+import HKLaw.Definitions
 import HKLaw.Dormancy
 import HKLaw.EditionData
 import HKLaw.Employment
@@ -50,6 +50,7 @@ import HKLaw.Inactive
 import HKLaw.Incorporation
 import HKLaw.Interpretation
 import HKLaw.IpCompConsumerLedger
+import HKLaw.JudicialGates
 import HKLaw.Legislation
 import HKLaw.LegislativeLifecycle
 import HKLaw.Links
@@ -79,7 +80,6 @@ import HKLaw.TemporalPeriodsData
 import HKLaw.Training
 import HKLaw.Transitions
 import HKLaw.Wages
-
 /-!
 Hong Kong Law in Lean. All examples use only the Lean distribution.
 See REPORT.md for the precise claims, limits and dated sources.
