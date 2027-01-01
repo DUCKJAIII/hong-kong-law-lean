@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.CorporateWithheld
 
 /-! Smoke checks and axiom verification for `HKLaw.CorporateWithheld`. -/
 open HKLaw

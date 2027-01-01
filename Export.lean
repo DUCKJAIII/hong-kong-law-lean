@@ -1,4 +1,17 @@
-import HKLaw
+import HKLaw.Annex
+import HKLaw.Basic
+import HKLaw.Catalogue
+import HKLaw.Companies
+import HKLaw.Constitution
+import HKLaw.Continuity
+import HKLaw.Data
+import HKLaw.Employment
+import HKLaw.Incorporation
+import HKLaw.References
+import HKLaw.Subsections
+import HKLaw.SubsectionData
+import HKLaw.Timeline
+import HKLaw.Wages
 import Lean.Data.Json
 
 /-!

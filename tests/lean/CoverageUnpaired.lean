@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.CoverageUnpaired
 
 /-! Smoke checks and axiom verification for `HKLaw.CoverageUnpaired`. -/
 open HKLaw

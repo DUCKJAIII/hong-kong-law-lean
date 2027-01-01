@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.AlignmentReview
 
 /-! Smoke checks and axiom verification for `HKLaw.AlignmentReview`. -/
 open HKLaw

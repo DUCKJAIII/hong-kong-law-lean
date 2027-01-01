@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.DatePairsUnshared
 
 /-! Smoke checks, boundary counterexamples, and axiom verification for `HKLaw.DatePairsUnshared`. -/
 open HKLaw

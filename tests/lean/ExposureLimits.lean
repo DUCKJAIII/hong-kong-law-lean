@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.ExposureLimits
 
 /-! Smoke checks and axiom verification for `HKLaw.ExposureLimits`. -/
 open HKLaw

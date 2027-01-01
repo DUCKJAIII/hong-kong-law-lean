@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.RenumberingControls
 
 /-! Boundary checks and axiom verification for `HKLaw.RenumberingControls`. -/
 open HKLaw HKLaw.Renumbering HKLaw.RenumberingControls

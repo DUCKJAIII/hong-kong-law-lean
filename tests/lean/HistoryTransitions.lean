@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.HistoryTransitions
 
 /-! Smoke checks and axiom verification for `HKLaw.HistoryTransitions`. -/
 open HKLaw

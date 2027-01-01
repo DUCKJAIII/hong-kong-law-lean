@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.MissingReview
 
 /-! Smoke checks and axiom verification for `HKLaw.MissingReview`. -/
 open HKLaw

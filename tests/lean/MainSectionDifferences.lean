@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.MainSectionDifferences
 
 /-! Smoke checks, boundary checks, and axiom verification for `HKLaw.MainSectionDifferences`. -/
 open HKLaw

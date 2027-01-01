@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.Cap282FinesLedger
 
 /-! Smoke checks and axiom verification for `HKLaw.Cap282FinesLedger`. -/
 open HKLaw

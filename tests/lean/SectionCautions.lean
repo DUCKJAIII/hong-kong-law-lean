@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.SectionCautions
 
 /-! Smoke checks and axiom verification for `HKLaw.SectionCautions`. -/
 open HKLaw

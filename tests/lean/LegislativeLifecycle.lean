@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.LegislativeLifecycle
 
 /-! Smoke checks and axiom verification for `HKLaw.LegislativeLifecycle`. -/
 open HKLaw

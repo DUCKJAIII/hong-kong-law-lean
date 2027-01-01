@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.CriminalFlagshipLedger
 
 /-! Smoke checks and axiom verification for `HKLaw.CriminalFlagshipLedger`. -/
 open HKLaw

@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.PropertyImmigLedger
 
 /-! Smoke checks and axiom verification for `HKLaw.PropertyImmigLedger`. -/
 open HKLaw

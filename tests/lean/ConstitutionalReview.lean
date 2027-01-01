@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.ConstitutionalReview
 
 /-! Smoke checks and axiom verification for `HKLaw.ConstitutionalReview`. -/
 open HKLaw

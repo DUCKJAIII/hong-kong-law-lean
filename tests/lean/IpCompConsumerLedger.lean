@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.IpCompConsumerLedger
 
 /-! Smoke checks and axiom verification for `HKLaw.IpCompConsumerLedger`. -/
 open HKLaw

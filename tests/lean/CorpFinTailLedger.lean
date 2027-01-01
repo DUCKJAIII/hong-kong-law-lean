@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.CorpFinTailLedger
 
 /-! Smoke checks and axiom verification for `HKLaw.CorpFinTailLedger`. -/
 open HKLaw

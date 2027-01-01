@@ -1,4 +1,4 @@
-import HKLaw
+import HKLaw.FineAnomalies
 
 /-! Smoke checks and axiom verification for `HKLaw.FineAnomalies`. -/
 open HKLaw
