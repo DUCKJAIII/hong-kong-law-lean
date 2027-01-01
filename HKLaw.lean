@@ -16,8 +16,8 @@ import HKLaw.Cap571FinesLedger
 import HKLaw.Cap615FinesLedger
 import HKLaw.Cap622FinesLedger
 import HKLaw.Catalogue
-import HKLaw.CharterAnnexes
 import HKLaw.CharterAnnexIII
+import HKLaw.CharterAnnexes
 import HKLaw.CitationScopeData
 import HKLaw.CivilDate
 import HKLaw.ClauseListsData
@@ -36,8 +36,8 @@ import HKLaw.Current
 import HKLaw.DatePairs
 import HKLaw.DatePairsUnshared
 import HKLaw.DefinitionChecks
-import HKLaw.Definitions
 import HKLaw.DefinitionScopeData
+import HKLaw.Definitions
 import HKLaw.Dormancy
 import HKLaw.EditionData
 import HKLaw.Employment
@@ -76,6 +76,7 @@ import HKLaw.Societies
 import HKLaw.SourceText
 import HKLaw.Stale
 import HKLaw.SubsectionChecks
+import HKLaw.TemporalLabelAnomalies
 import HKLaw.TemporalPeriodsData
 import HKLaw.Training
 import HKLaw.Transitions
