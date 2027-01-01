@@ -19,6 +19,7 @@ import HKLaw.ConstitutionalReview
 import HKLaw.Continuity
 import HKLaw.CorporateData
 import HKLaw.Corrections
+import HKLaw.CoverageUnpaired
 import HKLaw.Current
 import HKLaw.DatePairs
 import HKLaw.DatePairsUnshared
