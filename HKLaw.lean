@@ -26,6 +26,7 @@ import HKLaw.CompanyName
 import HKLaw.Constitution
 import HKLaw.ConstitutionalReview
 import HKLaw.Continuity
+import HKLaw.CorpFinTailLedger
 import HKLaw.CorporateData
 import HKLaw.CorporateWithheld
 import HKLaw.Corrections
