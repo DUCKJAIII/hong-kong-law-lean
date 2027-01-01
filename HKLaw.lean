@@ -49,6 +49,7 @@ import HKLaw.Records
 import HKLaw.Registry
 import HKLaw.RegistryData
 import HKLaw.Renumbering
+import HKLaw.RenumberingControls
 import HKLaw.RoleData
 import HKLaw.Rulebook
 import HKLaw.ScopeExamples
