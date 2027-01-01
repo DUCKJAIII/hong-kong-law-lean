@@ -1,0 +1,106 @@
+{
+  "action": "Exclude the day on which the triggering event happens or the triggering act or thing is done when computing the period of days.",
+  "actor": "Person or authority computing a period of days under an Ordinance",
+  "anchor": "s71",
+  "chapter": "1",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "contraryIntention": "A contrary intention appears from the context of Cap. 1 or the relevant Ordinance or instrument under section 2(1).",
+    "forOrdinancePurpose": "The computation of time is made for the purposes of an Ordinance.",
+    "periodOfDays": "The statutory period being computed is expressed as a period of days.",
+    "runsFromEventOrAct": "The period runs from the happening of an event or the doing of an act or thing."
+  },
+  "limit": "Assume the 31 July 2026 Cap. 1 text. Last-day holiday or weather extensions under section 71(1)(b), short periods not exceeding 6 days under section 71(1)(d), court-office closure rules under section 71(1A), and expressions such as clear days in specific enactments require separate analysis.",
+  "mode": "procedure",
+  "numbers": {},
+  "pinpoint": "s. 71(1)(a)",
+  "quote": {
+    "en": "(1) In computing time for the purposes of any Ordinance— (a) a period of days from the happening of any event or the doing of any act or thing shall be deemed to be exclusive of the day on which the event happens or the act or thing is done;",
+    "zh": "(1) 就任何條例而言，計算時間辦法如下 —— (a) 由發生任何事件起計，或由作出任何作為或事情起計的一段時日，須當作不包括該事件發生的當天，或該作為、該事情作出的當天在內；"
+  },
+  "reason": "Section 71(1)(a) sets the general statutory time-computation rule that a period of days running from an event, act or thing excludes the day on which that event happens or that act or thing is done, subject under section 2(1) to any contrary intention in Cap. 1 or the relevant enactment.",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "b3fd79eae9756f0943fe7f763632baded772974e86c89fc85db52eaf8580cea1",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "contraryIntention": false,
+        "forOrdinancePurpose": true,
+        "periodOfDays": true,
+        "runsFromEventOrAct": true,
+        "scope": true
+      },
+      "note": "A 7-day statutory appeal period running from publication of a decision under an Ordinance with no contrary intention excludes the publication day.",
+      "numbers": {}
+    },
+    {
+      "expect": "excluded",
+      "facts": {
+        "contraryIntention": true,
+        "forOrdinancePurpose": true,
+        "periodOfDays": true,
+        "runsFromEventOrAct": true,
+        "scope": true
+      },
+      "note": "An enactment expressly directing that the period begins on and includes the date of grant shows a contrary intention under section 2(1).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contraryIntention": false,
+        "forOrdinancePurpose": true,
+        "periodOfDays": false,
+        "runsFromEventOrAct": true,
+        "scope": true
+      },
+      "note": "Near miss: a validity period expressed in calendar months rather than a period of days falls outside section 71(1)(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "contraryIntention": false,
+        "forOrdinancePurpose": false,
+        "periodOfDays": true,
+        "runsFromEventOrAct": true,
+        "scope": true
+      },
+      "note": "Boundary: a purely private contractual notice clause not computed for the purposes of any Ordinance is outside section 71(1)(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "forOrdinancePurpose": true,
+        "periodOfDays": true,
+        "runsFromEventOrAct": true,
+        "scope": true
+      },
+      "note": "The specific Ordinance has not yet been checked for an express inclusive-day contrary intention under section 2(1).",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "contraryIntention": false,
+        "forOrdinancePurpose": true,
+        "periodOfDays": true,
+        "runsFromEventOrAct": true
+      },
+      "note": "Operative edition and scenario scope have not been verified.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": "contraryIntention",
+  "version": "2026-07-31",
+  "when": [
+    "all",
+    "forOrdinancePurpose",
+    "periodOfDays",
+    "runsFromEventOrAct"
+  ]
+}
