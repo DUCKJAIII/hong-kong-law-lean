@@ -1,0 +1,131 @@
+{
+  "action": "Hawk an animal or bird to which Cap. 139B applies.",
+  "actor": "Any person in Hong Kong",
+  "anchor": "s11",
+  "chapter": "139B",
+  "credit": "Department of Justice, Hong Kong e-Legislation, via DATA.GOV.HK. The Government of the Hong Kong Special Administrative Region and relevant organisations retain intellectual property rights in the data.",
+  "facts": {
+    "excludedLivestock": "The animal is cattle, sheep, a goat or swine excluded under regulation 3(a).",
+    "hawksSubject": "The person hawks the animal or bird.",
+    "isAnimal": "The subject hawked is an animal.",
+    "isBird": "The subject hawked is a bird.",
+    "isPoultry": "The bird is poultry excluded under regulation 3(b)."
+  },
+  "limit": "Assume the 1 February 2018 Cap. 139B text. Regulation 3 excludes cattle, sheep, goats, swine and poultry from Cap. 139B. What conduct amounts to hawking on the facts and interaction with municipal hawker licensing under Cap. 132 require separate evaluation.",
+  "mode": "prohibition",
+  "numbers": {},
+  "pinpoint": "reg. 11",
+  "quote": {
+    "en": "No person shall hawk an animal or bird.",
+    "zh": "任何人不得行販動物或禽鳥。"
+  },
+  "reason": "Regulation 11 prohibits any person from hawking an animal or bird within the application scope of regulation 3 (animals other than cattle, sheep, goats and swine, and birds other than poultry), punishable at level 6 under regulation 13(1).",
+  "release": "a06088fd2679d2bf48262ac6",
+  "source": "5a648e47a29805f076f56b4d5fbb198473866c4aa060fcb7cf08eb8a7abbab57",
+  "task": "open",
+  "tests": [
+    {
+      "expect": "engaged",
+      "facts": {
+        "excludedLivestock": false,
+        "hawksSubject": true,
+        "isAnimal": true,
+        "isBird": false,
+        "isPoultry": false,
+        "scope": true
+      },
+      "note": "Hawking puppies or rabbits on a street engages the regulation 11 prohibition.",
+      "numbers": {}
+    },
+    {
+      "expect": "engaged",
+      "facts": {
+        "excludedLivestock": false,
+        "hawksSubject": true,
+        "isAnimal": false,
+        "isBird": true,
+        "isPoultry": false,
+        "scope": true
+      },
+      "note": "Hawking ornamental songbirds or parrots (not poultry) engages regulation 11.",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "excludedLivestock": false,
+        "hawksSubject": true,
+        "isAnimal": false,
+        "isBird": true,
+        "isPoultry": true,
+        "scope": true
+      },
+      "note": "Boundary: poultry are excluded from Cap. 139B by regulation 3(b).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "excludedLivestock": true,
+        "hawksSubject": true,
+        "isAnimal": true,
+        "isBird": false,
+        "isPoultry": false,
+        "scope": true
+      },
+      "note": "Boundary: cattle, sheep, goats and swine are excluded from Cap. 139B by regulation 3(a).",
+      "numbers": {}
+    },
+    {
+      "expect": "outside",
+      "facts": {
+        "excludedLivestock": false,
+        "hawksSubject": false,
+        "isAnimal": true,
+        "isBird": false,
+        "isPoultry": false,
+        "scope": true
+      },
+      "note": "Near miss: selling a rabbit at fixed licensed premises without hawking does not engage regulation 11.",
+      "numbers": {}
+    },
+    {
+      "expect": "unknown",
+      "facts": {
+        "excludedLivestock": false,
+        "hawksSubject": true,
+        "isAnimal": false,
+        "isBird": true,
+        "scope": true
+      },
+      "note": "A person hawks live birds, but whether the species falls within poultry under regulation 3(b) is not yet established.",
+      "numbers": {}
+    }
+  ],
+  "type": "rule",
+  "unless": false,
+  "version": "2018-02-01",
+  "when": [
+    "all",
+    "hawksSubject",
+    [
+      "any",
+      [
+        "all",
+        "isAnimal",
+        [
+          "not",
+          "excludedLivestock"
+        ]
+      ],
+      [
+        "all",
+        "isBird",
+        [
+          "not",
+          "isPoultry"
+        ]
+      ]
+    ]
+  ]
+}
