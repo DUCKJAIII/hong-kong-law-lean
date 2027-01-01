@@ -68,6 +68,7 @@ import HKLaw.RegistryData
 import HKLaw.Renumbering
 import HKLaw.RenumberingControls
 import HKLaw.RoleData
+import HKLaw.RomanLabelCodec
 import HKLaw.Rulebook
 import HKLaw.ScopeExamples
 import HKLaw.SectionCautions
