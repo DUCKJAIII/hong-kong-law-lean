@@ -1,0 +1,9 @@
+import HKLaw.OrdinanceTierClassification
+
+#print axioms HKLaw.OrdinanceTierClassification.StrTree.contains_iff_mem_top
+#print axioms HKLaw.OrdinanceTierClassification.base_verified
+#print axioms HKLaw.OrdinanceTierClassification.half1_verified
+#print axioms HKLaw.OrdinanceTierClassification.half2_verified
+#print axioms HKLaw.OrdinanceTierClassification.trees_strictly_bounded
+#print axioms HKLaw.OrdinanceTierClassification.boundary_chapter_controls
+#print axioms HKLaw.OrdinanceTierClassification.full_catalogue_tier_partition
